@@ -122,5 +122,41 @@ class BookReadingTests(unittest.TestCase):
             self.assertLessEqual(part_for(n)["start"],n)
             self.assertGreaterEqual(part_for(n)["end"],n)
 
+class PedagogicalThreads(unittest.TestCase):
+    def test_cover_clique_reduction(self):
+        for n in range(5):
+            pairs=set(combinations(range(n),2))
+            ordered=sorted(pairs)
+            for mask in range(1<<len(ordered)):
+                edges={e for i,e in enumerate(ordered) if mask>>i&1}
+                complement=pairs-edges
+                for k in range(n+1):
+                    clique=any(all(e in edges for e in combinations(v,2))
+                               for v in combinations(range(n),k))
+                    cover=branch(tuple(sorted(complement)),n-k)
+                    self.assertEqual(clique,cover)
+
+    def test_path_ordering_ensemble(self):
+        from itertools import permutations
+        path=((1,2),(2,3),(3,4))
+        costs=[len(matching_cover(p)) for p in permutations(path)]
+        self.assertEqual(sorted(costs),[2,2,4,4,4,4])
+        self.assertEqual(Fraction(sum(costs),len(costs)),Fraction(10,3))
+        self.assertEqual(Fraction(sum(costs),2*len(costs)),Fraction(5,3))
+        self.assertFalse(branch(path,1))
+        self.assertTrue(branch(path,2))
+
+    def test_sat_anchor(self):
+        witnesses=[(a,b,c) for a,b,c in product((0,1),repeat=3)
+                   if (a or b) and (not a or c) and (not b or not c)]
+        self.assertEqual(witnesses,[(0,1,0),(1,0,1)])
+        self.assertEqual(max(witnesses),(1,0,1))
+        self.assertEqual(Fraction(len(witnesses),8),Fraction(1,4))
+
+    def test_distribution_cost_example(self):
+        self.assertEqual(Fraction(100,4)+Fraction(3,4),Fraction(103,4))
+        self.assertEqual(Fraction(300,4)+Fraction(1,4),Fraction(301,4))
+        self.assertLessEqual(Fraction(301,4),3*Fraction(103,4))
+
 if __name__=="__main__":
     unittest.main()
