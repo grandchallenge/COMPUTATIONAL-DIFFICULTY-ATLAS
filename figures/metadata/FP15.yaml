@@ -1,0 +1,11 @@
+figure_id: FP15
+chapter: C15
+title: Order six exposes factors of 21
+status: latex_svg_candidate_unreviewed
+source: figures/src/progressive/part*.json
+generator: LaTeX and dvisvgm
+generation_command: python figures/src/progressive/generate.py
+output_artifact: figures/generated/FP15.svg
+caption: figures/FP15_CAPTION.md
+misconceptions: 'M07,M18,M20'
+review_required: [mathematical, pedagogical, final_width_typography, accessibility, reproducible_export]

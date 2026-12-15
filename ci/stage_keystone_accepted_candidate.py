@@ -50,6 +50,9 @@ for id, name in FIGURES.items():
         dest = OUT / rel
         dest.parent.mkdir(parents=True, exist_ok=True)
         copyfile(file, dest)
+for id in ("FP10", "FP15"):
+    for rel in (f"figures/generated/{id}.svg", f"figures/{id}_CAPTION.md"):
+        copyfile(ROOT / rel, OUT / rel)
 copyfile(ROOT / "reviews/KEYSTONE_PRIMARY_SOURCES_001.md",
          OUT / "sources/primary_sources.md")
 intro = [
@@ -82,4 +85,4 @@ for id, name in FIGURES.items():
                     "",
                     f"[Mathematical caption and accessibility description]({id}_CAPTION.md)", ""])
 (OUT / "figures" / "index.md").write_text("\n".join(gallery), encoding="utf-8")
-print("Staged 6 editorial chapters, 6 committed SVG figures and source ledger.")
+print("Staged 6 editorial chapters, 6 committed Wolfram SVGs, 2 additional vector candidates and source ledger.")
