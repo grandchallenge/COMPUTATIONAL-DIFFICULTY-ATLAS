@@ -1,0 +1,177 @@
+{
+  "schema": "CDA-CORRECTION-SUCCESSOR-RECONCILIATION/1",
+  "protected_readback": "c4e22fc3449b8d9e2f3a51ced822460f3ff17c68",
+  "date": "2026-12-15",
+  "scope": "Historical correction acceptance and current source continuity, not new chapter admission",
+  "rows": [
+    {
+      "chapter": "C11",
+      "pr": 57,
+      "reviewed_head": "9cf7548d8ec2ed4e3dab16d6ee16dc411b3d30af",
+      "merge": "3cd3e81cc00dec25dcd5d6338b1f896e9438b1c3",
+      "review_comment": "https://github.com/grandchallenge/COMPUTATIONAL-DIFFICULTY-ATLAS/pull/57#issuecomment-6244722160",
+      "original_return": "https://github.com/grandchallenge/COMPUTATIONAL-DIFFICULTY-ATLAS/issues/43#issuecomment-6116953545",
+      "reviewed_sha256": "12fdedce1d5864ccb2f61ade73c690bb7a5cd3afa50cc9759833e9d5392c6f75",
+      "current_sha256": "4f0e810a86268624bc4daba9b108f63d6aac803c459d62a0aa6f615b6ed78526",
+      "checks": [
+        {
+          "id": 117564734303,
+          "conclusion": "success"
+        },
+        {
+          "id": 117564733597,
+          "conclusion": "success"
+        },
+        {
+          "id": 117564733048,
+          "conclusion": "success"
+        }
+      ],
+      "review_provenance": "SAME_SYSTEM_SEPARATE_LOGICAL_PASS",
+      "current_diff": "FIGURE_OBLIGATION_PARAGRAPH_AND_CANDIDATE_LINK_ONLY",
+      "figure_id": "FP11",
+      "figure_check": "QBF winning-response table and two universal branches",
+      "figure_status": "FINITE_EXAMPLE_AND_VECTOR_XML_CHECKED__FINAL_REVIEW_PENDING",
+      "final_chapter_admission": "NOT_ESTABLISHED_BY_THIS_RECEIPT"
+    },
+    {
+      "chapter": "C12",
+      "pr": 56,
+      "reviewed_head": "0bc3dcbf87279f316f7dcfe05e63f2453bcd1666",
+      "merge": "d45d47a2b50e8c50e9587f8f11a4b642a28cd0c2",
+      "review_comment": "https://github.com/grandchallenge/COMPUTATIONAL-DIFFICULTY-ATLAS/pull/56#issuecomment-6244564525",
+      "original_return": "https://github.com/grandchallenge/COMPUTATIONAL-DIFFICULTY-ATLAS/issues/44#issuecomment-6116953921",
+      "reviewed_sha256": "c7176e92dfd9c0c39bae9460fc6fbf7868902e734291ba4aed8e36036014c4bd",
+      "current_sha256": "efa78d15bb88fe72478f2a9681d3c3052ce0481032a99cbef74fc6b68c004922",
+      "checks": [
+        {
+          "id": 117561099236,
+          "conclusion": "success"
+        },
+        {
+          "id": 117561099214,
+          "conclusion": "success"
+        },
+        {
+          "id": 117561099079,
+          "conclusion": "success"
+        }
+      ],
+      "review_provenance": "SAME_SYSTEM_SEPARATE_LOGICAL_PASS",
+      "current_diff": "FIGURE_OBLIGATION_PARAGRAPH_AND_CANDIDATE_LINK_ONLY",
+      "figure_id": "FP12",
+      "figure_check": "Three-bit counter cycle; no intrinsic task lower bound",
+      "figure_status": "FINITE_EXAMPLE_AND_VECTOR_XML_CHECKED__FINAL_REVIEW_PENDING",
+      "final_chapter_admission": "NOT_ESTABLISHED_BY_THIS_RECEIPT"
+    },
+    {
+      "chapter": "C13",
+      "pr": 54,
+      "reviewed_head": "862b3e709d52c9c025bf3fb2b4eabdf694a7a04b",
+      "merge": "ebcb05dd61fa1b311907b38c75589f0ecb8f4dc1",
+      "review_comment": "https://github.com/grandchallenge/COMPUTATIONAL-DIFFICULTY-ATLAS/pull/54#issuecomment-6243922088",
+      "original_return": "https://github.com/grandchallenge/COMPUTATIONAL-DIFFICULTY-ATLAS/issues/49#issuecomment-6116967217",
+      "reviewed_sha256": "ee084eb3a6381a9f50b403a0f3b66a0037a01989e7c357920d3f0f9ec26252cc",
+      "current_sha256": "6d443e3c1d5a0689471bf00c0acfd6ac600cdde6fd02cc6533e1fa5d071a43aa",
+      "checks": [
+        {
+          "id": 117546902943,
+          "conclusion": "success"
+        },
+        {
+          "id": 117546902677,
+          "conclusion": "success"
+        },
+        {
+          "id": 117546902623,
+          "conclusion": "success"
+        }
+      ],
+      "review_provenance": "SAME_SYSTEM_SEPARATE_LOGICAL_PASS",
+      "current_diff": "FIGURE_OBLIGATION_PARAGRAPH_AND_CANDIDATE_LINK_ONLY",
+      "figure_id": "FP13",
+      "figure_check": "Three perfect matchings and determinant minus one",
+      "figure_status": "FINITE_EXAMPLE_AND_VECTOR_XML_CHECKED__FINAL_REVIEW_PENDING",
+      "final_chapter_admission": "NOT_ESTABLISHED_BY_THIS_RECEIPT"
+    },
+    {
+      "chapter": "C14",
+      "pr": 55,
+      "reviewed_head": "3380286edd00426c8797f5a01ca43b53f9cc21a9",
+      "merge": "01114316d881221f9147228ca46e665306107e6c",
+      "review_comment": "https://github.com/grandchallenge/COMPUTATIONAL-DIFFICULTY-ATLAS/pull/55#issuecomment-6244409443",
+      "original_return": "https://github.com/grandchallenge/COMPUTATIONAL-DIFFICULTY-ATLAS/issues/50#issuecomment-6116967641",
+      "reviewed_sha256": "a8148e4bc312be9af98182fbabef1db929c7c9b30a3a23d2f43dbfc9c4d57457",
+      "current_sha256": "cc4d21d6e6676460adce2737665011fc69f08b11fa105cddf02edc0fafd76e98",
+      "checks": [
+        {
+          "id": 117557649653,
+          "conclusion": "success"
+        },
+        {
+          "id": 117557649003,
+          "conclusion": "success"
+        },
+        {
+          "id": 117557648678,
+          "conclusion": "success"
+        }
+      ],
+      "review_provenance": "SAME_SYSTEM_SEPARATE_LOGICAL_PASS",
+      "current_diff": "FIGURE_OBLIGATION_PARAGRAPH_AND_CANDIDATE_LINK_ONLY",
+      "figure_id": "FP14",
+      "figure_check": "Polynomial evaluation modulo seven; two misses in four uniform trials",
+      "figure_status": "FINITE_EXAMPLE_AND_VECTOR_XML_CHECKED__FINAL_REVIEW_PENDING",
+      "final_chapter_admission": "NOT_ESTABLISHED_BY_THIS_RECEIPT"
+    },
+    {
+      "chapter": "C16",
+      "pr": 61,
+      "reviewed_head": "dd0a3ad921772b861db751c8ce2640394077c531",
+      "merge": "1a01c2ad9eeb11f5d133a96913175062637656ee",
+      "review_comment": "https://github.com/grandchallenge/COMPUTATIONAL-DIFFICULTY-ATLAS/pull/61#issuecomment-6246789063",
+      "original_return": null,
+      "reviewed_sha256": "468e4c7302eccf8535515ca323efa11df6a413dc0b92cd89f7b4f361e12f4be8",
+      "current_sha256": "50078d8b0558bc4c410b35dc42af5df45d3069d15f88cda2b965068686427f1d",
+      "checks": [
+        {
+          "id": 117610716774,
+          "conclusion": "success"
+        },
+        {
+          "id": 117610716554,
+          "conclusion": "success"
+        },
+        {
+          "id": 117610716464,
+          "conclusion": "success"
+        }
+      ],
+      "review_provenance": "SAME_SYSTEM_SEPARATE_LOGICAL_PASS",
+      "current_diff": "FIGURE_OBLIGATION_PARAGRAPH_AND_CANDIDATE_LINK_ONLY",
+      "figure_id": "FP16",
+      "figure_check": "256 parity inputs; seven XOR operations and depth three",
+      "figure_status": "FINITE_EXAMPLE_AND_VECTOR_XML_CHECKED__FINAL_REVIEW_PENDING",
+      "final_chapter_admission": "NOT_ESTABLISHED_BY_THIS_RECEIPT"
+    }
+  ],
+  "execution_captures": [
+    "53e6a2901ee44a80af9dee9351979cd0",
+    "9411b77f6ce44ca08cecf7fc16074b27",
+    "888e628cc6644d6aaa8b6d0d92b83ed0",
+    "8a09dbb9e034421fab15a3ee7eb66310",
+    "a3243ba946f344c69b24cdb19cb37035"
+  ],
+  "counts": {
+    "explicit_chapter_admissions": 12,
+    "reviewed_correction_successors": 5,
+    "remaining_editorial_candidates": 6,
+    "total": 23
+  },
+  "limits": [
+    "No distinct-human or independently authenticated execution review inferred.",
+    "The current chapters have different whole-file hashes; unchanged mathematical text is verified by exact diff, not asserted byte identity.",
+    "SVG structure and finite example checks are not full visual or reproducible-export acceptance.",
+    "No public release, certification, final chapter admission, or publication authorization is created."
+  ]
+}

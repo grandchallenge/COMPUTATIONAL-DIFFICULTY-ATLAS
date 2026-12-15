@@ -38,7 +38,7 @@ The six-keystone preview renderer uses strict MkDocs, MathJax, Chromium layout r
 
 ## Integrated editorial candidate
 
-This candidate includes all 23 manuscripts. Twelve chapters have explicit admission records listed above. Five additional manuscripts (C11–C14, C16) were merged as reviewed correction successors in PRs #54–#57 and #61; their final chapter admission receipts must be reconciled. Six new chapters (C17–C19, C21–C23) are editorial candidates, not independently certified or approved for publication.
+This candidate includes all 23 manuscripts. Twelve chapters have explicit admission records listed above. Five additional manuscripts (C11–C14, C16) were merged as reviewed correction successors in PRs #54–#57 and #61; their [exact-head correction evidence and current mathematical-text continuity are reconciled](reviews/CDA_FIVE_CORRECTION_SUCCESSORS_RECONCILIATION.md); final chapter admission remains pending. Six new chapters (C17–C19, C21–C23) are editorial candidates, not independently certified or approved for publication.
 
 Build the complete review edition locally:
 
@@ -55,4 +55,4 @@ The repository-pinned MathJax assets support offline rendering. Browser replay i
 - [Mathematical typography and figure production](governance/VISUAL_PRODUCTION_SPEC.md)
 - [Wolfram save-before-display policy](governance/WOLFRAM_SAVE_BEFORE_DISPLAY.md)
 
-Six source-committed Wolfram SVG candidates are attached to the keystones. Planned figures for C02, C03 and C06–C09, C11 and C12 remain unproduced; no unsaved large Wolfram render should be displayed as a substitute.
+The keystone Wolfram figures and 16 progressive LaTeX/dvisvgm vector candidates (FP02, FP03, FP06–FP09, FP11–FP14, FP16–FP19, FP21–FP22), plus seven F23 map candidates, are source-persisted. They are not final accepted illustrations. FP11–FP14 and FP16 have passed bounded finite-example and vector XML checks; final-width visual inspection, reproducible export and accessibility review remain open. Preserve the generator-specific source provenance and save-before-display discipline.
