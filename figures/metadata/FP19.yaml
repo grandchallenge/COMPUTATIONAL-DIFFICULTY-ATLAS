@@ -1,6 +1,6 @@
 figure_id: FP19
 chapter: C19
-title: Probability mass is not runtime contribution
+title: One graph, different probability weights
 status: latex_svg_candidate_unreviewed
 source: figures/src/progressive/part*.json
 generator: LaTeX and dvisvgm

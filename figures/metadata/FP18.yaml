@@ -1,6 +1,6 @@
 figure_id: FP18
 chapter: C18
-title: Matching lower bound and approximation
+title: Same graph, two maximal matchings
 status: latex_svg_candidate_unreviewed
 source: figures/src/progressive/part*.json
 generator: LaTeX and dvisvgm

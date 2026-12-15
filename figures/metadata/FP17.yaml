@@ -1,6 +1,6 @@
 figure_id: FP17
 chapter: C17
-title: Parameter dependence changes the exponent
+title: One edge forces a complete search branch
 status: latex_svg_candidate_unreviewed
 source: figures/src/progressive/part*.json
 generator: LaTeX and dvisvgm
