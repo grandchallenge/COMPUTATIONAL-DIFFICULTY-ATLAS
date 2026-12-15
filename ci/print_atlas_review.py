@@ -14,6 +14,7 @@ from pypdf.generic import IndirectObject
 import markdown
 from playwright.sync_api import sync_playwright
 from pypdf import PdfReader
+from book_reading import BOOK, reading_chapter, part_for
 ROOT=Path(__file__).resolve().parents[1]
 SITE=ROOT/"build/atlas-site"
 OUT=ROOT/"build/atlas-print-review"
@@ -32,13 +33,29 @@ titles=[]
 articles=[]
 for n in range(1,24):
     id=f"C{n:02}"
-    source=(ROOT/"chapters"/(id+".md")).read_text()
+    source=reading_chapter((ROOT/"chapters"/(id+".md")).read_text(),n)
+    part=part_for(n)
+    if n==part["start"]:
+        previous = next((p for p in BOOK["parts"] if p["end"] == n-1), None)
+        reflection = (f'<p class="reflection"><strong>Before moving on.</strong> {html.escape(previous["checkpoint"])}</p>'
+                      if previous else "")
+        articles.append(f'<section class="part" id="part-{n}"><h2>{html.escape(part["title"])}</h2>{reflection}<p>{html.escape(part["intro"])}</p></section>')
     title=source.splitlines()[0].removeprefix("# ")
     titles.append((id,title))
     body=markdown.markdown("\n".join(source.splitlines()[1:]),extensions=["tables","fenced_code","pymdownx.arithmatex"],extension_configs={"pymdownx.arithmatex":{"generic":True}})
     body=re.sub(r"<(/?)h([2-5])>",lambda m:f"<{m[1]}h{int(m[2])+1}>",body)
     body=body.replace('src="../figures/','src="figures/')
     body=re.sub(r'href="\.\./figures/([^"]+)_CAPTION\.md"',r'href="#caption-\1"',body)
+    # Keep each actual illustration and its short caption together; do not
+    # wrap MathJax SVGs or the longer surrounding exposition.
+    body=re.sub(r'(<p><img\b[^>]*></p>)\s*(<p>(?:<em>Figure|<a href="#caption-)[\s\S]*?</p>)',
+                r'<div class="illustration">\1\2</div>',body)
+    if n<23:
+        body+=f'<p class="transition"><strong>Read onward.</strong> {html.escape(BOOK["bridges"][n-1])}</p>'
+    else:
+        body+='<h3>After the atlas</h3>'+markdown.markdown(BOOK["closing"])
+    if n==23:
+        body+=f'<p class="reflection"><strong>Part reflection.</strong> {html.escape(part["checkpoint"])}</p>'
     articles.append(f'<article id="{id}"><h2>{html.escape(title)}</h2>{body}</article>')
 captions=[]
 for p in sorted((ROOT/"figures").glob("*_CAPTION.md")):
@@ -51,7 +68,10 @@ for p in sorted((ROOT/"figures").glob("*_CAPTION.md")):
     # Caption-relative local links become durable exact-commit repository links.
     content=re.sub(r'href="(?!https?://|#|mailto:)([^"]+)"',lambda m:'href="https://github.com/grandchallenge/COMPUTATIONAL-DIFFICULTY-ATLAS/blob/'+commit+'/figures/'+html.escape(m[1],quote=True)+'"',content)
     captions.append(f'<section id="caption-{p.stem.removesuffix("_CAPTION")}"><h3>{html.escape(title)}</h3>{content}</section>')
-toc="".join(f'<li><a href="#{id}">{html.escape(title)}</a></li>' for id,title in titles)
+toc="".join(f'<li><strong><a href="#part-{part["start"]}">{html.escape(part["title"])}</a></strong><ul>'+ 
+            "".join(f'<li><a href="#{id}">{html.escape(title)}</a></li>' for id,title in titles[part["start"]-1:part["end"]])+
+            '</ul></li>' for part in BOOK["parts"])
+preface=markdown.markdown(BOOK["preface"])
 css=r"""
 @page {size:A4; margin:18mm 17mm 18mm 17mm; @bottom-center {content:counter(page);font-size:9pt}}
 html{font-family:Georgia,'Times New Roman',serif;font-size:11pt;color:#111;background:white}
@@ -60,9 +80,28 @@ h1{font-size:28pt;line-height:1.14}
 h2{font-size:22pt;line-height:1.2}
 h3{font-size:15pt}h4{font-size:12pt}
 h1,h2,h3,h4{break-after:avoid}
-article, .appendix{break-before:page}
+/* Flow chapters within each part, instead of forcing a nearly empty final
+   page to be followed by a mandatory page break. Part openings retain a
+   deliberate page boundary and a compact introduction. */
+.part,.appendix{break-before:page}
+.part{border-top:2pt solid #172c42;padding-top:14pt;margin-bottom:18pt;break-inside:avoid}
+.part h2{color:#172c42;font-size:25pt;margin:0 0 10pt}
+article{margin-top:24pt}
+article>h2{border-top:0.65pt solid #aeb6bf;padding-top:12pt;margin-bottom:12pt;color:#172c42}
+.illustration{break-inside:avoid;margin:10pt 0}
+.illustration p{margin:4pt 0;font-size:10pt}
+.transition,.reflection{border-left:2pt solid #aeb6bf;padding-left:9pt;margin:12pt 0;break-inside:avoid}
+.reflection{background:#f2f4f5;padding:9pt}
+.toc ul{margin:3pt 0 8pt;padding-left:18pt;list-style:none}
+.toc li{margin:0 0 3pt}
+.toc>ol{list-style:none;padding-left:0}
+.preface{break-before:page;break-after:page}
+.cover{padding-top:36mm}
+.cover h1{font-size:32pt;max-width:90%;color:#172c42}
+.cover .subtitle{font-size:14pt;color:#465566;line-height:1.4}
+
 p,li{orphans:3;widows:3}
-img{display:block;max-width:100%;max-height:165mm;width:auto;height:auto;margin:8pt auto}
+img{display:block;max-width:100%;max-height:130mm;width:auto;height:auto;margin:8pt auto}
 p:has(>img){break-inside:avoid}
 pre{white-space:pre-wrap;font-size:9pt;break-inside:avoid}
 table{border-collapse:collapse;max-width:100%;font-size:10pt}
@@ -72,7 +111,7 @@ mjx-container[display="true"]{break-inside:avoid;max-width:100%;overflow-wrap:no
 a{color:#222;text-decoration:underline}
 .cover{break-after:page}.toc{break-after:page}
 """
-doc=f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><title>A Mathematical Atlas of Computational Difficulty — Review edition</title><style>{css}</style><script>window.MathJax={{options:{{enableAssistiveMml:true}}}};</script><script defer src="assets/mathjax-3.2.2-tex-mml-svg.js"></script></head><body><main><section class="cover"><h1>A Mathematical Atlas of Computational Difficulty</h1><p>Grand Challenge Labs</p><p><strong>Editorial review candidate — not approved for publication.</strong></p><p>Source revision: {commit}</p></section><nav class="toc" aria-label="Table of contents"><h2>Contents</h2><ol>{toc}<li><a href="#captions">Figure descriptions and provenance</a></li></ol></nav>{''.join(articles)}<section class="appendix" id="captions"><h2>Figure descriptions and provenance</h2>{''.join(captions)}</section></main></body></html>"""
+doc=f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><title>A Mathematical Atlas of Computational Difficulty — Review edition</title><style>{css}</style><script>window.MathJax={{options:{{enableAssistiveMml:true}}}};</script><script defer src="assets/mathjax-3.2.2-tex-mml-svg.js"></script></head><body><main><section class="cover"><h1>A Mathematical Atlas of Computational Difficulty</h1><p class="subtitle">Tasks, resources, reductions and the limits of computation</p><p>Grand Challenge Labs</p><p><strong>Editorial review candidate — not approved for publication.</strong></p><p>Source revision: {commit}</p></section><section class="preface"><h2>How to read this book</h2>{preface}</section><nav class="toc" aria-label="Table of contents"><h2>Contents</h2><ol>{toc}<li><a href="#captions">Figure descriptions and provenance</a></li></ol></nav>{''.join(articles)}<section class="appendix" id="captions"><h2>Figure descriptions and provenance</h2>{''.join(captions)}</section></main></body></html>"""
 (SITE/"print-review.html").write_text(doc)
 class Quiet(SimpleHTTPRequestHandler):
     def log_message(self,*args): pass

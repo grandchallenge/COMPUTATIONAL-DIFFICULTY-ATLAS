@@ -107,5 +107,20 @@ class FinalSix(unittest.TestCase):
         self.assertIn('box gives the many-one contract', source)
         self.assertNotIn('No adjacent strictness follows', source)
 
+class BookReadingTests(unittest.TestCase):
+    def test_reading_projection_preserves_chapter_text(self):
+        import sys
+        sys.path.insert(0, str(ROOT/"ci"))
+        from book_reading import BOOK, reading_chapter, part_for
+        self.assertEqual(len(BOOK["bridges"]), 22)
+        self.assertEqual(len(BOOK["parts"]), 5)
+        for n in range(1,24):
+            source=(ROOT/"chapters"/f"C{n:02}.md").read_text()
+            expected="".join(line for i,line in enumerate(source.splitlines(keepends=True))
+                             if not (i<6 and line.startswith("**Status:**")))
+            self.assertEqual(reading_chapter(source,n),expected)
+            self.assertLessEqual(part_for(n)["start"],n)
+            self.assertGreaterEqual(part_for(n)["end"],n)
+
 if __name__=="__main__":
     unittest.main()
