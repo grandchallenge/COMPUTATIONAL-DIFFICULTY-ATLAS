@@ -20,7 +20,7 @@ Construct the table recurrence, compute both answers, account for its resources 
 
 **Part I — Transporting a solver** (C01, C05)
 
-PARTITION asks whether a list of positive binary integers can be divided into two groups of equal sum. Given a SUBSET SUM instance with total weight $S$ and $0<T<S$, append two additional positions of weights $2S-T$ and $S+T$.
+PARTITION asks whether a list of positive binary integers can be divided into two groups of equal sum (empty groups are allowed). Given a SUBSET SUM instance with total weight $S$ and $0<T<S$, append two additional positions of weights $2S-T$ and $S+T$.
 
 For weights $(3,5,6)$ and targets 8 and 7, compute the translated lists. Prove both implications of the proposed reduction, handle the remaining target cases, and account for output bit length.
 

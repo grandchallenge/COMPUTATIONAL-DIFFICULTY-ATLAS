@@ -14,7 +14,7 @@ from pypdf.generic import IndirectObject
 import markdown
 from playwright.sync_api import sync_playwright
 from pypdf import PdfReader
-from book_reading import BOOK, reading_chapter, part_for
+from book_reading import BOOK, reading_chapter, part_for, WORKSHOP, SOLUTIONS, WORKSHOP_IDS, part_workshop_ids
 ROOT=Path(__file__).resolve().parents[1]
 SITE=ROOT/"build/atlas-site"
 OUT=ROOT/"build/atlas-print-review"
@@ -39,6 +39,9 @@ for n in range(1,24):
         previous = next((p for p in BOOK["parts"] if p["end"] == n-1), None)
         reflection = (f'<p class="reflection"><strong>Before moving on.</strong> {html.escape(previous["checkpoint"])}</p>'
                       if previous else "")
+        if previous:
+            pair=part_workshop_ids(previous["end"])
+            reflection += '<p class="reflection">Transfer workshop: attempt ' + ' and '.join(f'<a href="#exercise-{i}">{i}</a>' for i in pair) + ' before reading the solutions.</p>'
         articles.append(f'<section class="part" id="part-{n}"><h2>{html.escape(part["title"])}</h2>{reflection}<p>{html.escape(part["intro"])}</p></section>')
     title=source.splitlines()[0].removeprefix("# ")
     titles.append((id,title))
@@ -56,6 +59,8 @@ for n in range(1,24):
         body+='<h3>After the atlas</h3>'+markdown.markdown(BOOK["closing"])
     if n==23:
         body+=f'<p class="reflection"><strong>Part reflection.</strong> {html.escape(part["checkpoint"])}</p>'
+    if n==23:
+        body += '<p class="reflection">Transfer workshop: attempt <a href="#exercise-W09">W09</a> and <a href="#exercise-W10">W10</a>.</p>'
     articles.append(f'<article id="{id}"><h2>{html.escape(title)}</h2>{body}</article>')
 captions=[]
 for p in sorted((ROOT/"figures").glob("*_CAPTION.md")):
@@ -72,6 +77,19 @@ toc="".join(f'<li><strong><a href="#part-{part["start"]}">{html.escape(part["tit
             "".join(f'<li><a href="#{id}">{html.escape(title)}</a></li>' for id,title in titles[part["start"]-1:part["end"]])+
             '</ul></li>' for part in BOOK["parts"])
 preface=markdown.markdown(BOOK["preface"])
+def workshop_section(source, section_id, item_prefix):
+    title, content = source.split("\n",1)
+    rendered=markdown.markdown(content,extensions=["tables","pymdownx.arithmatex"],extension_configs={"pymdownx.arithmatex":{"generic":True}})
+    rendered=re.sub(r"<h2>(W[0-9]{2})</h2>",lambda m:f'<h3 id="{item_prefix}-{m[1]}">{m[1]}</h3>',rendered)
+    if item_prefix=="exercise":
+        rendered=re.sub(r'<h3 id="exercise-(W[0-9]{2})">(W[0-9]{2})</h3>',lambda m:m[0]+f'<p class="workshop-key"><a href="#solution-{m[1]}">Solution {m[1]}</a> (after attempting)</p>',rendered)
+    else:
+        rendered=re.sub(r'<h3 id="solution-(W[0-9]{2})">(W[0-9]{2})</h3>',lambda m:m[0]+f'<p class="workshop-key"><a href="#exercise-{m[1]}">Return to investigation {m[1]}</a></p>',rendered)
+    rendered=rendered.replace("<h2>","<h3>").replace("</h2>","</h3>")
+    return f'<section class="appendix workshop" id="{section_id}"><h2>{html.escape(title.removeprefix("# "))}</h2>{rendered}</section>'
+workshop_html=workshop_section(WORKSHOP,"workshop","exercise")
+solutions_html=workshop_section(SOLUTIONS,"solutions","solution")
+
 css=r"""
 @page {size:A4; margin:18mm 17mm 18mm 17mm; @bottom-center {content:counter(page);font-size:9pt}}
 html{font-family:Georgia,'Times New Roman',serif;font-size:11pt;color:#111;background:white}
@@ -79,6 +97,7 @@ body{margin:0;line-height:1.43;overflow-wrap:anywhere}
 h1{font-size:28pt;line-height:1.14}
 h2{font-size:22pt;line-height:1.2}
 h3{font-size:15pt}h4{font-size:12pt}
+.workshop-key{font-size:10pt;color:#465566;break-after:avoid;margin-top:-4pt}
 h1,h2,h3,h4{break-after:avoid}
 /* Flow chapters within each part, instead of forcing a nearly empty final
    page to be followed by a mandatory page break. Part openings retain a
@@ -111,7 +130,7 @@ mjx-container[display="true"]{break-inside:avoid;max-width:100%;overflow-wrap:no
 a{color:#222;text-decoration:underline}
 .cover{break-after:page}.toc{break-after:page}
 """
-doc=f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><title>A Mathematical Atlas of Computational Difficulty — Review edition</title><style>{css}</style><script>window.MathJax={{options:{{enableAssistiveMml:true}}}};</script><script defer src="assets/mathjax-3.2.2-tex-mml-svg.js"></script></head><body><main><section class="cover"><h1>A Mathematical Atlas of Computational Difficulty</h1><p class="subtitle">Tasks, resources, reductions and the limits of computation</p><p>Grand Challenge Labs</p><p><strong>Editorial review candidate — not approved for publication.</strong></p><p>Source revision: {commit}</p></section><section class="preface"><h2>How to read this book</h2>{preface}</section><nav class="toc" aria-label="Table of contents"><h2>Contents</h2><ol>{toc}<li><a href="#captions">Figure descriptions and provenance</a></li></ol></nav>{''.join(articles)}<section class="appendix" id="captions"><h2>Figure descriptions and provenance</h2>{''.join(captions)}</section></main></body></html>"""
+doc=f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><title>A Mathematical Atlas of Computational Difficulty — Review edition</title><style>{css}</style><script>window.MathJax={{options:{{enableAssistiveMml:true}}}};</script><script defer src="assets/mathjax-3.2.2-tex-mml-svg.js"></script></head><body><main><section class="cover"><h1>A Mathematical Atlas of Computational Difficulty</h1><p class="subtitle">Tasks, resources, reductions and the limits of computation</p><p>Grand Challenge Labs</p><p><strong>Editorial review candidate — not approved for publication.</strong></p><p>Source revision: {commit}</p></section><section class="preface"><h2>How to read this book</h2>{preface}</section><nav class="toc" aria-label="Table of contents"><h2>Contents</h2><ol>{toc}<li><a href="#workshop">The transfer workshop</a></li><li><a href="#solutions">Worked solutions and self-assessment</a></li><li><a href="#captions">Figure descriptions and provenance</a></li></ol></nav>{''.join(articles)}{workshop_html}{solutions_html}<section class="appendix" id="captions"><h2>Figure descriptions and provenance</h2>{''.join(captions)}</section></main></body></html>"""
 (SITE/"print-review.html").write_text(doc)
 class Quiet(SimpleHTTPRequestHandler):
     def log_message(self,*args): pass
@@ -131,6 +150,8 @@ try:
         page.emulate_media(media="print")
         evidence=page.evaluate("""() => ({
           articles:document.querySelectorAll('article').length,
+          workshopInvestigations:document.querySelectorAll('#workshop h3[id^=exercise-]').length,
+          workshopSolutions:document.querySelectorAll('#solutions h3[id^=solution-]').length,
           math:document.querySelectorAll('mjx-container').length,
           assistive:document.querySelectorAll('mjx-assistive-mml').length,
           mathErrors:document.querySelectorAll('mjx-merror,[data-mml-node=merror]').length,
@@ -140,6 +161,7 @@ try:
           lang:document.documentElement.lang,
           overflow:document.body.scrollWidth>document.documentElement.clientWidth+24
         })""")
+        assert evidence["workshopInvestigations"]==evidence["workshopSolutions"]==len(WORKSHOP_IDS)
         assert evidence["articles"]==23 and evidence["math"]>1000 and evidence["assistive"]==evidence["math"] and evidence["images"]>=29,evidence
         assert not (evidence["mathErrors"] or evidence["badImages"] or evidence["badLinks"] or errors),evidence
         # Preserve browser MathML in the HTML artifact. Chromium PDF does not
@@ -193,6 +215,9 @@ def flatten(items):
             yield str(getattr(item,"title",""))
 bookmarks=list(flatten(reader.outline))
 chapter_bookmarks=[id for id,title in titles if any(t.startswith(id+" ") for t in bookmarks)]
+workshop_bookmarks=sum(bookmarks.count(key) for key in WORKSHOP_IDS)
+assert workshop_bookmarks==2*len(WORKSHOP_IDS),(workshop_bookmarks,bookmarks)
+
 roles=Counter()
 alt=Counter()
 seen=set()
@@ -220,7 +245,7 @@ assert marked and tagged and len(chapter_bookmarks)==23 and len(reader.pages)>23
 assert alt["math"]==evidence["math"] and alt["other"]==evidence["images"],(alt,evidence)
 assert str(root.get("/Lang",""))=="en"
 evidence.update(source_commit=commit,pages=len(reader.pages),tagged=tagged,marked=marked,
-    outline_entries=len(bookmarks),chapter_bookmarks=len(chapter_bookmarks),
+    outline_entries=len(bookmarks),chapter_bookmarks=len(chapter_bookmarks),workshop_bookmarks=workshop_bookmarks,
     pdf_lang=str(root.get("/Lang","")),pdf_structure_roles=dict(roles),
     pdf_math_tex_alt=alt["math"],pdf_illustration_alt=alt["other"],
     pdf_sha256=sha256(pdf.read_bytes()).hexdigest(),pdf_bytes=pdf.stat().st_size,

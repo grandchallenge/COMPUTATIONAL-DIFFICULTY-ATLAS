@@ -2,7 +2,7 @@
 from pathlib import Path
 from shutil import copyfile, rmtree
 from hashlib import sha256
-from book_reading import BOOK, reading_chapter, part_for
+from book_reading import BOOK, reading_chapter, part_for, WORKSHOP, SOLUTIONS, part_workshop_ids
 ROOT=Path(__file__).resolve().parents[1]
 OUT=ROOT/"build"/"atlas-docs"
 if OUT.exists():
@@ -29,11 +29,24 @@ for n in range(1,24):
         chapter += "\n\n## After the atlas\n\n"+BOOK["closing"]+"\n"
     if n==part["end"]:
         chapter += "\n\n**Part reflection.** "+part["checkpoint"]+"\n"
+        pair=part_workshop_ids(n)
+        chapter += "\n**Transfer workshop.** Attempt " + " and ".join(f"[{i}](../workshop.md#{i.lower()})" for i in pair) + " before reading the worked solutions.\n"
+
     (OUT/"chapters"/name).write_text(chapter)
 for source in (ROOT/"figures/generated").iterdir():
     if source.is_file():
         copyfile(source,OUT/"figures/generated"/source.name)
 for source in (ROOT/"figures").glob("*_CAPTION.md"):
     copyfile(source,OUT/"figures"/source.name)
+def keyed_links(source, target, label):
+    for i in range(1,11):
+        key=f"W{i:02}"
+        marker=f"## {key}\n"
+        assert source.count(marker)==1
+        source=source.replace(marker,marker+f"\n[{label} {key}]({target}#{key.lower()})\n")
+    return source
+(OUT/"workshop.md").write_text(keyed_links(WORKSHOP,"solutions.md","Solution after attempting"))
+(OUT/"solutions.md").write_text(keyed_links(SOLUTIONS,"workshop.md","Return to investigation"))
+index.extend(["","## Cumulative practice","","- [The transfer workshop: ten investigations](workshop.md)","- [Worked solutions and self-assessment](solutions.md)"])
 (OUT/"index.md").write_text("\n".join(index)+"\n")
 print("Staged 23 chapters for review only.")

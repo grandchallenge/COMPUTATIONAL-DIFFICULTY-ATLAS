@@ -85,7 +85,7 @@ $$
 
 For 0 to 7 with $k=3$, this is 7: the path is 0, 1, 2, 3, 4, 5, 6, 7.
 
-**4. Guarantee.** The symbolic formula is correct because reaching $v$ requires precisely that congruence; all nonnegative solutions differ by multiples of $2^k$, so the least is the stated residue. Every valid pair is reachable, including equal endpoints by a zero-length path. Binary subtraction modulo $2^k$ can be performed in time polynomial in $k$; reachability itself is immediate after validation. An explicit BFS is also correct, but need not be efficient in the compact representation.
+**4. Guarantee.** The symbolic formula is correct because reaching $v$ requires precisely that congruence; all nonnegative solutions differ by multiples of $2^k$, so the least is the stated residue. Every valid pair is reachable, including equal endpoints by a zero-length path. Binary subtraction modulo $2^k$ can be performed in time polynomial in $k$; reachability itself is immediate after validation. An explicit BFS is also correct, but generating the adjacency lists already emits exponentially many vertex and edge records; the BFS core scans at most that many. A direct walk needs only a current vertex and a step counter, or $O(k)$ work bits, even when its step count is exponential.
 
 **5. Obstruction.** A direct walk to the target can take $2^k-1$ transitions. That describes a particular mechanism, not the cost of every algorithm returning a bit or a binary distance. If the requested output lists every vertex on the shortest path, the 0-to-all-ones instance really does require exponentially many output symbols under that representation. That output-length lower bound belongs to the explicit-path task.
 
@@ -107,7 +107,7 @@ For 101 versus 100, $d=001$. Accept masks 000, 010, 100 and 110; reject 001, 011
 
 **5. Obstruction.** Exponential decay of an error probability is not exponential improvement in running time. For explicitly available strings, deterministic equality takes $O(n)$ bit comparisons and makes no errors. The randomized algorithm is not a faster general equality algorithm in this model.
 
-**6. Transfer.** The probability guarantee is worst-case over input pairs, and over independent algorithmic randomness for each pair. It therefore holds after averaging over any input-pair distribution independent of the masks. A different communication model, in which distant parties hold the strings, would require a new accounting of shared randomness and communication. Reusing one mask $q$ times would not give the independent-repetition error bound.
+**6. Transfer.** The probability bound holds for every fixed input pair, with probability taken over the independent random masks. It therefore holds after averaging over any input-pair distribution independent of the masks. A different communication model, in which distant parties hold the strings, would require a new accounting of shared randomness and communication. Reusing one mask $q$ times would not give the independent-repetition error bound.
 
 ## W06
 
