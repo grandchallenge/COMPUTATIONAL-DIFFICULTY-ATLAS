@@ -36,7 +36,10 @@ for n in range(1,24):
     source=reading_chapter((ROOT/"chapters"/(id+".md")).read_text(),n)
     part=part_for(n)
     if n==part["start"]:
-        articles.append(f'<section class="part" id="part-{n}"><h2>{html.escape(part["title"])}</h2><p>{html.escape(part["intro"])}</p></section>')
+        previous = next((p for p in BOOK["parts"] if p["end"] == n-1), None)
+        reflection = (f'<p class="reflection"><strong>Before moving on.</strong> {html.escape(previous["checkpoint"])}</p>'
+                      if previous else "")
+        articles.append(f'<section class="part" id="part-{n}"><h2>{html.escape(part["title"])}</h2>{reflection}<p>{html.escape(part["intro"])}</p></section>')
     title=source.splitlines()[0].removeprefix("# ")
     titles.append((id,title))
     body=markdown.markdown("\n".join(source.splitlines()[1:]),extensions=["tables","fenced_code","pymdownx.arithmatex"],extension_configs={"pymdownx.arithmatex":{"generic":True}})
@@ -51,7 +54,7 @@ for n in range(1,24):
         body+=f'<p class="transition"><strong>Read onward.</strong> {html.escape(BOOK["bridges"][n-1])}</p>'
     else:
         body+='<h3>After the atlas</h3>'+markdown.markdown(BOOK["closing"])
-    if n==part["end"]:
+    if n==23:
         body+=f'<p class="reflection"><strong>Part reflection.</strong> {html.escape(part["checkpoint"])}</p>'
     articles.append(f'<article id="{id}"><h2>{html.escape(title)}</h2>{body}</article>')
 captions=[]
