@@ -158,5 +158,76 @@ class PedagogicalThreads(unittest.TestCase):
         self.assertEqual(Fraction(300,4)+Fraction(1,4),Fraction(301,4))
         self.assertLessEqual(Fraction(301,4),3*Fraction(103,4))
 
+class RemainingAnchorThreads(unittest.TestCase):
+    def test_reachability_boolean_squaring(self):
+        from functools import lru_cache
+        # Exhaust all directed loop-free graphs on four vertices.
+        n=4
+        pairs=[(u,v) for u in range(n) for v in range(n) if u!=v]
+        for mask in range(1<<len(pairs)):
+            edges={e for i,e in enumerate(pairs) if mask>>i&1}
+            @lru_cache(None)
+            def R(u,v,j):
+                if j==0:
+                    return u==v or (u,v) in edges
+                return any(R(u,w,j-1) and R(w,v,j-1) for w in range(n))
+            M=[[u==v or (u,v) in edges for v in range(n)] for u in range(n)]
+            for j in range(1,3):
+                M=[[any(M[u][w] and M[w][v] for w in range(n))
+                    for v in range(n)] for u in range(n)]
+                self.assertTrue(all(M[u][v]==R(u,v,j) for u in range(n) for v in range(n)))
+            for u in range(n):
+                seen={u}
+                for _ in range(n-1):
+                    seen |= {v for a,v in edges if a in seen}
+                self.assertEqual({v for v in range(n) if M[u][v]},seen)
+
+    def test_factor_order_and_bounded_divisor(self):
+        from math import gcd, prod, isqrt
+        def query(n,b):
+            return 2<=b<n and any(n%d==0 for d in range(2,b+1))
+        def prime(n):
+            return n>=2 and not any(n%d==0 for d in range(2,isqrt(n)+1))
+        self.assertEqual([pow(2,j,21) for j in range(7)],[1,2,4,8,16,11,1])
+        self.assertEqual((gcd(8-1,21),gcd(8+1,21)),(7,3))
+        for n in range(2,129):
+            m=n; factors=[]
+            while m>1:
+                if m==2 or not query(m,m-1):
+                    factors.append(m); break
+                lo,hi=2,m-1
+                while lo<hi:
+                    mid=(lo+hi)//2
+                    if query(m,mid):hi=mid
+                    else:lo=mid+1
+                factors.append(lo); m//=lo
+            self.assertEqual(prod(factors),n)
+            self.assertTrue(all(prime(p) for p in factors))
+            for b in range(2,n):
+                self.assertEqual(query(n,b),min(factors)<=b)
+            for a in range(2,n):
+                if gcd(a,n)!=1:continue
+                r=next(j for j in range(1,n) if pow(a,j,n)==1)
+                if r%2==0 and pow(a,r//2,n)!=n-1:
+                    t=pow(a,r//2,n)
+                    for g in (gcd(t-1,n),gcd(t+1,n)):
+                        self.assertTrue(1<g<n and n%g==0)
+
+    def test_metric_shortcut_contract(self):
+        from itertools import permutations
+        for diagonal in (4,7):
+            def w(a,b):
+                return 0 if a==b else 2 if (a-b)%4 in (1,3) else diagonal
+            def cost(path):
+                return sum(w(a,b) for a,b in zip(path,path[1:]))
+            optimum=min(cost((0,)+p+(0,)) for p in permutations((1,2,3)))
+            metric=all(w(a,c)<=w(a,b)+w(b,c)
+                       for a,b,c in product(range(4),repeat=3))
+            self.assertEqual(optimum,8)
+            self.assertEqual(metric,diagonal==4)
+            self.assertEqual(cost((1,0,1,2,3,2,1)),12)
+            self.assertEqual(cost((1,0,2,3,1)),4+2*diagonal)
+            self.assertEqual(cost((1,0,2,3,1))<=2*optimum,metric)
+
 if __name__=="__main__":
     unittest.main()
