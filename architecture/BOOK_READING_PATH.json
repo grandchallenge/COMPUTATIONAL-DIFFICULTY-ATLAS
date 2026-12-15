@@ -1,0 +1,65 @@
+{
+  "preface": "This book is an atlas because computational difficulty has more than one coordinate. A task may have an efficient verifier, an expensive known search procedure, a useful approximation and a completely different cost under a different machine model. None of these observations can replace the others.\n\nWe begin with the contract of a computational problem. Then we learn how to transport an algorithm or an obstruction from one problem to another. We change the resources and guarantees one at a time, before asking whether a computation exists at all. The final chapter brings these distinctions together and uses them to interpret a concrete research result.\n\nRead in order on a first encounter. For each chapter, identify the input and output, work through its example, and use the exercises to test the precise distinction. The illustrations summarize mathematical relationships, not measured hardware performance. A solid containment is a theorem; an open equality is not a separation. A lower bound always has a model and a quantifier scope.",
+  "parts": [
+    {
+      "start": 1,
+      "end": 5,
+      "title": "I · The language of difficulty",
+      "intro": "Before classifying a problem, we must know what answer it demands, how it is represented, and what an algorithm is allowed to spend. A road network and a traveling-salesperson instance will help us separate a task from its encoding. The first five chapters establish the vocabulary that every later comparison uses: contracts, input length, efficient decision, certificates, and reductions.",
+      "checkpoint": "Can you distinguish the cost of a particular algorithm from a claim about every algorithm, and tell which direction a reduction transports a solver?"
+    },
+    {
+      "start": 6,
+      "end": 12,
+      "title": "II · The architecture of complexity",
+      "intro": "We now know what an efficient solver and a verifier are. The question becomes how entire classes of problems relate. SAT supplies a representative complete problem; complements and alternation broaden the language of verification. Space then gives us a second resource, and hierarchy theorems demonstrate that some separations really can be proved without resolving P versus NP.",
+      "checkpoint": "Can you explain why NP-completeness, the polynomial hierarchy, and PSPACE-completeness are three distinct claims, and why a strict endpoint need not identify a particular strict inclusion?"
+    },
+    {
+      "start": 13,
+      "end": 19,
+      "title": "III · Changing the coordinates",
+      "intro": "Keep the original task contract in view while we vary it. Counting changes the output. Randomness changes the correctness guarantee. Quantum and parallel computation change the machine. Parameterization changes the size measures; approximation changes the acceptable answer; average-case analysis changes how inputs are weighted. Each variation asks a different question, even when the underlying example is familiar.",
+      "checkpoint": "Can you compare two complexity claims without silently changing their output, model, resource, accuracy, parameter or distribution?"
+    },
+    {
+      "start": 20,
+      "end": 22,
+      "title": "IV · The limits of computation",
+      "intro": "Every earlier resource-bounded decision class consists of languages with terminating deciders. We now remove the resource bound and ask a stronger question: does a total decider exist? Halting, oracle reductions and unbounded quantification expose a frontier that cannot be represented as a longer running-time axis.",
+      "checkpoint": "Can you distinguish a difficult decidable language from a recognizable but undecidable one, and explain why a totality question has a different quantifier structure?"
+    },
+    {
+      "start": 23,
+      "end": 23,
+      "title": "V · Reading the atlas",
+      "intro": "The separate coordinates are now available. This final chapter assembles them into complementary maps, then tests the method against the GCL parity example: a stringent obstruction inside a specified proof system can coexist with an elementary decision procedure. The atlas is useful precisely because it tells us which relationships are established and which transfers still need proof.",
+      "checkpoint": "Given a new computational difficulty claim, can you specify the exact task, model, resource, quantifier and transfer theorem before drawing a conclusion?"
+    }
+  ],
+  "bridges": [
+    "Once a task is fixed, the next question is how much an algorithm spends on its encoded input. The tour formulations here will return when we study approximation in Chapter 18.",
+    "Having distinguished the number represented from the length of its representation, we can define a stable notion of efficient decision. Chapter 3 applies these conventions to explicit graph reachability.",
+    "Reachability illustrates an efficient decider. Chapter 4 asks what changes when we require only an efficient checker of a supplied certificate. Chapter 10 will revisit reachability with memory, rather than time, as the central resource.",
+    "SAT provides a familiar certificate: an assignment. To compare the difficulty of SAT with other languages, we need an exact mechanism for translating instances. That is the work of Chapter 5.",
+    "A reduction transports a solver in one direction and a hardness claim in the other. Chapter 6 applies this logic to an entire class, rather than a single pair of examples.",
+    "Completeness identifies representative difficulty, not proven superpolynomial time. Chapter 7 changes the question from certifying yes-instances to the corresponding complement language.",
+    "Having separated certificates for yes and no answers, we can ask whether all NP languages have efficient deciders at all. Chapter 8 develops the exact consequences of that open question.",
+    "SAT self-reduction shows how a hypothetical decision procedure could construct a witness. Chapter 9 changes the logical structure of the witness condition itself: existential choices can alternate with universal requirements.",
+    "A fixed number of alternating blocks introduces a hierarchy of verification conditions. Before allowing an input-dependent number of blocks in Chapter 11, Chapter 10 supplies the memory model needed to understand their evaluation.",
+    "Configuration graphs let us reason about a computation without retaining its entire execution history. Chapter 11 uses that kind of reuse in the recursive evaluation of quantified games.",
+    "The quantified game illustrates how a large computation tree can be traversed with limited space. Chapter 12 separates the costs of time and memory and identifies genuine hierarchy separations.",
+    "We have distinguished proven separations from open ones. The next part keeps that discipline while asking how the answer contract and resource coordinates can change.",
+    "A satisfying assignment was a certificate in Chapter 4. Counting all such assignments changes a decision task into a function task; Chapter 14 returns to decision and studies the probability of a correct answer.",
+    "Random coins modify an algorithm's guarantees while leaving the classical machine model in place. Chapter 15 changes the model itself and revisits the factoring example.",
+    "Quantum interference is a specific computational mechanism, not a universal license to accelerate search. Chapter 16 examines a different source of acceleration: the dependency structure of operations.",
+    "Work and depth distinguish total operations from sequential dependence. Chapter 17 asks whether a separate structural parameter can isolate the expensive part of a computation.",
+    "The branching algorithm for vertex cover is exact and parameterized by the budget. Chapter 18 returns to the very same graph problem, now asking for a feasible solution with a guaranteed ratio instead of an exact decision.",
+    "The matching-based cover algorithm provides a guarantee over all inputs. Chapter 19 changes the question to the behavior of a specified algorithm under a specified distribution; neither guarantee substitutes for the other.",
+    "Changing the input distribution may alter typical running time, but it cannot turn the absence of a total decider into a resource bound. Chapter 20 makes that distinction explicit.",
+    "The halting language is recognizable but undecidable. Chapter 21 brings back the reduction language from Chapter 5 without the polynomial time restriction.",
+    "Computable many-one and oracle reductions transfer different kinds of information. Chapter 22 uses unbounded quantification and strict oracle jumps to distinguish layers of unsolvability.",
+    "The contrast with Chapter 9 is now precise: bounded witnesses belong to resource-limited complexity, whereas unbounded number quantifiers describe computability. Chapter 23 assembles both views without identifying them."
+  ],
+  "closing": "Return to the original question of Chapter 1: what exactly is the task? For vertex cover alone, we have seen a decision language, an exact parameterized algorithm, and a guaranteed approximate optimization algorithm. For SAT, we have seen certificates, completeness, decision-to-search transfer, counting, probability, and the difference between a proof-system obstruction and an algorithmic lower bound. For HALT, the question is no longer one of efficient resource use. A useful atlas lets us move between these perspectives only when a justified bridge is available.\n\nThe central discipline is not memorizing every class name. It is learning to ask what a theorem actually rules out, and what it leaves possible. That discipline is the starting point for research."
+}
