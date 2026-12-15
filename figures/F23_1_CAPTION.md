@@ -2,7 +2,7 @@
 
 **Status:** Vector candidate; mathematical, final-width and accessibility acceptance pending.
 
-**Caption and accessible description.** Solid inclusions are proved; strict endpoint P versus EXPTIME does not imply any adjacent strictness. No NP/BQP relation is asserted.
+**Caption and accessible description.** Solid inclusions are proved; strict endpoint P versus EXPTIME forces at least one adjacent inclusion to be strict, but does not identify a particular strict inclusion. No NP/BQP relation is asserted.
 
 **Dependencies:** C03-C10,C15. Misconception ledger: M10,M15.
 

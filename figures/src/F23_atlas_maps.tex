@@ -13,15 +13,16 @@
 \boxline{\(\C P\subseteq\C{BQP}\subseteq\C{PSPACE}\)}
 \boxline{\(\C P\subseteq\C{coNP}\subseteq\C{PSPACE}\)}
 \textbf{Strict endpoint:} \(\C P\ne\C{EXPTIME}\) (time hierarchy).\\
-No adjacent strictness follows from this endpoint alone.\\
+At least one adjacent inclusion is strict; this does not identify which.\\
 No general inclusion between \(\C{NP}\) and \(\C{BQP}\) is asserted.
 \newpage
-\head{2. Reduction relations}{Arrows translate source tasks to target tasks; the labels determine what transfers.}
+\head{2. Reduction relations}{The labels determine what transfers; the box gives the many-one contract.}
 \boxline{\( A\xrightarrow{\ f\ } B,\quad x\in A\ \Longleftrightarrow\ f(x)\in B\)\\
 A solver for the target solves the source after translation.}
 \begin{tabular}{@{}p{120pt}p{280pt}@{}}
 \textbf{Edge type} & \textbf{Additional contract}\\ \hline
 Polynomial many-one & Polynomial translation time\\
+Logspace many-one & Logarithmic work space for translation\\
 FPT many-one & Parameter-bounded output and FPT time\\
 Gap-preserving & Explicit separation of objective values\\
 Distributional & Control of pushforward probability\\
