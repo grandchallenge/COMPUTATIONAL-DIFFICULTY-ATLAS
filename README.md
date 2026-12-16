@@ -49,6 +49,8 @@ The repository-pinned MathJax assets support offline rendering. Browser replay i
 
 - [All 23 chapters and prerequisite structure](architecture/CHAPTER_DEPENDENCY_GRAPH.md)
 - [Five recurring pedagogical anchor problems](architecture/ANCHOR_PROBLEM_TRAJECTORIES.md)
+- [Transfer workshop: ten cumulative investigations](architecture/TRANSFER_WORKSHOP.md)
+- [Worked solutions and six-step self-assessment](architecture/TRANSFER_SOLUTIONS.md)
 - [Full figure programme](architecture/FIGURE_PROGRAMME.md)
 - [Misconception ledger](architecture/MISCONCEPTION_LEDGER.md)
 - [Pedagogical charter](governance/PEDAGOGICAL_CHARTER.md)

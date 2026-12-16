@@ -229,5 +229,107 @@ class RemainingAnchorThreads(unittest.TestCase):
             self.assertEqual(cost((1,0,2,3,1)),4+2*diagonal)
             self.assertEqual(cost((1,0,2,3,1))<=2*optimum,metric)
 
+class TransferWorkshopTests(unittest.TestCase):
+    def test_workshop_keys_and_part_alignment(self):
+        import re, sys
+        sys.path.insert(0,str(ROOT/"ci"))
+        from book_reading import WORKSHOP, SOLUTIONS, WORKSHOP_IDS, BOOK, part_workshop_ids
+        self.assertEqual(re.findall(r"^## (W[0-9]{2})$",WORKSHOP,re.M),WORKSHOP_IDS)
+        self.assertEqual(re.findall(r"^## (W[0-9]{2})$",SOLUTIONS,re.M),WORKSHOP_IDS)
+        for key in WORKSHOP_IDS:
+            block=SOLUTIONS.split("## "+key+"\n",1)[1].split("\n## ",1)[0]
+            self.assertEqual(re.findall(r"^\*\*([1-6])\. ",block,re.M),list("123456"))
+        self.assertEqual([i for p in BOOK["parts"] for i in part_workshop_ids(p["end"])],WORKSHOP_IDS)
+        self.assertTrue(all(not part_workshop_ids(n) for n in range(1,24) if n not in [5,12,19,22,23]))
+
+    def test_subset_table_and_partition_reduction(self):
+        def sums(ws):
+            return {sum(w for w,bit in zip(ws,bits) if bit)
+                    for bits in product((0,1),repeat=len(ws))}
+        for m in range(5):
+            for ws in product(range(1,5),repeat=m):
+                total=sum(ws); oracle=sums(ws)
+                for target in range(total+2):
+                    rows=[{0}]
+                    for w in ws:
+                        rows.append(rows[-1]|{t+w for t in rows[-1] if t+w<=target})
+                    self.assertEqual(target in rows[-1],target in oracle)
+                    if target in rows[-1]:
+                        t=target; selected=[]
+                        for i in range(m,0,-1):
+                            if t not in rows[i-1]:
+                                selected.append(ws[i-1]); t-=ws[i-1]
+                        self.assertEqual((t,sum(selected)),(0,target))
+                    if 0<target<total:
+                        translated=ws+(2*total-target,total+target)
+                        self.assertEqual(sum(translated),4*total)
+                        self.assertEqual(2*total in sums(translated),target in oracle)
+                    else:
+                        translated=(1,1) if target in (0,total) else (1,)
+                        self.assertEqual(sum(translated)%2==0 and sum(translated)//2 in sums(translated),target in oracle)
+        self.assertEqual(sums((3,5,6)),{0,3,5,6,8,9,11,14})
+
+    def test_canonical_witness_oracle(self):
+        assignments=list(product((0,1),repeat=3))
+        truth=[t for t in assignments if (t[0] or t[1]) and (not t[0] or t[2]) and (not t[2] or t[1])]
+        self.assertEqual(truth,[(0,1,0),(0,1,1),(1,1,1)])
+        for mask in range(1<<len(assignments)):
+            witnesses=[a for i,a in enumerate(assignments) if mask>>i&1]
+            if not witnesses:continue
+            prefix=()
+            for i in range(3):
+                positive=prefix+(1,)
+                prefix=positive if any(w[:i+1]==positive for w in witnesses) else prefix+(0,)
+            self.assertEqual(prefix,max(witnesses))
+
+    def test_compact_cycle_distances(self):
+        for k in range(1,7):
+            n=2**k
+            for a,b in product(range(n),repeat=2):
+                length=0; current=a
+                while current!=b:
+                    current=(current+1)%n; length+=1
+                self.assertEqual(length,(b-a)%n)
+
+    def test_random_mask_error(self):
+        for n in range(1,7):
+            for d in range(1<<n):
+                count=sum((d&r).bit_count()%2==0 for r in range(1<<n))
+                self.assertEqual(count,2**n if d==0 else 2**(n-1))
+        self.assertEqual([r for r in range(8) if (r&1).bit_count()%2==0],[0,2,4,6])
+
+    def test_list_scheduling_bound(self):
+        for m in range(6):
+            for jobs in product(range(1,5),repeat=m):
+                loads=[0,0]
+                for p in jobs:loads[0 if loads[0]<=loads[1] else 1]+=p
+                opt=min(max(sum(p for p,x in zip(jobs,assign) if x==0),
+                            sum(p for p,x in zip(jobs,assign) if x==1))
+                        for assign in product((0,1),repeat=m))
+                self.assertLessEqual(2*max(loads),3*opt)
+        self.assertEqual(max(3,1)*2,3*2)
+
+    def test_cycle_charge_witness_and_deletion(self):
+        for n in range(3,7):
+            for charges in product((0,1),repeat=n):
+                witnesses=[z for z in product((0,1),repeat=n)
+                           if all(z[(i-1)%n]^z[i]==charges[i] for i in range(n))]
+                self.assertEqual(bool(witnesses),sum(charges)%2==0)
+                for omitted in range(n):
+                    z=[0]*n
+                    for d in range(1,n):
+                        i=(omitted+d)%n;z[i]=z[(i-1)%n]^charges[i]
+                    self.assertTrue(all(z[(i-1)%n]^z[i]==charges[i] for i in range(n) if i!=omitted))
+        self.assertEqual([1^0,1^1,0^1,0^0],[1,0,1,0])
+
+    def test_bounded_witnesses_and_promise_example(self):
+        # Finite checks only: no finite regression can decide totality.
+        for x in range(8):
+            self.assertEqual(next(y for y in range(8) if y>=x),x)
+            self.assertEqual([y for y in range(8) if x!=3 and y>=x],
+                             [] if x==3 else list(range(x,8)))
+        self.assertEqual(sum(bool(a or b) for a,b in product((0,1),repeat=2)),3)
+        self.assertFalse(any(a and not a for a in (0,1)))
+
 if __name__=="__main__":
     unittest.main()

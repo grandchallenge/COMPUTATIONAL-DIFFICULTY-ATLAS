@@ -3,6 +3,9 @@ on:
   pull_request:
     paths:
       - 'chapters/**'
+      - 'architecture/TRANSFER_*.md'
+      - 'ci/book_reading.py'
+      - 'ci/browser_review_atlas.py'
       - 'figures/**'
       - 'ci/print_atlas_review.py'
       - 'ci/stage_atlas_preview.py'
@@ -32,8 +35,12 @@ jobs:
         run: |
           python ci/stage_atlas_preview.py
           python -m mkdocs build --strict -f mkdocs-atlas-preview.yml
+      - name: Replay desktop and mobile reading edition
+        run: python ci/browser_review_atlas.py
       - name: Render and audit a single tagged PDF
-        run: python ci/print_atlas_review.py
+        run: |
+          python ci/print_atlas_review.py
+          cp build/atlas-browser-review.json build/atlas-print-review/
       - name: Archive review-only PDF and structural evidence
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
