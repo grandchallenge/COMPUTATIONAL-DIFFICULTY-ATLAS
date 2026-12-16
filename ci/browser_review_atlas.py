@@ -28,6 +28,8 @@ try:
                 math:document.querySelectorAll('mjx-container').length,
                 mathErrors:[...document.querySelectorAll('mjx-merror,[data-mml-node=merror]')].map(x=>x.textContent),
                 brokenImages:[...document.images].filter(x=>!x.complete||!x.naturalWidth).map(x=>x.src),
+                missingFigureAlt:[...document.images].filter(x=>x.src.includes('/figures/generated/')&&!x.alt.trim()).map(x=>x.src),
+                assistive:document.querySelectorAll('mjx-assistive-mml').length,
                 wide:document.body.scrollWidth>document.documentElement.clientWidth+24,
                 numericIds:[...document.querySelectorAll('h2,h3')].filter(x=>/^[0-9]/.test(x.id)).map(x=>x.id)
             })""")
@@ -55,7 +57,7 @@ finally:
     server.server_close()
 out=ROOT/"build/atlas-browser-review.json"
 out.write_text(json.dumps(records,indent=2)+"\n")
-bad=[r for r in records if r["status"]!=200 or not r["math"] or r["mathErrors"] or r["brokenImages"] or r["wide"] or r["mobileWide"] or r["numericIds"] or r["js"]]
+bad=[r for r in records if r["status"]!=200 or not r["math"] or r["mathErrors"] or r["brokenImages"] or r["missingFigureAlt"] or r["assistive"]!=r["math"] or r["wide"] or r["mobileWide"] or r["numericIds"] or r["js"]]
 if len(records)!=25 or bad:
     raise SystemExit(f"Browser replay failed: {bad}")
 print("PASS: 23 chapters and 2 workshop pages; desktop/mobile, MathJax, images, headings, paired links and JavaScript.")

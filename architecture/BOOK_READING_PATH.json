@@ -61,5 +61,133 @@
     "Computable many-one and oracle reductions transfer different kinds of information. Chapter 22 uses unbounded quantification and strict oracle jumps to distinguish layers of unsolvability.",
     "The contrast with Chapter 9 is now precise: bounded witnesses belong to resource-limited complexity, whereas unbounded number quantifiers describe computability. Chapter 23 assembles both views without identifying them."
   ],
-  "closing": "Return to the original question of Chapter 1: what exactly is the task? For vertex cover alone, we have seen a decision language, an exact parameterized algorithm, and a guaranteed approximate optimization algorithm. For SAT, we have seen certificates, completeness, decision-to-search transfer, counting, probability, and the difference between a proof-system obstruction and an algorithmic lower bound. For HALT, the question is no longer one of efficient resource use. A useful atlas lets us move between these perspectives only when a justified bridge is available.\n\nThe central discipline is not memorizing every class name. It is learning to ask what a theorem actually rules out, and what it leaves possible. That discipline is the starting point for research."
+  "closing": "Return to the original question of Chapter 1: what exactly is the task? For vertex cover alone, we have seen a decision language, an exact parameterized algorithm, and a guaranteed approximate optimization algorithm. For SAT, we have seen certificates, completeness, decision-to-search transfer, counting, probability, and the difference between a proof-system obstruction and an algorithmic lower bound. For HALT, the question is no longer one of efficient resource use. A useful atlas lets us move between these perspectives only when a justified bridge is available.\n\nThe central discipline is not memorizing every class name. It is learning to ask what a theorem actually rules out, and what it leaves possible. That discipline is the starting point for research.",
+  "reader_projection_edits": {
+    "C02": [
+      {
+        "old": "**Figure requirement:** FP02 is a source-persisted exact symbolic candidate, not accepted for publication. Further illustrative refinement and final-width review remain open.",
+        "new": ""
+      }
+    ],
+    "C03": [
+      {
+        "old": "**Figure requirement:** FP03 is a source-persisted exact symbolic candidate, not accepted for publication. Further illustrative refinement and final-width review remain open.",
+        "new": ""
+      }
+    ],
+    "C04": [
+      {
+        "old": "**Available illustrated component:** F3.2 depicts the certificate/verifier mechanism with explicit soundness/completeness scope. A distinct P-versus-NP relation diagram is not yet accepted; it must not be implied by the existence of F3.2.",
+        "new": "F3.2 depicts the certificate/verifier mechanism; it does not establish a P-versus-NP separation."
+      }
+    ],
+    "C05": [
+      {
+        "old": "**Figure inventory:** F2.1 is present and scoped to algorithm transport. Separate F2.2 hardness and F2.3 composition figures are not yet accepted; the composition argument above is proved in prose.",
+        "new": "F2.1 illustrates algorithm transport. The composition argument above is proved in prose."
+      }
+    ],
+    "C06": [
+      {
+        "old": "**Figure obligation:** FP06 is a source-persisted exact symbolic candidate, not accepted for publication. Further illustrative refinement and final-width review remain open.",
+        "new": ""
+      }
+    ],
+    "C07": [
+      {
+        "old": "**Figure obligation:** FP07 is a source-persisted exact symbolic candidate, not accepted for publication. Further illustrative refinement and final-width review remain open.",
+        "new": ""
+      }
+    ],
+    "C08": [
+      {
+        "old": "**Figure obligation:** FP08 is a source-persisted exact symbolic candidate, not accepted for publication. Further illustrative refinement and final-width review remain open.",
+        "new": ""
+      }
+    ],
+    "C09": [
+      {
+        "old": "**Figure obligation:** FP09 is a source-persisted exact symbolic candidate, not accepted for publication. Further illustrative refinement and final-width review remain open.",
+        "new": ""
+      }
+    ],
+    "C10": [
+      {
+        "old": "**Figure inventory:** F4.3 shows the midpoint recursion and reuse of workspace, not a polynomial-time algorithm. Other potential figure components (time/space tape and containment map) remain editorially outstanding.",
+        "new": "F4.3 shows midpoint recursion and reuse of workspace, not a polynomial-time algorithm."
+      }
+    ],
+    "C11": [
+      {
+        "old": "**Figure obligation:** FP11 is a source-persisted exact symbolic candidate, not accepted for publication. Further illustrative refinement and final-width review remain open.",
+        "new": ""
+      }
+    ],
+    "C12": [
+      {
+        "old": "**Figure obligation:** FP12 is a source-persisted exact symbolic candidate, not accepted for publication. Further illustrative refinement and final-width review remain open.",
+        "new": ""
+      }
+    ],
+    "C13": [
+      {
+        "old": "**Figure obligation:** FP13 is a source-persisted exact symbolic candidate, not accepted for publication. Further illustrative refinement and final-width review remain open.",
+        "new": ""
+      }
+    ],
+    "C14": [
+      {
+        "old": "**Figure obligation:** FP14 is a source-persisted exact symbolic candidate, not accepted for publication. Further illustrative refinement and final-width review remain open.",
+        "new": ""
+      }
+    ],
+    "C15": [
+      {
+        "old": "**Figure inventory.** F15.1 is a durably saved Wolfram SVG showing asymptotic black-box query growth, not hardware benchmarks. Independent final-width and mathematical figure acceptance remain outstanding. A separate NP/BQP class-relation figure is not yet produced and must not be silently assumed.",
+        "new": "F15.1 shows asymptotic black-box query growth, not hardware benchmarks. It does not establish a class relation between NP and BQP."
+      }
+    ],
+    "C16": [
+      {
+        "old": "**Figure obligation:** FP16 is a source-persisted exact symbolic candidate, not accepted for publication. Further illustrative refinement and final-width review remain open.",
+        "new": ""
+      }
+    ],
+    "C17": [
+      {
+        "old": "**Figure obligation:** FP17 is a source-persisted candidate, not accepted for publication.",
+        "new": ""
+      }
+    ],
+    "C18": [
+      {
+        "old": "**Figure obligation:** FP18 is a source-persisted candidate, not accepted for publication.",
+        "new": ""
+      }
+    ],
+    "C19": [
+      {
+        "old": "**Figure obligation:** FP19 is a source-persisted candidate, not accepted for publication.",
+        "new": ""
+      }
+    ],
+    "C20": [
+      {
+        "old": "**Figure inventory:** F6.2 explains the two contradiction branches. A separate decidable/recognizable relationship diagram remains outstanding; undecidability must never be drawn merely as slower computation.",
+        "new": "F6.2 explains the two contradiction branches. Undecidability must never be interpreted merely as slower computation."
+      }
+    ],
+    "C21": [
+      {
+        "old": "**Figure obligation:** FP21 is a source-persisted candidate, not accepted for publication.",
+        "new": ""
+      }
+    ],
+    "C22": [
+      {
+        "old": "**Figure obligation:** FP22 is a source-persisted candidate, not accepted for publication.",
+        "new": ""
+      }
+    ]
+  }
 }

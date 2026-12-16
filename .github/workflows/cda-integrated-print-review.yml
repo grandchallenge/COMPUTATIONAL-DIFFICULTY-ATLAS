@@ -4,6 +4,9 @@ on:
     paths:
       - 'chapters/**'
       - 'architecture/TRANSFER_*.md'
+      - 'architecture/BOOK_READING_PATH.json'
+      - 'ci/assets/keystone-review.css'
+      - 'vendor/mathjax/**'
       - 'ci/book_reading.py'
       - 'ci/browser_review_atlas.py'
       - 'figures/**'
