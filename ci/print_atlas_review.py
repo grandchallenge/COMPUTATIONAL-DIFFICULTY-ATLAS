@@ -126,6 +126,7 @@ p:has(>img[src^="figures/"]){break-inside:avoid}
 pre{white-space:pre-wrap;font-size:9pt;break-inside:avoid}
 table{border-collapse:collapse;max-width:100%;font-size:10pt}
 th,td{border-bottom:1px solid #aaa;padding:3pt 5pt;text-align:left}
+#C23 th{overflow-wrap:normal}
 tr{break-inside:avoid}thead{display:table-header-group}
 mjx-container[display="true"]{break-inside:avoid;max-width:100%;overflow-wrap:normal}
 a{color:#222;text-decoration:underline}
@@ -199,6 +200,17 @@ try:
         page.evaluate("() => Promise.all([...document.images].map(i=>i.decode()))")
         assert page.evaluate("() => [...document.images].every(i=>i.complete && i.naturalWidth>0 && i.alt.trim())")
         assert not evidence["overflow"],evidence
+        # Use text ranges because adjacent columns can stretch a header cell.
+        evidence["stepHeaderLines"]=page.evaluate("""() => {
+          const headers = [...document.querySelectorAll('#C23 th')]
+            .filter(th => th.textContent.trim() === 'Step');
+          return headers.map(th => {
+            const range = document.createRange();
+            range.selectNodeContents(th);
+            return range.getClientRects().length;
+          });
+        }""")
+        assert evidence["stepHeaderLines"] == [1], evidence
         page.pdf(path=pdf,prefer_css_page_size=True,print_background=True,tagged=True,outline=True)
         browser.close()
 finally:

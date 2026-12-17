@@ -334,5 +334,60 @@ class TransferWorkshopTests(unittest.TestCase):
         self.assertEqual(sum(bool(a or b) for a,b in product((0,1),repeat=2)),3)
         self.assertFalse(any(a and not a for a in (0,1)))
 
+class SuccessorReview(unittest.TestCase):
+    def test_prefix_order_on_every_three_bit_truth_table(self):
+        words = list(product((0, 1), repeat=3))
+        for mask in range(256):
+            models = [w for i, w in enumerate(words) if mask & (1 << i)]
+            if not models:
+                continue  # initial decision query answers NO
+            for first, expected in [(0, min(models)), (1, max(models))]:
+                prefix = ()
+                for k in range(1, 4):
+                    feasible = any(w[:k] == prefix + (first,) for w in models)
+                    prefix += (first if feasible else 1-first,)
+                self.assertEqual(prefix, expected)
+        anchor = [w for w in words if (w[0] or w[1]) and
+                  (not w[0] or w[2]) and (not w[1] or not w[2])]
+        self.assertEqual(anchor, [(0, 1, 0), (1, 0, 1)])
+
+    def test_odd_prime_power_requires_separate_treatment(self):
+        # No coprime base can give a nontrivial square root of 1 here.
+        for n in (9, 25, 27, 49, 81, 121, 125):
+            roots = [x for x in range(n) if x*x % n == 1]
+            self.assertEqual(roots, [1, n-1])
+        self.assertEqual([x for x in range(21) if x*x % 21 == 1],
+                         [1, 8, 13, 20])
+
+    def test_midpoint_and_matrix_against_graph_search(self):
+        from functools import lru_cache
+        vertices = range(3)
+        pairs = list(product(vertices, repeat=2))
+        for mask in range(512):
+            edges = {p for i, p in enumerate(pairs) if mask & (1 << i)}
+            relation = edges | {(v, v) for v in vertices}
+            squared = {(u, v) for u, v in pairs if any(
+                (u, m) in relation and (m, v) in relation for m in vertices)}
+
+            @lru_cache(None)
+            def reach(u, v, j):
+                if not j:
+                    return u == v or (u, v) in edges
+                return any(reach(u, m, j-1) and reach(m, v, j-1)
+                           for m in vertices)
+
+            for u in vertices:
+                seen, stack = {u}, [u]
+                while stack:
+                    a = stack.pop()
+                    for b in vertices:
+                        if (a, b) in edges and b not in seen:
+                            seen.add(b)
+                            stack.append(b)
+                for v in vertices:
+                    self.assertEqual(reach(u, v, 1), v in seen)
+                    self.assertEqual((u, v) in squared, v in seen)
+
+
 if __name__=="__main__":
     unittest.main()
