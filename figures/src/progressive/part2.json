@@ -4,7 +4,7 @@
     "title": "Existence, counting and majority",
     "mis": "M13,M18",
     "cap": "The formula a or b has three satisfying assignments out of four. The chapter's bipartite matrix has exactly three perfect matchings, whereas its determinant is negative one.",
-    "tex": "\\(\\begin{array}{c|cccc}\n(a,b)&00&01&10&11\\\\\\hline\na\\lor b&0&1&1&1\n\\end{array}\\)\\par\nExists? YES. Count? 3. Strict majority? YES (\\(3>2\\)).\\par\n\\(\\displaystyle A=\\begin{pmatrix}1&1&0\\\\1&1&1\\\\0&1&1\\end{pmatrix}\\qquad\n\\begin{array}{l}\n\\text{permitted permutations:}\\\\\n(1,2,3),(1,3,2),(2,1,3)\n\\end{array}\\)\\par\n\\(\\operatorname{perm}(A)=3,\\quad\\det(A)=-1.\\)\\par\nThe matrix is the edge-incidence description of the bipartite graph;\neach listed permutation selects one 1 per row and column."
+    "tex": "\\(\\begin{array}{c|cccc}\n(a,b)&00&01&10&11\\\\\\hline\na\\lor b&0&1&1&1\n\\end{array}\\)\\par\nExists? YES. Count? 3. Strict majority? YES (\\(3>2\\)).\\par\n\\(\\displaystyle A=\\begin{pmatrix}1&1&0\\\\1&1&1\\\\0&1&1\\end{pmatrix}\\qquad\n\\begin{array}{l}\n\\text{permitted permutations:}\\\\\n(1,2,3),(1,3,2),(2,1,3)\n\\end{array}\\)\\par\n\\(\\operatorname{perm}(A)=3,\\quad\\det(A)=-1.\\)\\par\nThe matrix is the bipartite adjacency (biadjacency) matrix;\neach listed permutation selects one 1 per row and column."
   },
   {
     "n": "14",

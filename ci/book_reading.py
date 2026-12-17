@@ -8,12 +8,21 @@ assert [n for part in BOOK["parts"] for n in range(part["start"], part["end"]+1)
 assert len(BOOK["bridges"]) == 22
 
 def reading_chapter(source: str, n: int) -> str:
-    # Only the leading editorial status line is removed, never mathematical prose.
+    # Remove the leading status and explicitly enumerated production notes only.
+    # Preserve the source and fail if an allowlisted line drifts.
     lines = source.splitlines(keepends=True)
     assert lines[0].startswith(f"# C{n:02} ")
     status = [i for i,line in enumerate(lines[:6]) if line.startswith("**Status:**")]
     assert len(status)==1, n
     del lines[status[0]]
+    for edit in BOOK["reader_projection_edits"].get(f"C{n:02}", []):
+        matches=[i for i,line in enumerate(lines) if line.rstrip("\r\n")==edit["old"]]
+        assert len(matches)==1,(n,edit["old"])
+        i=matches[0]
+        if edit["new"]:
+            lines[i]=edit["new"]+"\n"
+        else:
+            del lines[i]
     return "".join(lines)
 
 def part_for(n):

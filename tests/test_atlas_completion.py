@@ -118,6 +118,9 @@ class BookReadingTests(unittest.TestCase):
             source=(ROOT/"chapters"/f"C{n:02}.md").read_text()
             expected="".join(line for i,line in enumerate(source.splitlines(keepends=True))
                              if not (i<6 and line.startswith("**Status:**")))
+            for edit in BOOK["reader_projection_edits"].get(f"C{n:02}",[]):
+                self.assertEqual(expected.count(edit["old"]+"\n"),1)
+                expected=expected.replace(edit["old"]+"\n",(edit["new"]+"\n") if edit["new"] else "")
             self.assertEqual(reading_chapter(source,n),expected)
             self.assertLessEqual(part_for(n)["start"],n)
             self.assertGreaterEqual(part_for(n)["end"],n)

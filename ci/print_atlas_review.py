@@ -121,7 +121,8 @@ article>h2{border-top:0.65pt solid #aeb6bf;padding-top:12pt;margin-bottom:12pt;c
 
 p,li{orphans:3;widows:3}
 img{display:block;max-width:100%;max-height:130mm;width:auto;height:auto;margin:8pt auto}
-p:has(>img){break-inside:avoid}
+/* Keep figures intact, but do not make every paragraph containing inline math indivisible. */
+p:has(>img[src^="figures/"]){break-inside:avoid}
 pre{white-space:pre-wrap;font-size:9pt;break-inside:avoid}
 table{border-collapse:collapse;max-width:100%;font-size:10pt}
 th,td{border-bottom:1px solid #aaa;padding:3pt 5pt;text-align:left}
