@@ -103,3 +103,22 @@ No single diagram is permitted to collapse all of these relations into one verti
 A chapter may introduce a symbol early for orientation, but may not rely on a formal property before the chapter that establishes it.
 
 The dependency graph is therefore also an editorial validation instrument: unexplained forward dependencies are defects.
+
+## Additional dependencies for the integrated edition
+
+Read the diagrams above together with these prerequisite edges. Each row supplements the baseline.
+
+| Chapter | Also uses |
+|---|---|
+| C07 | C06 |
+| C13 | C06, C10 |
+| C14 | C13 |
+| C15 | C07, C10, C12 |
+| C16 | C06, C10 |
+| C17 | C06 |
+| C18 | C17 |
+| C19 | C14, C18 |
+| C21 | C05 |
+| C22 | C09 |
+
+C15 defines recognizability locally for orientation. The proofs involving undecidability remain in C20–C22.

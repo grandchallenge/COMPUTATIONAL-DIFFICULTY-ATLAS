@@ -17,7 +17,7 @@
     "n": "06",
     "title": "A clause-occurrence clique witness",
     "mis": "M02,M11,M18",
-    "cap": "Three clause rows contain distinct literal occurrences. The compatibility table records every cross-clause edge, and the three c occurrences form a witness clique.",
+    "cap": "The table lists the four excluded complementary pairs. All other cross-clause pairs are adjacent. The three c occurrences form a clique.",
     "tex": "\\(\\Phi=(a\\lor b\\lor c)\\land(\\neg a\\lor b\\lor c)\n\\land(a\\lor\\neg b\\lor c)\\)\\par\n\\(\\begin{array}{c|ccc}\nC_1&a_1&b_1&\\boxed{c_1}\\\\\nC_2&\\neg a_2&b_2&\\boxed{c_2}\\\\\nC_3&a_3&\\neg b_3&\\boxed{c_3}\n\\end{array}\\)\\par\nRows are clauses; columns are occurrence positions. Join every pair in\ndifferent rows except complementary literals.\\par\n\\(\\begin{array}{c|c}\n\\text{row pair}&\\text{missing cross-row edges}\\\\\\hline\n1,2&(a_1,\\neg a_2)\\\\\n1,3&(b_1,\\neg b_3)\\\\\n2,3&(\\neg a_2,a_3),(b_2,\\neg b_3)\n\\end{array}\\)\\par\n\\(\\boxed{c_1\\longleftrightarrow c_2\\longleftrightarrow c_3\n\\longleftrightarrow c_1}\\)\\quad witness triangle.\n\\par No same-row edge exists. All other cross-row pairs are edges."
   },
   {
@@ -46,7 +46,7 @@
     "title": "Winning responses in a quantified game",
     "mis": "M12,M13,M19",
     "cap": "For all x there exists y with x=y, universal AND branches choose x and existential OR branches choose y=x. Depth-first evaluation reuses the current path.",
-    "tex": "\\(\\forall x\\,\\exists y\\ (x=y)\\)\\par\n\\(\\begin{array}{c}\n\\text{AND: choose }x\\\\\n\\swarrow\\quad\\quad\\searrow\\\\\nx=0\\qquad x=1\\\\\n\\text{OR}\\qquad\\text{OR}\\\\\n\\swarrow\\ \\searrow\\quad\\swarrow\\ \\searrow\\\\\n\\boxed{1}\\ \\ 0\\qquad 0\\ \\ \\boxed{1}\\\\[-1pt]\ny=0\\quad y=1\\quad y=0\\quad y=1\n\\end{array}\\)\\par\nBoxes mark the winning responses, one per universal branch.\\par\nA depth-first decider retains only the current path and control state,\nnot the entire strategy tree. Printing a strategy is another task."
+    "tex": "\\(\\forall x\\,\\exists y\\ (x=y)\\)\\par\n\\(\\begin{array}{cc@{\\qquad}cc}\n\\multicolumn{4}{c}{\\text{AND: choose } x}\\\\\n\\multicolumn{2}{c}{\\swarrow}&\\multicolumn{2}{c}{\\searrow}\\\\\n\\multicolumn{2}{c}{x=0}&\\multicolumn{2}{c}{x=1}\\\\\n\\multicolumn{2}{c}{\\text{OR}}&\\multicolumn{2}{c}{\\text{OR}}\\\\\n\\swarrow&\\searrow&\\swarrow&\\searrow\\\\\n\\boxed{1}&0&0&\\boxed{1}\\\\\ny=0&y=1&y=0&y=1\n\\end{array}\\)\\par\nBoxes mark the winning responses, one per universal branch.\\par\nA depth-first decider retains only the current path and control state,\nnot the entire strategy tree. Printing a strategy is another task."
   },
   {
     "n": "12",
