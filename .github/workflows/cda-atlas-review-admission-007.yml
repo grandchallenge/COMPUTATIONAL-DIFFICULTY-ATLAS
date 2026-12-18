@@ -5,7 +5,7 @@ on:
       - 'governance/CDA_REVIEW_ADMISSION_007.json'
       - 'ci/cda_atlas_review_admission.py'
       - 'ci/cda_review_job_admission.py'
-      - 'tests/test_cda_review_admission.py'
+      - 'tests/test_cda_atlas_review_admission.py'
       - '.github/workflows/cda-atlas-review-admission-007.yml'
   push:
     branches: [main]
@@ -32,7 +32,7 @@ jobs:
         with:
           python-version: '3.12.13'
       - name: Test single-job ATLAS-007 admission and existing protected policy
-        run: python -m unittest tests.test_cda_review_admission -v
+        run: python -m unittest tests.test_cda_review_admission tests.test_cda_atlas_review_admission -v
       - name: Verify exact live issue fields and immutable PR head with no writes
         env:
           GH_TOKEN: ${{ github.token }}
@@ -54,7 +54,7 @@ jobs:
         with:
           python-version: '3.12.13'
       - name: Test protected admission invariants
-        run: python -m unittest tests.test_cda_review_admission -v
+        run: python -m unittest tests.test_cda_review_admission tests.test_cda_atlas_review_admission -v
       - name: Full single-job ATLAS-007 immutable read-only preflight
         env:
           GH_TOKEN: ${{ github.token }}

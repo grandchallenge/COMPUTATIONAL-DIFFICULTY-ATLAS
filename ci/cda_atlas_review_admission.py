@@ -1,5 +1,6 @@
 """Read-only by default. Activate only after a non-author-approved protected merge."""
 import argparse
+import os
 import json
 from pathlib import Path
 
@@ -18,7 +19,28 @@ def load_jobs():
     return data["jobs"]
 
 
+def project(execute=False):
+    job, = load_jobs()
+    state = base.validate_job(job, *base.read_job(job))
+    print(job["assignment_id"], state)
+    if not execute:
+        return
+    if (os.environ.get("GITHUB_REPOSITORY") != base.REPO
+            or os.environ.get("GITHUB_REF") != "refs/heads/main"):
+        base.fail("protected main required")
+    if state in {"admit", "finish_fields"}:
+        base.set_fields(job)
+        base.add_labels(job)
+    elif state == "finish_labels":
+        base.add_labels(job)
+    elif state == "finish_body":
+        issue, _, _, _ = base.read_job(job)
+        base.update_body(job, issue)
+    if base.validate_job(job, *base.read_job(job)) not in {"already_available", "already_returned"}:
+        base.fail("incomplete admission readback")
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--execute", action="store_true")
-    base.project(load_jobs(), parser.parse_args().execute)
+    project(parser.parse_args().execute)

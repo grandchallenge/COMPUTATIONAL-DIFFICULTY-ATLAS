@@ -1,0 +1,9 @@
+{
+  "contract_id":"GCL-CIR-001",
+  "version":"1.0.0",
+  "component_id":"atlas_review",
+  "owner":"CDA whole-edition review admission",
+  "paths":{"exact":["tests/test_cda_atlas_review_admission.py"],"prefixes":[],"test_prefixes":[]},
+  "depends_on":[],
+  "checks":["cda-operational-checks"]
+}
