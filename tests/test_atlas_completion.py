@@ -389,5 +389,46 @@ class SuccessorReview(unittest.TestCase):
                     self.assertEqual((u, v) in squared, v in seen)
 
 
+from itertools import combinations, permutations
+from pathlib import Path
+import unittest
+import xml.etree.ElementTree as ET
+
+
+class PublicationReview(unittest.TestCase):
+    def test_tour_reduction(self):
+        for n in range(6):
+            vertices = range(n)
+            pairs = list(combinations(vertices, 2))
+            for mask in range(1 << len(pairs)):
+                edges = {e for k, e in enumerate(pairs) if mask & (1 << k)}
+                # Enumerate paths from zero and separately score every tour.
+                def closes(path):
+                    if len(path) == n:
+                        return (0, path[-1]) in edges
+                    return any(closes(path + [v]) for v in vertices
+                               if v not in path and tuple(sorted((v, path[-1]))) in edges)
+
+                hamiltonian = n >= 3 and closes([0])
+                if n < 3:
+                    budget, cost = 2, 3  # fixed unit triangle
+                else:
+                    budget = n
+                    cost = min(sum(1 if tuple(sorted((t[i-1], t[i]))) in edges else 2
+                                   for i in vertices) for t in permutations(vertices))
+                self.assertEqual(hamiltonian, cost <= budget, (n, mask))
+
+    def test_svg_references(self):
+        files = list((Path(__file__).resolve().parents[1]/'figures/generated').glob('*.svg'))
+        self.assertEqual(len(files), 32)
+        for path in files:
+            root = ET.parse(path)
+            ids = {e.get('id') for e in root.iter()}
+            for element in root.iter():
+                for key, value in element.attrib.items():
+                    if key.endswith('href') and value.startswith('#'):
+                        self.assertIn(value[1:], ids, (path, value))
+
+
 if __name__=="__main__":
     unittest.main()

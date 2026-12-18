@@ -144,6 +144,16 @@ for face in ("Regular","Italic","Bold","BoldItalic"):
     style="italic" if "Italic" in face else "normal"
     css+=f"""@font-face{{font-family:'Atlas Serif';font-weight:{weight};font-style:{style};
         src:url('assets/print/{name}') format('truetype')}}"""
+# Pin the code face and the subset symbol absent from Liberation Serif.
+for name, family, weight in [
+    ("DejaVuSansMono.ttf", "Atlas Mono", 400),
+    ("DejaVuSerif.ttf", "Atlas Symbols", 400),
+    ("DejaVuSerif-Bold.ttf", "Atlas Symbols", 700),
+]:
+    font_hashes[name]=persisted("vendor/print/"+name)
+    css+=f"""@font-face{{font-family:'{family}';font-weight:{weight};
+        src:url('assets/print/{name}') format('truetype')}}"""
+css+="html{font-family:'Atlas Serif','Atlas Symbols',serif} pre,code{font-family:'Atlas Mono',monospace}"
 css+="@page{@bottom-center{font-family:'Atlas Serif'}}"
 doc=f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><title>A Mathematical Atlas of Computational Difficulty — Review edition</title><style>{css}</style><script>window.MathJax={{options:{{enableAssistiveMml:true}}}};</script><script defer src="assets/mathjax-3.2.2-tex-mml-svg.js"></script></head><body><main><section class="cover"><h1>A Mathematical Atlas of Computational Difficulty</h1><p class="subtitle">Tasks, resources, reductions and the limits of computation</p><p>Grand Challenge Labs</p><p><strong>Editorial review candidate — not approved for publication.</strong></p><p>Source revision: {commit}</p></section><section class="preface"><h2>How to read this book</h2>{preface}</section><nav class="toc" aria-label="Table of contents"><h2>Contents</h2><ol>{toc}<li><a href="#workshop">The transfer workshop</a></li><li><a href="#solutions">Worked solutions and self-assessment</a></li><li><a href="#captions">Figure descriptions and provenance</a></li></ol></nav>{''.join(articles)}{workshop_html}{solutions_html}<section class="appendix" id="captions"><h2>Figure descriptions and provenance</h2>{''.join(captions)}</section></main></body></html>"""
 (SITE/"print-review.html").write_text(doc)
@@ -164,12 +174,12 @@ try:
         page.evaluate("() => window.MathJax.startup.promise")
         page.emulate_media(media="print")
         loaded=page.evaluate("""async () => {
-          const faces = [...document.fonts].filter(f => f.family.includes('Atlas Serif'));
+          const faces = [...document.fonts].filter(f => f.family.includes('Atlas '));
           await Promise.all(faces.map(f => f.load()));
           await document.fonts.ready;
           return faces.filter(f => f.status === 'loaded').length;
         }""")
-        assert loaded == 4, loaded
+        assert loaded == len(font_hashes), loaded
         evidence=page.evaluate("""() => ({
           articles:document.querySelectorAll('article').length,
           workshopInvestigations:document.querySelectorAll('#workshop h3[id^=exercise-]').length,
