@@ -7,6 +7,8 @@ on:
       - 'architecture/BOOK_READING_PATH.json'
       - 'ci/assets/keystone-review.css'
       - 'vendor/mathjax/**'
+      - 'vendor/print/**'
+      - 'ci/check_atlas_accessibility.py'
       - 'ci/book_reading.py'
       - 'ci/browser_review_atlas.py'
       - 'figures/**'
@@ -40,10 +42,16 @@ jobs:
           python -m mkdocs build --strict -f mkdocs-atlas-preview.yml
       - name: Replay desktop and mobile reading edition
         run: python ci/browser_review_atlas.py
+      - name: Check reading edition with axe-core 4.10.3
+        run: |
+          curl -fsSL --retry 3 https://registry.npmjs.org/axe-core/-/axe-core-4.10.3.tgz -o build/axe.tgz
+          echo "0f2b4d7dcdf7d1219df8d1959ad68e565f51d14c3f0d88bb71cd59abeb956292  build/axe.tgz" | sha256sum -c -
+          tar xOf build/axe.tgz package/axe.min.js > build/axe.js
+          python ci/check_atlas_accessibility.py build/axe.js
       - name: Render and audit a single tagged PDF
         run: |
           python ci/print_atlas_review.py
-          cp build/atlas-browser-review.json build/atlas-print-review/
+          cp build/atlas-accessibility.json build/atlas-browser-review.json build/atlas-print-review/
       - name: Archive review-only PDF and structural evidence
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:

@@ -92,7 +92,7 @@ solutions_html=workshop_section(SOLUTIONS,"solutions","solution")
 
 css=r"""
 @page {size:A4; margin:18mm 17mm 18mm 17mm; @bottom-center {content:counter(page);font-size:9pt}}
-html{font-family:Georgia,'Times New Roman',serif;font-size:11pt;color:#111;background:white}
+html{font-family:'Atlas Serif',serif;font-size:11pt;color:#111;background:white}
 body{margin:0;line-height:1.43;overflow-wrap:anywhere}
 h1{font-size:28pt;line-height:1.14}
 h2{font-size:22pt;line-height:1.2}
@@ -132,6 +132,19 @@ mjx-container[display="true"]{break-inside:avoid;max-width:100%;overflow-wrap:no
 a{color:#222;text-decoration:underline}
 .cover{break-after:page}.toc{break-after:page}
 """
+# Use only the checked-in faces for manuscript text, including page numbers.
+from shutil import copytree
+font_dir=ROOT/"vendor/print"
+copytree(font_dir,SITE/"assets/print",dirs_exist_ok=True)
+font_hashes={}
+for face in ("Regular","Italic","Bold","BoldItalic"):
+    name=f"LiberationSerif-{face}.ttf"
+    font_hashes[name]=persisted("vendor/print/"+name)
+    weight=700 if "Bold" in face else 400
+    style="italic" if "Italic" in face else "normal"
+    css+=f"""@font-face{{font-family:'Atlas Serif';font-weight:{weight};font-style:{style};
+        src:url('assets/print/{name}') format('truetype')}}"""
+css+="@page{@bottom-center{font-family:'Atlas Serif'}}"
 doc=f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><title>A Mathematical Atlas of Computational Difficulty — Review edition</title><style>{css}</style><script>window.MathJax={{options:{{enableAssistiveMml:true}}}};</script><script defer src="assets/mathjax-3.2.2-tex-mml-svg.js"></script></head><body><main><section class="cover"><h1>A Mathematical Atlas of Computational Difficulty</h1><p class="subtitle">Tasks, resources, reductions and the limits of computation</p><p>Grand Challenge Labs</p><p><strong>Editorial review candidate — not approved for publication.</strong></p><p>Source revision: {commit}</p></section><section class="preface"><h2>How to read this book</h2>{preface}</section><nav class="toc" aria-label="Table of contents"><h2>Contents</h2><ol>{toc}<li><a href="#workshop">The transfer workshop</a></li><li><a href="#solutions">Worked solutions and self-assessment</a></li><li><a href="#captions">Figure descriptions and provenance</a></li></ol></nav>{''.join(articles)}{workshop_html}{solutions_html}<section class="appendix" id="captions"><h2>Figure descriptions and provenance</h2>{''.join(captions)}</section></main></body></html>"""
 (SITE/"print-review.html").write_text(doc)
 class Quiet(SimpleHTTPRequestHandler):
@@ -150,6 +163,13 @@ try:
         page.wait_for_function("!!(window.MathJax && window.MathJax.startup && window.MathJax.startup.promise)",timeout=90000)
         page.evaluate("() => window.MathJax.startup.promise")
         page.emulate_media(media="print")
+        loaded=page.evaluate("""async () => {
+          const faces = [...document.fonts].filter(f => f.family.includes('Atlas Serif'));
+          await Promise.all(faces.map(f => f.load()));
+          await document.fonts.ready;
+          return faces.filter(f => f.status === 'loaded').length;
+        }""")
+        assert loaded == 4, loaded
         evidence=page.evaluate("""() => ({
           articles:document.querySelectorAll('article').length,
           workshopInvestigations:document.querySelectorAll('#workshop h3[id^=exercise-]').length,
@@ -211,6 +231,10 @@ try:
           });
         }""")
         assert evidence["stepHeaderLines"] == [1], evidence
+        evidence["print_font_sha256"]=font_hashes
+        evidence["browser_version"]=browser.version
+        expected_alt=page.evaluate("""() => [...document.querySelectorAll('article img, .workshop img')]
+           .filter(i => i.src.includes('/figures/generated/')).map(i => i.alt)""")
         page.pdf(path=pdf,prefer_css_page_size=True,print_background=True,tagged=True,outline=True)
         browser.close()
 finally:
@@ -231,6 +255,7 @@ chapter_bookmarks=[id for id,title in titles if any(t.startswith(id+" ") for t i
 workshop_bookmarks=sum(bookmarks.count(key) for key in WORKSHOP_IDS)
 assert workshop_bookmarks==2*len(WORKSHOP_IDS),(workshop_bookmarks,bookmarks)
 
+actual_alt=[]
 roles=Counter()
 alt=Counter()
 seen=set()
@@ -250,10 +275,15 @@ def visit(x):
             roles[role]+=1
             if "/Alt" in x:
                 description=str(x["/Alt"])
+                if not description.startswith("Mathematical expression (TeX): "):
+                    actual_alt.append(description)
                 alt["math" if description.startswith("Mathematical expression (TeX): ") else "other"]+=1
         if "/K" in x:
             visit(x["/K"])
 visit(root["/StructTreeRoot"])
+assert actual_alt == expected_alt and len(actual_alt)==32, (actual_alt,expected_alt)
+assert roles["/H1"]==1 and roles["/TH"]>0 and roles["/TD"]>0,roles
+evidence["illustrations_in_source_order"]=True
 assert marked and tagged and len(chapter_bookmarks)==23 and len(reader.pages)>23
 assert alt["math"]==evidence["math"] and alt["other"]==evidence["images"],(alt,evidence)
 assert str(root.get("/Lang",""))=="en"
