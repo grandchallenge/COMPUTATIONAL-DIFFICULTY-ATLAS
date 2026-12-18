@@ -104,3 +104,8 @@ main mjx-container, article mjx-container, .col-md-9 mjx-container {
   .navbar { background: #164861 !important; }
   .navbar .navbar-brand, .navbar .nav-link { color: #fff !important; }
 }
+
+/* Allow long source links and filenames to reflow on narrow screens. */
+@media screen {
+  [role="main"] { overflow-wrap: anywhere; }
+}
