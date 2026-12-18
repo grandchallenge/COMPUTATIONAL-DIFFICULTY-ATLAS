@@ -100,7 +100,8 @@ main mjx-container, article mjx-container, .col-md-9 mjx-container {
 @media screen {
   [role="main"] a, .bs-sidebar a.nav-link, .bs-sidebar a.nav-link.active,
   footer a { color: #124e70 !important; text-decoration: underline; }
-  :focus-visible { outline: 3px solid #111; outline-offset: 2px; box-shadow: 0 0 0 3px white; }
+  body :focus-visible { outline: 3px solid #111 !important; outline-offset: 2px; box-shadow: 0 0 0 3px white !important; }
+  .navbar .nav-link:focus-visible, .navbar .navbar-brand:focus-visible { outline: 3px solid white !important; outline-offset: -3px; box-shadow: none !important; }
   .navbar { background: #164861 !important; }
   .navbar .navbar-brand, .navbar .nav-link { color: #fff !important; }
 }
