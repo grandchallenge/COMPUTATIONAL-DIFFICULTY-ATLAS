@@ -245,14 +245,17 @@ def main():
     parser.add_argument("--execute", action="store_true",
                         help="protected-main activation only; default read-only")
     options = parser.parse_args()
-    jobs = load_registry()
+    project(load_registry(), options.execute)
+
+
+def project(jobs, execute):
     states = []
     for job in jobs:  # full-cohort preflight before ANY mutation
         issue, fields, pr, comments = read_job(job)
         states.append(validate_job(job, issue, fields, pr, comments))
     print(json.dumps([{"issue": j["issue"], "state": s}
                       for j, s in zip(jobs, states)], indent=2))
-    if not options.execute:
+    if not execute:
         print("READ-ONLY PREFLIGHT; no Issue Fields or labels changed")
         return
     if os.environ.get("GITHUB_REPOSITORY") != REPO:
@@ -275,7 +278,7 @@ def main():
         assert validate_job(job, issue, fields, pr, comments) in {
             "already_available", "already_returned"
         }
-    print("Protected review-job admission readback: all six valid, including returned slots")
+    print("Protected review-job admission readback: all registered jobs valid, including returned slots")
 
 
 if __name__ == "__main__":

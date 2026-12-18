@@ -1,0 +1,14 @@
+{
+  "schema": "GCL-CDA-REVIEW-ADMISSION/1",
+  "campaign": "COMPUTATIONAL-DIFFICULTY-ATLAS",
+  "authority": "Effective only after non-author review and protected merge. Editorial recommendation only. No release authority.",
+  "jobs": [
+    {
+      "assignment_id": "CDA-REV-ATLAS-007",
+      "chapter": "C01-C23",
+      "issue": 79,
+      "pr": 78,
+      "head": "330ff7dd8ef9d70cf8cc1fd27f9dde34e37b7761"
+    }
+  ]
+}
