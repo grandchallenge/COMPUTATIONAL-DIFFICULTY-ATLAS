@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        
+        
+        
+        <link rel="shortcut icon" href="../../img/favicon.ico">
+        <title>C05 — Reductions: Translating Problems, Transporting Difficulty - Computational Difficulty Atlas</title>
+        <link href="../../css/bootstrap.min.css" rel="stylesheet">
+        <link href="../../css/fontawesome.min.css" rel="stylesheet">
+        <link href="../../css/brands.min.css" rel="stylesheet">
+        <link href="../../css/solid.min.css" rel="stylesheet">
+        <link href="../../css/v4-font-face.min.css" rel="stylesheet">
+        <link href="../../css/base.css" rel="stylesheet">
+        <link id="hljs-light" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" >
+        <link id="hljs-dark" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github-dark.min.css" disabled>
+        <link href="../../assets/keystone-review.css" rel="stylesheet">
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+        <script>hljs.highlightAll();</script> 
+    </head>
+
+    <body>
+        <div class="navbar fixed-top navbar-expand-lg navbar-dark bg-primary">
+            <div class="container">
+                <a class="navbar-brand" href="../..">Computational Difficulty Atlas</a>
+                <!-- Expander button -->
+                <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar-collapse" aria-controls="navbar-collapse" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- Expanded navigation -->
+                <div id="navbar-collapse" class="navbar-collapse collapse">
+                        <!-- Main navigation -->
+                        <ul class="nav navbar-nav">
+                            <li class="nav-item">
+                                <a href="../.." class="nav-link">A Mathematical Atlas of Computational Difficulty</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../solutions/" class="nav-link">Worked solutions to the transfer workshop</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../workshop/" class="nav-link">The transfer workshop</a>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle active" aria-current="page" role="button" data-bs-toggle="dropdown"  aria-expanded="false">Chapters</a>
+                                <ul class="dropdown-menu">
+                                    
+<li>
+    <a href="../C01/" class="dropdown-item">C01 — What Is a Computational Problem?</a>
+</li>
+                                    
+<li>
+    <a href="../C02/" class="dropdown-item">C02 — Algorithms, Cost Models, and Asymptotics</a>
+</li>
+                                    
+<li>
+    <a href="../C03/" class="dropdown-item">C03 — Efficient Computation and the Class P</a>
+</li>
+                                    
+<li>
+    <a href="../C04/" class="dropdown-item">C04 — Verification, Certificates, and NP</a>
+</li>
+                                    
+<li>
+    <a href="./" class="dropdown-item active" aria-current="page">C05 — Reductions: Translating Problems, Transporting Difficulty</a>
+</li>
+                                    
+<li>
+    <a href="../C06/" class="dropdown-item">C06 — NP-Completeness: Finding the Hardest Verification Problems</a>
+</li>
+                                    
+<li>
+    <a href="../C07/" class="dropdown-item">C07 — coNP: When a Counterexample Is Easy to Check</a>
+</li>
+                                    
+<li>
+    <a href="../C08/" class="dropdown-item">C08 — P versus NP: The Boundary We Cannot Yet Draw</a>
+</li>
+                                    
+<li>
+    <a href="../C09/" class="dropdown-item">C09 — Quantifiers, Alternation, and the Polynomial Hierarchy</a>
+</li>
+                                    
+<li>
+    <a href="../C10/" class="dropdown-item">C10 — Space: How Much Must a Computation Remember?</a>
+</li>
+                                    
+<li>
+    <a href="../C11/" class="dropdown-item">C11 — Quantified Boolean Games and PSPACE-Completeness</a>
+</li>
+                                    
+<li>
+    <a href="../C12/" class="dropdown-item">C12 — Beyond Polynomial Time: Exponential Resources and Hierarchies</a>
+</li>
+                                    
+<li>
+    <a href="../C13/" class="dropdown-item">C13 — Counting Solutions: #P, the Permanent, and PP</a>
+</li>
+                                    
+<li>
+    <a href="../C14/" class="dropdown-item">C14 — Randomness as a Computational Resource</a>
+</li>
+                                    
+<li>
+    <a href="../C15/" class="dropdown-item">C15 — Quantum Computation: What Changes When the Machine Changes?</a>
+</li>
+                                    
+<li>
+    <a href="../C16/" class="dropdown-item">C16 — Parallel Computation: Work, Depth, NC, and P-Completeness</a>
+</li>
+                                    
+<li>
+    <a href="../C17/" class="dropdown-item">C17 — Parameterized Complexity: Which Part of the Input Is Difficult?</a>
+</li>
+                                    
+<li>
+    <a href="../C18/" class="dropdown-item">C18 — Approximation: How Close Is Close Enough?</a>
+</li>
+                                    
+<li>
+    <a href="../C19/" class="dropdown-item">C19 — Average-Case Complexity: Difficulty Under Which Distribution?</a>
+</li>
+                                    
+<li>
+    <a href="../C20/" class="dropdown-item">C20 — Decidability: Where Computation Ends</a>
+</li>
+                                    
+<li>
+    <a href="../C21/" class="dropdown-item">C21 — Reductions Beyond Decidability</a>
+</li>
+                                    
+<li>
+    <a href="../C22/" class="dropdown-item">C22 — The Arithmetical Hierarchy: Layers of Unsolvability</a>
+</li>
+                                    
+<li>
+    <a href="../C23/" class="dropdown-item">C23 — The Atlas: A Multidimensional Map of Computational Difficulty</a>
+</li>
+                                </ul>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown"  aria-expanded="false">Figures</a>
+                                <ul class="dropdown-menu">
+                                    
+<li>
+    <a href="../../figures/F15_1_CAPTION/" class="dropdown-item">Figure F15.1 — Classical and quantum unstructured-search query scaling</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F23_1_CAPTION/" class="dropdown-item">F23.1 — Class containment</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F23_2_CAPTION/" class="dropdown-item">F23.2 — Reduction relations</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F23_3_CAPTION/" class="dropdown-item">F23.3 — Resource coordinates</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F23_4_CAPTION/" class="dropdown-item">F23.4 — Proved separations</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F23_5_CAPTION/" class="dropdown-item">F23.5 — Open relationships</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F23_6_CAPTION/" class="dropdown-item">F23.6 — Practical solvability</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F23_7_CAPTION/" class="dropdown-item">F23.7 — Computability and verification</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F2_1_CAPTION/" class="dropdown-item">F2.1 — A reduction is an executable translation</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F3_1_CAPTION/" class="dropdown-item">Figure F3.1 — One setting, several computational problems</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F3_2_CAPTION/" class="dropdown-item">F3.2 — Certificates and deterministic verification</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F4_3_CAPTION/" class="dropdown-item">F4.3 — A midpoint makes reachability recursive</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F6_2_CAPTION/" class="dropdown-item">F6.2 — Diagonal contradiction for the universal halting decider</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP02_CAPTION/" class="dropdown-item">FP02 — Growth in abstract steps</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP03_CAPTION/" class="dropdown-item">FP03 — Reachability by breadth-first layers</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP06_CAPTION/" class="dropdown-item">FP06 — A clause-occurrence clique witness</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP07_CAPTION/" class="dropdown-item">FP07 — Witnesses for SAT and non-tautology</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP08_CAPTION/" class="dropdown-item">FP08 — A conditional search algorithm</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP09_CAPTION/" class="dropdown-item">FP09 — Quantifier order and dependency</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP10_CAPTION/" class="dropdown-item">FP10 — A midpoint proof for one reachable pair</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP11_CAPTION/" class="dropdown-item">FP11 — Winning responses in a quantified game</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP12_CAPTION/" class="dropdown-item">FP12 — An exponential execution with small space</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP13_CAPTION/" class="dropdown-item">FP13 — Existence, counting and majority</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP14_CAPTION/" class="dropdown-item">FP14 — Randomness and one-sided errors</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP15_CAPTION/" class="dropdown-item">FP15 — Order six exposes factors of 21</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP16_CAPTION/" class="dropdown-item">FP16 — Same parity, different dependency depth</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP17_CAPTION/" class="dropdown-item">FP17 — One edge forces a complete search branch</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP18T_CAPTION/" class="dropdown-item">FP18T — A shortcut needs the triangle inequality</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP18_CAPTION/" class="dropdown-item">FP18 — Same graph, two maximal matchings</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP19_CAPTION/" class="dropdown-item">FP19 — One graph, different probability weights</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP21_CAPTION/" class="dropdown-item">FP21 — Computable translators versus oracle access</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP22_CAPTION/" class="dropdown-item">FP22 — Bounded and unbounded quantifiers</a>
+</li>
+                                </ul>
+                            </li>
+                        </ul>
+
+                    <ul class="nav navbar-nav ms-md-auto">
+                        <li class="nav-item">
+                            <a href="#" class="nav-link" data-bs-toggle="modal" data-bs-target="#mkdocs_search_modal">
+                                <i class="fa fa-search"></i> Search
+                            </a>
+                        </li>
+                            <li class="nav-item">
+                                <a rel="prev" href="../C04/" class="nav-link">
+                                    <i class="fa fa-arrow-left"></i> Previous
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a rel="next" href="../C06/" class="nav-link">
+                                    Next <i class="fa fa-arrow-right"></i>
+                                </a>
+                            </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="row">
+                    <div class="col-md-3"><div class="navbar-expand-md bs-sidebar hidden-print affix" role="complementary">
+    <div class="navbar-header">
+        <button type="button" class="navbar-toggler collapsed" data-bs-toggle="collapse" data-bs-target="#toc-collapse" title="Table of Contents">
+            <span class="fa fa-angle-down"></span>
+        </button>
+    </div>
+
+    
+    <div id="toc-collapse" class="navbar-collapse collapse card bg-body-tertiary">
+        <ul class="nav flex-column">
+            
+            <li class="nav-item" data-bs-level="1"><a href="#c05-reductions-translating-problems-transporting-difficulty" class="nav-link">C05 — Reductions: Translating Problems, Transporting Difficulty</a>
+              <ul class="nav flex-column">
+            <li class="nav-item" data-bs-level="2"><a href="#question-if-b-were-easy-would-a-become-easy" class="nav-link">Question: if B were easy, would A become easy?</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#section-1-polynomial-time-many-one-reductions" class="nav-link">Section 1 — Polynomial-time many-one reductions</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#section-2-the-algorithm-transport-theorem" class="nav-link">Section 2 — The algorithm-transport theorem</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#section-3-a-worked-transformation-undirected-to-directed-reachability" class="nav-link">Section 3 — A worked transformation: undirected to directed reachability</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#section-4-composition-of-reductions" class="nav-link">Section 4 — Composition of reductions</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#section-5-hardness-versus-membership-versus-completeness" class="nav-link">Section 5 — Hardness versus membership versus completeness</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#section-6-many-one-is-not-the-only-reduction" class="nav-link">Section 6 — Many-one is not the only reduction</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#section-7-a-practical-warning" class="nav-link">Section 7 — A practical warning</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#exercises" class="nav-link">Exercises</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#further-reading" class="nav-link">Further reading</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#map-update" class="nav-link">Map update</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#read-onward" class="nav-link">Read onward</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+              </ul>
+            </li>
+        </ul>
+    </div>
+</div></div>
+                    <div class="col-md-9" role="main">
+
+<h1 id="c05-reductions-translating-problems-transporting-difficulty">C05 — Reductions: Translating Problems, Transporting Difficulty</h1>
+<p><strong>Prerequisites:</strong> C01 on decision languages, C04 on verification and NP.</p>
+<h2 id="question-if-b-were-easy-would-a-become-easy">Question: if B were easy, would A become easy?</h2>
+<p>Imagine owning a reliable machine for solving one very particular puzzle. You are faced with another puzzle, but you know how to convert every input to the first kind so that yes and no answers stay unchanged. You can then solve the new puzzle by translating it, operating the machine, and reading the answer.</p>
+<p>This is the idea of a <strong>reduction</strong>. It is not merely a resemblance between topics. It is an algorithm whose direction and resource cost are specified. A reduction from A to B says a <strong>B-solver could solve A</strong>, not the other way around.</p>
+<h2 id="section-1-polynomial-time-many-one-reductions">Section 1 — Polynomial-time many-one reductions</h2>
+<p>Let <span class="arithmatex">\(A,B\subseteq\{0,1\}^*\)</span> be decision languages. We write <span class="arithmatex">\(A\le_m^P B\)</span> if there exists a total deterministic polynomial-time computable function <span class="arithmatex">\(f:\{0,1\}^*\to\{0,1\}^*\)</span> such that</p>
+<div class="arithmatex">\[
+\forall x,\quad x\in A\iff f(x)\in B.
+\]</div>
+<p>The map <span class="arithmatex">\(f\)</span> is called a polynomial-time many-one (or Karp) reduction. Its requirements are unusually strict: it transforms any input in polynomial time, makes a <strong>single</strong> target instance, and preserves <strong>both</strong> positive and negative answers. If a translator handles yes-instances but maps some no-instances to yes-instances, it fails the reduction definition.</p>
+<p><strong>Analogy.</strong> A translator that changes “yes” into “no” is not translating the question, even if its output looks superficially similar.</p>
+<h2 id="section-2-the-algorithm-transport-theorem">Section 2 — The algorithm-transport theorem</h2>
+<p><strong>Theorem.</strong> If <span class="arithmatex">\(A\le_m^P B\)</span> and <span class="arithmatex">\(B\in P\)</span>, then <span class="arithmatex">\(A\in P\)</span>.</p>
+<p><strong>Proof.</strong> Let <span class="arithmatex">\(f\)</span> be the reduction and <span class="arithmatex">\(D_B\)</span> a polynomial-time decider for B. Given <span class="arithmatex">\(x\)</span>, calculate <span class="arithmatex">\(f(x)\)</span>, then run <span class="arithmatex">\(D_B(f(x))\)</span>. If <span class="arithmatex">\(f\)</span> requires at most <span class="arithmatex">\(O(n^a)\)</span> steps, its output length is at most <span class="arithmatex">\(O(n^a)\)</span>; if <span class="arithmatex">\(D_B\)</span> takes <span class="arithmatex">\(O(m^b)\)</span> on length-<span class="arithmatex">\(m\)</span> input, the composite runs in <span class="arithmatex">\(O(n^a+n^{ab})\)</span>, a polynomial. Its answer is correct by the membership equivalence. <span class="arithmatex">\(\square\)</span></p>
+<p><strong>Corollary (contrapositive).</strong> If <span class="arithmatex">\(A\le_m^P B\)</span> and <span class="arithmatex">\(A\notin P\)</span>, then <span class="arithmatex">\(B\notin P\)</span>. This implication is valid, but proving a useful premise <span class="arithmatex">\(A\notin P\)</span> is itself often difficult.</p>
+<p>Notice what we <strong>cannot</strong> infer: an efficient solver for A says nothing about B from <span class="arithmatex">\(A\le_m^P B\)</span> alone. The arrow of reduction points toward the potentially more powerful solver.</p>
+<h2 id="section-3-a-worked-transformation-undirected-to-directed-reachability">Section 3 — A worked transformation: undirected to directed reachability</h2>
+<p>An <strong>undirected reachability instance</strong> consists of a finite graph <span class="arithmatex">\(G=(V,E)\)</span> and vertices <span class="arithmatex">\(s,t\)</span>, and asks if a path from <span class="arithmatex">\(s\)</span> to <span class="arithmatex">\(t\)</span> exists. The <strong>directed</strong> problem uses a directed graph that permits both opposite arcs between a pair of vertices.</p>
+<p>Construct <span class="arithmatex">\(G'=(V,E')\)</span> by replacing each edge <span class="arithmatex">\(\{u,v\}\in E\)</span> with both arcs <span class="arithmatex">\((u,v)\)</span> and <span class="arithmatex">\((v,u)\)</span>. Leave <span class="arithmatex">\(s,t\)</span> unchanged. Every undirected path maps to a directed walk in <span class="arithmatex">\(G'\)</span>, so reachability in <span class="arithmatex">\(G\)</span> implies reachability in <span class="arithmatex">\(G'\)</span>. Conversely every arc of <span class="arithmatex">\(G'\)</span> arose from an undirected edge of <span class="arithmatex">\(G\)</span>; forgetting its orientation converts a directed path back into an undirected walk, which implies reachability. Hence answers agree.</p>
+<p>The transformation can be produced by scanning each encoded edge once and emitting at most twice as many arcs, together with vertex and endpoint metadata; it is polynomial in the encoded input size. Reject malformed source strings by mapping them to two distinct isolated vertices with one as source and the other as target. Thus undirected reachability many-one reduces to directed reachability.</p>
+<p><strong>Toy instance.</strong> With undirected edges <span class="arithmatex">\(\{a,b\},\{b,c\}\)</span>, asking whether a reaches c is a yes-instance. After translation the arcs <span class="arithmatex">\(a\to b\)</span> and <span class="arithmatex">\(b\to c\)</span> exist. Delete <span class="arithmatex">\(\{b,c\}\)</span>, and both the original and transformed instances become no-instances for reachability from a to c. A sound reduction handles both outcomes.</p>
+<h2 id="section-4-composition-of-reductions">Section 4 — Composition of reductions</h2>
+<p><strong>Theorem.</strong> If <span class="arithmatex">\(A\le_m^P B\)</span> via <span class="arithmatex">\(f\)</span> and <span class="arithmatex">\(B\le_m^P C\)</span> via <span class="arithmatex">\(g\)</span>, then <span class="arithmatex">\(A\le_m^P C\)</span> via <span class="arithmatex">\(g\circ f\)</span>.</p>
+<p><strong>Proof.</strong> For any input <span class="arithmatex">\(x\)</span>,</p>
+<div class="arithmatex">\[
+x\in A\iff f(x)\in B\iff g(f(x))\in C.
+\]</div>
+<p>Polynomial-time computable functions produce polynomial-length outputs, so composing two such functions remains polynomial-time computable. <span class="arithmatex">\(\square\)</span></p>
+<p>This is why a chain of mathematical results can establish a large number of hardness statements without proving each pair from scratch. The <em>direction</em> of every link must nevertheless be correct.</p>
+<h2 id="section-5-hardness-versus-membership-versus-completeness">Section 5 — Hardness versus membership versus completeness</h2>
+<p>Let <span class="arithmatex">\(\mathcal C\)</span> be a collection of decision languages. A language B is <strong><span class="arithmatex">\(\mathcal C\)</span>-hard</strong> under polynomial-time many-one reductions when every <span class="arithmatex">\(A\in\mathcal C\)</span> satisfies <span class="arithmatex">\(A\le_m^P B\)</span>. It is <strong><span class="arithmatex">\(\mathcal C\)</span>-complete</strong> if it is both <span class="arithmatex">\(\mathcal C\)</span>-hard and a member of <span class="arithmatex">\(\mathcal C\)</span>.</p>
+<p>In particular, NP-hardness is a universal <strong>incoming-reduction</strong> condition, while NP membership asks for bounded polynomial-time verifiers (C04). Neither condition alone establishes NP-completeness.</p>
+<p>SAT is a canonical NP-complete decision problem. That statement relies on the Cook–Levin theorem, whose proof supplies reductions from arbitrary nondeterministic polynomial-time computations to Boolean satisfiability. Our purpose here is to understand what that theorem asserts, not to treat its proof as already supplied.</p>
+<h2 id="section-6-many-one-is-not-the-only-reduction">Section 6 — Many-one is not the only reduction</h2>
+<p>A polynomial-time <strong>Turing reduction</strong> may query a B oracle many times, choosing later queries based on earlier answers. For example, testing whether a finite undirected graph is connected can ask a reachability oracle whether a chosen root reaches each vertex. This procedure uses multiple queries and is an easy illustration of a Turing reduction; it does <strong>not</strong>, by itself, prove a single-output many-one reduction.</p>
+<p>Different reduction types transport different conclusions. Outside complexity theory, computable reductions will reappear in C20–C21, with <em>computability</em> rather than polynomial running time as the translation constraint. A mathematically rigorous atlas must state the reduction notion, especially when comparing very different computational resources.</p>
+<h2 id="section-7-a-practical-warning">Section 7 — A practical warning</h2>
+<p>Polynomial-time is an asymptotic category, not a guarantee of a good implementation. A reduction that expands a thousand-bit instance into <span class="arithmatex">\(10^{12}\)</span> bits may be polynomial but operationally disastrous. Lower-order factors and constants matter in engineering. Theoretically valid reductions remain valuable because their conclusion concerns scaling and logical implications, not deployment convenience.</p>
+<h2 id="exercises">Exercises</h2>
+<ol>
+<li>Write the undirected-to-directed reachability map explicitly for a triangle and a disconnected graph; prove the two directions of correctness.</li>
+<li>Suppose <span class="arithmatex">\(A\le_m^P B\)</span> in <span class="arithmatex">\(O(n^3)\)</span> time and B has an <span class="arithmatex">\(O(m^4)\)</span>-time algorithm. Derive a polynomial worst-case upper bound for deciding A, and explain what output-length assumption you used.</li>
+<li>Explain why a proposed reduction preserving yes-instances but not no-instances is invalid.</li>
+<li>If <span class="arithmatex">\(A\le_m^P B\)</span> and <span class="arithmatex">\(B\le_m^P C\)</span>, produce the composed translator and proof of correctness.</li>
+<li>Diagnose the mistaken inference “A reduces to B, therefore A is harder than B.”</li>
+<li>Distinguish the claims “B is in NP”, “B is NP-hard”, and “B is NP-complete”; which combinations imply the others?</li>
+</ol>
+<p><img alt="Wolfram vector diagram showing how a polynomial-time translator takes an A-instance to a B-instance and uses the B solver to answer A." src="../../figures/generated/F2_1_translator_solver.svg" /></p>
+<p><em>Figure F2.1.</em> A reduction supplies a way to solve A <strong>using</strong> B, not the reverse. Read <a href="../../figures/F2_1_CAPTION/">the scope and accessibility caption</a>.</p>
+<h2 id="further-reading">Further reading</h2>
+<p>Stephen A. Cook, <em>The Complexity of Theorem-Proving Procedures</em> (1971), <a href="https://doi.org/10.1145/800157.805047">DOI:10.1145/800157.805047</a>; Richard M. Karp, <em>Reducibility Among Combinatorial Problems</em> (1972), <a href="https://doi.org/10.1007/978-1-4684-2001-2_9">DOI:10.1007/978-1-4684-2001-2_9</a>. The former uses historical reduction language; the modern many-one definition in this chapter is stated explicitly.</p>
+<h2 id="map-update">Map update</h2>
+<p>Computational difficulty is now <strong>directed and relational</strong>. A path of valid translations transfers algorithms backward along the arrows and hardness forward toward the targets. A scalar vertical ladder is an inadequate representation.</p>
+<p>F2.1 illustrates algorithm transport. The composition argument above is proved in prose.</p>
+<p><strong>Exit test:</strong> Given <span class="arithmatex">\(A\le_m^P B\)</span>, explain immediately which solver helps with which problem, what happens if <span class="arithmatex">\(B\in P\)</span>, and why “NP-hard” is not a generic adjective for “a difficult problem.”</p>
+<h2 id="read-onward">Read onward</h2>
+<p>A reduction transports a solver in one direction and a hardness claim in the other. Chapter 6 applies this logic to an entire class, rather than a single pair of examples.</p>
+<p><a href="../C06/">Continue to Chapter 6</a></p>
+<p><strong>Part reflection.</strong> Can you distinguish the cost of a particular algorithm from a claim about every algorithm, and tell which direction a reduction transports a solver?</p>
+<p><strong>Transfer workshop.</strong> Attempt <a href="../../workshop/#w01">W01</a> and <a href="../../workshop/#w02">W02</a> before reading the worked solutions.</p></div>
+            </div>
+        </div>
+
+        <footer class="col-md-12">
+            <hr>
+            <p>Documentation built with <a href="https://www.mkdocs.org/">MkDocs</a>.</p>
+        </footer>
+        <script src="../../js/bootstrap.bundle.min.js"></script>
+        <script>
+            var base_url = "../..",
+                shortcuts = {"help": 191, "next": 78, "previous": 80, "search": 83};
+        </script>
+        <script src="../../js/base.js"></script>
+        <script src="../../assets/mathjax-3.2.2-tex-mml-svg.js"></script>
+        <script src="../../search/main.js"></script>
+
+        <div class="modal" id="mkdocs_search_modal" tabindex="-1" role="dialog" aria-labelledby="searchModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="searchModalLabel">Search</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p>From here you can search these documents. Enter your search terms below.</p>
+                <form>
+                    <div class="form-group">
+                        <input type="search" class="form-control" placeholder="Search..." id="mkdocs-search-query" title="Type search term here">
+                    </div>
+                </form>
+                <div id="mkdocs-search-results" data-no-results-text="No results found"></div>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div><div class="modal" id="mkdocs_keyboard_modal" tabindex="-1" role="dialog" aria-labelledby="keyboardModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="keyboardModalLabel">Keyboard Shortcuts</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th style="width: 20%;">Keys</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="help shortcut"><kbd>?</kbd></td>
+                    <td>Open this help</td>
+                  </tr>
+                  <tr>
+                    <td class="next shortcut"><kbd>n</kbd></td>
+                    <td>Next page</td>
+                  </tr>
+                  <tr>
+                    <td class="prev shortcut"><kbd>p</kbd></td>
+                    <td>Previous page</td>
+                  </tr>
+                  <tr>
+                    <td class="search shortcut"><kbd>s</kbd></td>
+                    <td>Search</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div>
+
+    </body>
+</html>

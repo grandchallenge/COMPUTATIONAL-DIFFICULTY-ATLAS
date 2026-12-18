@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        
+        
+        
+        <link rel="shortcut icon" href="../../img/favicon.ico">
+        <title>C02 — Algorithms, Cost Models, and Asymptotics - Computational Difficulty Atlas</title>
+        <link href="../../css/bootstrap.min.css" rel="stylesheet">
+        <link href="../../css/fontawesome.min.css" rel="stylesheet">
+        <link href="../../css/brands.min.css" rel="stylesheet">
+        <link href="../../css/solid.min.css" rel="stylesheet">
+        <link href="../../css/v4-font-face.min.css" rel="stylesheet">
+        <link href="../../css/base.css" rel="stylesheet">
+        <link id="hljs-light" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" >
+        <link id="hljs-dark" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github-dark.min.css" disabled>
+        <link href="../../assets/keystone-review.css" rel="stylesheet">
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+        <script>hljs.highlightAll();</script> 
+    </head>
+
+    <body>
+        <div class="navbar fixed-top navbar-expand-lg navbar-dark bg-primary">
+            <div class="container">
+                <a class="navbar-brand" href="../..">Computational Difficulty Atlas</a>
+                <!-- Expander button -->
+                <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar-collapse" aria-controls="navbar-collapse" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- Expanded navigation -->
+                <div id="navbar-collapse" class="navbar-collapse collapse">
+                        <!-- Main navigation -->
+                        <ul class="nav navbar-nav">
+                            <li class="nav-item">
+                                <a href="../.." class="nav-link">A Mathematical Atlas of Computational Difficulty</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../solutions/" class="nav-link">Worked solutions to the transfer workshop</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../workshop/" class="nav-link">The transfer workshop</a>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle active" aria-current="page" role="button" data-bs-toggle="dropdown"  aria-expanded="false">Chapters</a>
+                                <ul class="dropdown-menu">
+                                    
+<li>
+    <a href="../C01/" class="dropdown-item">C01 — What Is a Computational Problem?</a>
+</li>
+                                    
+<li>
+    <a href="./" class="dropdown-item active" aria-current="page">C02 — Algorithms, Cost Models, and Asymptotics</a>
+</li>
+                                    
+<li>
+    <a href="../C03/" class="dropdown-item">C03 — Efficient Computation and the Class P</a>
+</li>
+                                    
+<li>
+    <a href="../C04/" class="dropdown-item">C04 — Verification, Certificates, and NP</a>
+</li>
+                                    
+<li>
+    <a href="../C05/" class="dropdown-item">C05 — Reductions: Translating Problems, Transporting Difficulty</a>
+</li>
+                                    
+<li>
+    <a href="../C06/" class="dropdown-item">C06 — NP-Completeness: Finding the Hardest Verification Problems</a>
+</li>
+                                    
+<li>
+    <a href="../C07/" class="dropdown-item">C07 — coNP: When a Counterexample Is Easy to Check</a>
+</li>
+                                    
+<li>
+    <a href="../C08/" class="dropdown-item">C08 — P versus NP: The Boundary We Cannot Yet Draw</a>
+</li>
+                                    
+<li>
+    <a href="../C09/" class="dropdown-item">C09 — Quantifiers, Alternation, and the Polynomial Hierarchy</a>
+</li>
+                                    
+<li>
+    <a href="../C10/" class="dropdown-item">C10 — Space: How Much Must a Computation Remember?</a>
+</li>
+                                    
+<li>
+    <a href="../C11/" class="dropdown-item">C11 — Quantified Boolean Games and PSPACE-Completeness</a>
+</li>
+                                    
+<li>
+    <a href="../C12/" class="dropdown-item">C12 — Beyond Polynomial Time: Exponential Resources and Hierarchies</a>
+</li>
+                                    
+<li>
+    <a href="../C13/" class="dropdown-item">C13 — Counting Solutions: #P, the Permanent, and PP</a>
+</li>
+                                    
+<li>
+    <a href="../C14/" class="dropdown-item">C14 — Randomness as a Computational Resource</a>
+</li>
+                                    
+<li>
+    <a href="../C15/" class="dropdown-item">C15 — Quantum Computation: What Changes When the Machine Changes?</a>
+</li>
+                                    
+<li>
+    <a href="../C16/" class="dropdown-item">C16 — Parallel Computation: Work, Depth, NC, and P-Completeness</a>
+</li>
+                                    
+<li>
+    <a href="../C17/" class="dropdown-item">C17 — Parameterized Complexity: Which Part of the Input Is Difficult?</a>
+</li>
+                                    
+<li>
+    <a href="../C18/" class="dropdown-item">C18 — Approximation: How Close Is Close Enough?</a>
+</li>
+                                    
+<li>
+    <a href="../C19/" class="dropdown-item">C19 — Average-Case Complexity: Difficulty Under Which Distribution?</a>
+</li>
+                                    
+<li>
+    <a href="../C20/" class="dropdown-item">C20 — Decidability: Where Computation Ends</a>
+</li>
+                                    
+<li>
+    <a href="../C21/" class="dropdown-item">C21 — Reductions Beyond Decidability</a>
+</li>
+                                    
+<li>
+    <a href="../C22/" class="dropdown-item">C22 — The Arithmetical Hierarchy: Layers of Unsolvability</a>
+</li>
+                                    
+<li>
+    <a href="../C23/" class="dropdown-item">C23 — The Atlas: A Multidimensional Map of Computational Difficulty</a>
+</li>
+                                </ul>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown"  aria-expanded="false">Figures</a>
+                                <ul class="dropdown-menu">
+                                    
+<li>
+    <a href="../../figures/F15_1_CAPTION/" class="dropdown-item">Figure F15.1 — Classical and quantum unstructured-search query scaling</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F23_1_CAPTION/" class="dropdown-item">F23.1 — Class containment</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F23_2_CAPTION/" class="dropdown-item">F23.2 — Reduction relations</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F23_3_CAPTION/" class="dropdown-item">F23.3 — Resource coordinates</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F23_4_CAPTION/" class="dropdown-item">F23.4 — Proved separations</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F23_5_CAPTION/" class="dropdown-item">F23.5 — Open relationships</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F23_6_CAPTION/" class="dropdown-item">F23.6 — Practical solvability</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F23_7_CAPTION/" class="dropdown-item">F23.7 — Computability and verification</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F2_1_CAPTION/" class="dropdown-item">F2.1 — A reduction is an executable translation</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F3_1_CAPTION/" class="dropdown-item">Figure F3.1 — One setting, several computational problems</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F3_2_CAPTION/" class="dropdown-item">F3.2 — Certificates and deterministic verification</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F4_3_CAPTION/" class="dropdown-item">F4.3 — A midpoint makes reachability recursive</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F6_2_CAPTION/" class="dropdown-item">F6.2 — Diagonal contradiction for the universal halting decider</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP02_CAPTION/" class="dropdown-item">FP02 — Growth in abstract steps</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP03_CAPTION/" class="dropdown-item">FP03 — Reachability by breadth-first layers</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP06_CAPTION/" class="dropdown-item">FP06 — A clause-occurrence clique witness</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP07_CAPTION/" class="dropdown-item">FP07 — Witnesses for SAT and non-tautology</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP08_CAPTION/" class="dropdown-item">FP08 — A conditional search algorithm</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP09_CAPTION/" class="dropdown-item">FP09 — Quantifier order and dependency</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP10_CAPTION/" class="dropdown-item">FP10 — A midpoint proof for one reachable pair</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP11_CAPTION/" class="dropdown-item">FP11 — Winning responses in a quantified game</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP12_CAPTION/" class="dropdown-item">FP12 — An exponential execution with small space</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP13_CAPTION/" class="dropdown-item">FP13 — Existence, counting and majority</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP14_CAPTION/" class="dropdown-item">FP14 — Randomness and one-sided errors</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP15_CAPTION/" class="dropdown-item">FP15 — Order six exposes factors of 21</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP16_CAPTION/" class="dropdown-item">FP16 — Same parity, different dependency depth</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP17_CAPTION/" class="dropdown-item">FP17 — One edge forces a complete search branch</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP18T_CAPTION/" class="dropdown-item">FP18T — A shortcut needs the triangle inequality</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP18_CAPTION/" class="dropdown-item">FP18 — Same graph, two maximal matchings</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP19_CAPTION/" class="dropdown-item">FP19 — One graph, different probability weights</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP21_CAPTION/" class="dropdown-item">FP21 — Computable translators versus oracle access</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP22_CAPTION/" class="dropdown-item">FP22 — Bounded and unbounded quantifiers</a>
+</li>
+                                </ul>
+                            </li>
+                        </ul>
+
+                    <ul class="nav navbar-nav ms-md-auto">
+                        <li class="nav-item">
+                            <a href="#" class="nav-link" data-bs-toggle="modal" data-bs-target="#mkdocs_search_modal">
+                                <i class="fa fa-search"></i> Search
+                            </a>
+                        </li>
+                            <li class="nav-item">
+                                <a rel="prev" href="../C01/" class="nav-link">
+                                    <i class="fa fa-arrow-left"></i> Previous
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a rel="next" href="../C03/" class="nav-link">
+                                    Next <i class="fa fa-arrow-right"></i>
+                                </a>
+                            </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="row">
+                    <div class="col-md-3"><div class="navbar-expand-md bs-sidebar hidden-print affix" role="complementary">
+    <div class="navbar-header">
+        <button type="button" class="navbar-toggler collapsed" data-bs-toggle="collapse" data-bs-target="#toc-collapse" title="Table of Contents">
+            <span class="fa fa-angle-down"></span>
+        </button>
+    </div>
+
+    
+    <div id="toc-collapse" class="navbar-collapse collapse card bg-body-tertiary">
+        <ul class="nav flex-column">
+            
+            <li class="nav-item" data-bs-level="1"><a href="#c02-algorithms-cost-models-and-asymptotics" class="nav-link">C02 — Algorithms, Cost Models, and Asymptotics</a>
+              <ul class="nav flex-column">
+            <li class="nav-item" data-bs-level="2"><a href="#question-what-does-it-mean-for-an-algorithm-to-be-fast" class="nav-link">Question: what does it mean for an algorithm to be fast?</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#section-1-the-input-is-a-finite-string" class="nav-link">Section 1 — The input is a finite string</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#section-2-why-a-mathematical-cost-model-is-necessary" class="nav-link">Section 2 — Why a mathematical cost model is necessary</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#section-3-worst-case-best-case-and-promises" class="nav-link">Section 3 — Worst case, best case, and promises</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#section-4-big-o-is-an-eventual-bound" class="nav-link">Section 4 — Big-O is an eventual bound</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#section-5-a-hierarchy-of-familiar-growth-rates" class="nav-link">Section 5 — A hierarchy of familiar growth rates</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#section-6-polynomial-time-a-robust-mathematical-threshold" class="nav-link">Section 6 — Polynomial time: a robust mathematical threshold</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#section-7-polynomial-in-a-number-versus-polynomial-in-its-digits" class="nav-link">Section 7 — Polynomial in a number versus polynomial in its digits</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#section-8-what-an-upper-bound-does-not-establish" class="nav-link">Section 8 — What an upper bound does not establish</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#exercises" class="nav-link">Exercises</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#further-reading" class="nav-link">Further reading</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#map-update" class="nav-link">Map update</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#read-onward" class="nav-link">Read onward</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+              </ul>
+            </li>
+        </ul>
+    </div>
+</div></div>
+                    <div class="col-md-9" role="main">
+
+<h1 id="c02-algorithms-cost-models-and-asymptotics">C02 — Algorithms, Cost Models, and Asymptotics</h1>
+<p><strong>Prerequisites:</strong> C01 — computational problem formulations.<br />
+<strong>Next:</strong> C03 — efficient computation and the class P.</p>
+<h2 id="question-what-does-it-mean-for-an-algorithm-to-be-fast">Question: what does it mean for an algorithm to be fast?</h2>
+<p>Two people are given a numerical problem. One has an input consisting of a five-digit number; the other has a million-digit number. Comparing their running times without first specifying how inputs are written would be nearly meaningless.</p>
+<p>Complexity theory measures resources against the <strong>length of the encoded input</strong>, not necessarily against the value of a number appearing in that input. The choice is especially important when numbers are encoded in binary: a short string can denote an enormous quantity.</p>
+<p>C01 distinguished <em>what</em> an algorithm must output. We now need a language for asking <em>how its resource use grows</em>.</p>
+<h2 id="section-1-the-input-is-a-finite-string">Section 1 — The input is a finite string</h2>
+<p>Fix a binary encoding of problem instances. For an input <span class="arithmatex">\(x\in\{0,1\}^*\)</span>, write <span class="arithmatex">\(n=|x|\)</span> for the number of bits in the encoding. For a <strong>total decision algorithm</strong> <span class="arithmatex">\(A\)</span>, its worst-case running-time function <span class="arithmatex">\(T_A(n)\)</span> bounds the elementary steps on <strong>every</strong> binary string of length <span class="arithmatex">\(n\)</span>, including strings that do not encode a valid instance. Such strings must receive a defined answer (for example NO) after a terminating validity check. For a <strong>promise problem</strong>, a separately stated resource bound may be restricted to promised inputs; this does not turn a promise procedure into a total decision algorithm.</p>
+<p><strong>Example: a large integer with a small encoding.</strong> The positive integer <span class="arithmatex">\(N=2^k\)</span> is written in conventional binary as a 1 followed by <span class="arithmatex">\(k\)</span> zeros, so its encoding length is <span class="arithmatex">\(k+1\)</span>, not <span class="arithmatex">\(2^k\)</span>. An algorithm performing <span class="arithmatex">\(N\)</span> elementary iterations therefore takes exponentially many iterations in the length of its binary input. Merely saying its running time is "linear in <span class="arithmatex">\(N\)</span>" conceals this distinction.</p>
+<p>A representation can alter the question. Writing a positive integer <span class="arithmatex">\(N\)</span> in unary as <span class="arithmatex">\(N\)</span> tally marks requires <span class="arithmatex">\(N\)</span> symbols. A process taking <span class="arithmatex">\(O(N)\)</span> steps is linear in the <strong>unary</strong> input length but exponential in the length of the usual binary representation for inputs near powers of two. The apparent difference is not a contradiction: the encoded decision problems are different languages.</p>
+<blockquote>
+<p><strong>Encoding principle.</strong> For two representations of the same decision question, polynomial-time translations <strong>in both directions</strong> preserve membership in P if the translations preserve yes/no membership on their declared domains and handle validity consistently. This is not a license to replace ordinary binary inputs by exponentially longer unary encodings without accounting for conversion cost.</p>
+</blockquote>
+<h2 id="section-2-why-a-mathematical-cost-model-is-necessary">Section 2 — Why a mathematical cost model is necessary</h2>
+<p>We need a precise notion of an elementary operation. A standard model is a deterministic multi-tape Turing machine with a finite alphabet and a read-only input, in which each step changes only a bounded amount of local information. Other conventional sequential models can simulate one another with at most polynomial overhead under standard bounded-operation assumptions.</p>
+<p>One should be careful with <em>unit-cost</em> machine models. If an abstract instruction can multiply integers with trillions of digits in one step at constant price, then the model is hiding real computational work. A <strong>bit-cost model</strong> charges for operations according to the number of bits they manipulate. For the present Atlas, statements about P use standard Turing-machine/bit-complexity conventions unless a different cost is explicitly named.</p>
+<p>A complexity claim is therefore shorthand for three linked choices:</p>
+<ul>
+<li>a problem contract (decision, search, optimization, counting, and so on);</li>
+<li>an encoding of its finite instances;</li>
+<li>a computational model and measured resource.</li>
+</ul>
+<p>A claim that omits any of these may still be useful engineering shorthand, but it is not yet a precise theorem.</p>
+<h2 id="section-3-worst-case-best-case-and-promises">Section 3 — Worst case, best case, and promises</h2>
+<p><strong>Worst-case time</strong> bounds every applicable input of a given length. This does not mean every input actually consumes that much time. A graph-search routine may finish immediately when its target is the start vertex yet require many steps on a large disconnected graph.</p>
+<p><strong>Average-case time</strong> requires a probability distribution on inputs: "the average" is undefined until one says what is sampled. <strong>Expected randomized running time</strong> instead averages over the algorithm's own random bits, for a specified input; these are different concepts.</p>
+<p><strong>Promise problems</strong> add a further qualification. If a correctness guarantee covers only the promise set, complexity bounds and correctness are normally stated relative to that set. One may not silently use a promise algorithm as a total decider on arbitrary strings.</p>
+<p>We will develop randomness and average-case behavior in later chapters. Here the default measure is worst-case running time.</p>
+<h2 id="section-4-big-o-is-an-eventual-bound">Section 4 — Big-O is an eventual bound</h2>
+<p>Let <span class="arithmatex">\(f,g:\mathbb N\to[0,\infty)\)</span> and assume <span class="arithmatex">\(g(n)&gt;0\)</span> for all sufficiently large <span class="arithmatex">\(n\)</span>.</p>
+<p><strong>Definition.</strong> <span class="arithmatex">\(f(n)=O(g(n))\)</span> when there exist constants <span class="arithmatex">\(C&gt;0\)</span> and <span class="arithmatex">\(n_0\)</span> such that <span class="arithmatex">\(f(n)\le Cg(n)\)</span> whenever <span class="arithmatex">\(n\ge n_0\)</span>.</p>
+<p><strong>Definition.</strong> <span class="arithmatex">\(f(n)=\Omega(g(n))\)</span> when there exist <span class="arithmatex">\(c&gt;0\)</span> and <span class="arithmatex">\(n_0\)</span> such that <span class="arithmatex">\(f(n)\ge cg(n)\)</span> whenever <span class="arithmatex">\(n\ge n_0\)</span>.</p>
+<p><strong>Definition.</strong> <span class="arithmatex">\(f(n)=\Theta(g(n))\)</span> if both bounds hold.</p>
+<p>These statements describe eventual growth rather than benchmark timing. Hidden constants and the threshold <span class="arithmatex">\(n_0\)</span> can be enormous.</p>
+<p><strong>Worked bound.</strong> Let <span class="arithmatex">\(T(n)=3n^2+5n+7\)</span>. For <span class="arithmatex">\(n\ge1\)</span>, we have <span class="arithmatex">\(5n\le5n^2\)</span> and <span class="arithmatex">\(7\le7n^2\)</span>, hence <span class="arithmatex">\(T(n)\le15n^2\)</span>. Also <span class="arithmatex">\(T(n)\ge3n^2\)</span>. Thus <span class="arithmatex">\(T(n)=\Theta(n^2)\)</span>, with both constants exhibited.</p>
+<p>A function may have several valid upper bounds. For example, <span class="arithmatex">\(n^2=O(n^3)\)</span>, but <span class="arithmatex">\(\Theta(n^2)\)</span> is more informative when the intended comparison is to quadratic growth. An <span class="arithmatex">\(O\)</span> statement alone is <strong>not</strong> a matching lower bound.</p>
+<h2 id="section-5-a-hierarchy-of-familiar-growth-rates">Section 5 — A hierarchy of familiar growth rates</h2>
+<p>For fixed constants <span class="arithmatex">\(a&gt;1\)</span> and <span class="arithmatex">\(k&gt;0\)</span>,</p>
+<div class="arithmatex">\[
+\log n=o(n^k), \qquad n^k=o(a^n).
+\]</div>
+<p>Here <span class="arithmatex">\(f=o(g)\)</span> means <span class="arithmatex">\(f(n)/g(n)\to0\)</span> as <span class="arithmatex">\(n\to\infty\)</span>. Informally, fixed-degree polynomials eventually outgrow logarithms, and fixed-base exponentials eventually outgrow any fixed-degree polynomial.</p>
+<p>For every two fixed bases <span class="arithmatex">\(a,b&gt;1\)</span>, logarithms differ only by a constant factor:</p>
+<div class="arithmatex">\[
+\log_a n=\frac{\log_b n}{\log_b a}.
+\]</div>
+<p>Consequently, changing the logarithm base does not change its Big-O class. In contrast, changing the exponent of a polynomial matters: <span class="arithmatex">\(n^{10}\)</span> is still polynomial, but it may be much larger than <span class="arithmatex">\(n^2\)</span> for practical inputs.</p>
+<p>Consider the following table. Its entries count <strong>abstract steps</strong>, not seconds on a device.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Input length <span class="arithmatex">\(n\)</span></th>
+<th style="text-align: right;"><span class="arithmatex">\(n^2\)</span></th>
+<th style="text-align: right;"><span class="arithmatex">\(2^n\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">25</td>
+<td style="text-align: right;">32</td>
+</tr>
+<tr>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">1,024</td>
+</tr>
+<tr>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">400</td>
+<td style="text-align: right;">1,048,576</td>
+</tr>
+<tr>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">900</td>
+<td style="text-align: right;">1,073,741,824</td>
+</tr>
+</tbody>
+</table>
+<p>A larger input does not always mean that the actual runtime of every algorithm increases. The functions are illustrative <em>bounds</em>; real procedures can terminate early.</p>
+<h2 id="section-6-polynomial-time-a-robust-mathematical-threshold">Section 6 — Polynomial time: a robust mathematical threshold</h2>
+<p>A deterministic procedure is <strong>polynomial-time</strong> when its worst-case running time is bounded above by <span class="arithmatex">\(O(n^k)\)</span> for some fixed constant <span class="arithmatex">\(k\)</span>, where <span class="arithmatex">\(n\)</span> is the encoded input length. "Fixed" means independent of the particular input. An algorithm with runtime <span class="arithmatex">\(n^{\log n}\)</span> does <strong>not</strong> fit this definition, because the exponent grows with <span class="arithmatex">\(n\)</span>.</p>
+<p>Why single out polynomial bounds? A useful reason is closure under composition. Suppose <span class="arithmatex">\(f\)</span> maps binary strings to binary strings in time <span class="arithmatex">\(O(n^a)\)</span>, and a subsequent procedure takes <span class="arithmatex">\(O(m^b)\)</span> on its length-<span class="arithmatex">\(m\)</span> input. Because writing the output of <span class="arithmatex">\(f\)</span> takes time, <span class="arithmatex">\(|f(x)|=O(n^a)\)</span>. The combined time is bounded by</p>
+<div class="arithmatex">\[
+O(n^a)+O((n^a)^b)=O(n^{\max(a,ab)}),
+\]</div>
+<p>which is polynomial for fixed <span class="arithmatex">\(a,b\)</span>. The stronger statement in a particular model may yield smaller exponents; the displayed estimate suffices for closure.</p>
+<p>This matters for reductions, which C05 will formalize. Translating the input and applying an efficient solver does not silently require a superpolynomial amount of time if both operations have the stated bounds.</p>
+<h2 id="section-7-polynomial-in-a-number-versus-polynomial-in-its-digits">Section 7 — Polynomial in a number versus polynomial in its digits</h2>
+<p>Consider the standard dynamic-programming formulation of the knapsack problem. A table indexed by a numeric capacity <span class="arithmatex">\(W\)</span> may require <span class="arithmatex">\(O(mW)\)</span> entries for <span class="arithmatex">\(m\)</span> items. If <span class="arithmatex">\(W\)</span> is binary encoded, its bit length is <span class="arithmatex">\(\lfloor\log_2W\rfloor+1\)</span> for <span class="arithmatex">\(W\ge1\)</span>. Therefore <span class="arithmatex">\(O(mW)\)</span> need not be polynomial in the <strong>encoded input length</strong>. Such running times are called <em>pseudopolynomial</em>.</p>
+<p>This is not a claim that every knapsack algorithm requires so much time, nor that the problem is outside P. It illustrates why the size of a numerical parameter and the length of its written representation cannot be interchanged.</p>
+<p>The same caution applies when an algorithm loops a number of times equal to an input integer. A loop counted in a numerical magnitude may hide exponential growth relative to the number's digits.</p>
+<h2 id="section-8-what-an-upper-bound-does-not-establish">Section 8 — What an upper bound does not establish</h2>
+<ul>
+<li>An algorithm with polynomial running time is not necessarily practical. A bound such as <span class="arithmatex">\(n^{100}\)</span> can be huge.</li>
+<li>A proved exponential upper bound does not imply the problem needs exponential time; another algorithm might be faster.</li>
+<li>A failed search for an efficient algorithm is not a lower-bound proof.</li>
+<li>A running-time result for <strong>one algorithm</strong> is not automatically a lower bound for <strong>every</strong> possible algorithm solving the problem.</li>
+<li>A faster machine changes elapsed seconds but not the formal asymptotic claim within the chosen model.</li>
+</ul>
+<p>Later chapters will separate algorithmic upper bounds, class inclusions, provable separations, and open conjectures. This chapter establishes the vocabulary needed not to confuse them.</p>
+<h2 id="exercises">Exercises</h2>
+<ol>
+<li>Write <span class="arithmatex">\(2^{12}\)</span> in binary. How many bits does it use? How many iterations does a loop of length <span class="arithmatex">\(2^{12}\)</span> make?</li>
+<li>Prove directly that <span class="arithmatex">\(4n^3+9n+2=\Theta(n^3)\)</span> using explicit constants and a threshold.</li>
+<li>Explain why measuring time as a function of the numerical value <span class="arithmatex">\(N\)</span> rather than the bit length of <span class="arithmatex">\(N\)</span> can mislead for a binary-encoded input.</li>
+<li>Suppose <span class="arithmatex">\(f\)</span> takes <span class="arithmatex">\(O(n^2)\)</span> time and produces an output consumed by a procedure taking <span class="arithmatex">\(O(m^3)\)</span> time. Derive a valid polynomial upper bound for the composed procedure.</li>
+<li>Explain why an <span class="arithmatex">\(O(mW)\)</span> knapsack algorithm can be pseudopolynomial even though both <span class="arithmatex">\(m\)</span> and <span class="arithmatex">\(W\)</span> are finite.</li>
+<li>Give an example where the worst case and the runtime on an easy input are very different.</li>
+<li>Is <span class="arithmatex">\(n^{\log n}\)</span> polynomially bounded? Justify by comparing it with <span class="arithmatex">\(n^k\)</span> for any fixed <span class="arithmatex">\(k\)</span>.</li>
+</ol>
+<h2 id="further-reading">Further reading</h2>
+<p>Sanjeev Arora and Boaz Barak, <em>Computational Complexity: A Modern Approach</em> (Cambridge University Press, 2009), Chapters 1–2, develops the encoding-aware Turing-machine complexity model and polynomial simulation perspective. Thomas H. Cormen, Charles E. Leiserson, Ronald L. Rivest, and Clifford Stein, <em>Introduction to Algorithms</em>, 4th ed. (MIT Press, 2022), supplies asymptotic notation and dynamic-programming cost examples. These references support terminology and context rather than substituting for the explicit arguments above.</p>
+<h2 id="map-update">Map update</h2>
+<p>The Atlas now gains the <strong>resource-and-encoding axis</strong>. The same mathematical task may look easy or expensive depending on how inputs are written, what counts as a step, and whether complexity refers to worst-case, average-case or promise instances. The next chapter introduces P using these exact conventions.</p>
+<p><img alt="Exact values of n, n squared, and two to the n at selected input lengths; exponential versus polynomial growth, not clock time." src="../../figures/generated/FP02.svg" /></p>
+<p><em>Figure FP02.</em> <a href="../../figures/FP02_CAPTION/">Caption and source scope</a>.</p>
+<p><strong>Exit test:</strong> Explain why <span class="arithmatex">\(2^k\)</span> is a large number but a short binary string, give the formal definition of Big-O, and identify when a time bound is polynomial in the actual input length.</p>
+<h2 id="read-onward">Read onward</h2>
+<p>Having distinguished the number represented from the length of its representation, we can define a stable notion of efficient decision. Chapter 3 applies these conventions to explicit graph reachability.</p>
+<p><a href="../C03/">Continue to Chapter 3</a></p></div>
+            </div>
+        </div>
+
+        <footer class="col-md-12">
+            <hr>
+            <p>Documentation built with <a href="https://www.mkdocs.org/">MkDocs</a>.</p>
+        </footer>
+        <script src="../../js/bootstrap.bundle.min.js"></script>
+        <script>
+            var base_url = "../..",
+                shortcuts = {"help": 191, "next": 78, "previous": 80, "search": 83};
+        </script>
+        <script src="../../js/base.js"></script>
+        <script src="../../assets/mathjax-3.2.2-tex-mml-svg.js"></script>
+        <script src="../../search/main.js"></script>
+
+        <div class="modal" id="mkdocs_search_modal" tabindex="-1" role="dialog" aria-labelledby="searchModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="searchModalLabel">Search</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p>From here you can search these documents. Enter your search terms below.</p>
+                <form>
+                    <div class="form-group">
+                        <input type="search" class="form-control" placeholder="Search..." id="mkdocs-search-query" title="Type search term here">
+                    </div>
+                </form>
+                <div id="mkdocs-search-results" data-no-results-text="No results found"></div>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div><div class="modal" id="mkdocs_keyboard_modal" tabindex="-1" role="dialog" aria-labelledby="keyboardModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="keyboardModalLabel">Keyboard Shortcuts</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th style="width: 20%;">Keys</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="help shortcut"><kbd>?</kbd></td>
+                    <td>Open this help</td>
+                  </tr>
+                  <tr>
+                    <td class="next shortcut"><kbd>n</kbd></td>
+                    <td>Next page</td>
+                  </tr>
+                  <tr>
+                    <td class="prev shortcut"><kbd>p</kbd></td>
+                    <td>Previous page</td>
+                  </tr>
+                  <tr>
+                    <td class="search shortcut"><kbd>s</kbd></td>
+                    <td>Search</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div>
+
+    </body>
+</html>

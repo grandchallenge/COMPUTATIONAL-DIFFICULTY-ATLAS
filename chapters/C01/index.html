@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        
+        
+        
+        <link rel="shortcut icon" href="../../img/favicon.ico">
+        <title>C01 — What Is a Computational Problem? - Computational Difficulty Atlas</title>
+        <link href="../../css/bootstrap.min.css" rel="stylesheet">
+        <link href="../../css/fontawesome.min.css" rel="stylesheet">
+        <link href="../../css/brands.min.css" rel="stylesheet">
+        <link href="../../css/solid.min.css" rel="stylesheet">
+        <link href="../../css/v4-font-face.min.css" rel="stylesheet">
+        <link href="../../css/base.css" rel="stylesheet">
+        <link id="hljs-light" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" >
+        <link id="hljs-dark" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github-dark.min.css" disabled>
+        <link href="../../assets/keystone-review.css" rel="stylesheet">
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+        <script>hljs.highlightAll();</script> 
+    </head>
+
+    <body>
+        <div class="navbar fixed-top navbar-expand-lg navbar-dark bg-primary">
+            <div class="container">
+                <a class="navbar-brand" href="../..">Computational Difficulty Atlas</a>
+                <!-- Expander button -->
+                <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar-collapse" aria-controls="navbar-collapse" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- Expanded navigation -->
+                <div id="navbar-collapse" class="navbar-collapse collapse">
+                        <!-- Main navigation -->
+                        <ul class="nav navbar-nav">
+                            <li class="nav-item">
+                                <a href="../.." class="nav-link">A Mathematical Atlas of Computational Difficulty</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../solutions/" class="nav-link">Worked solutions to the transfer workshop</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../workshop/" class="nav-link">The transfer workshop</a>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle active" aria-current="page" role="button" data-bs-toggle="dropdown"  aria-expanded="false">Chapters</a>
+                                <ul class="dropdown-menu">
+                                    
+<li>
+    <a href="./" class="dropdown-item active" aria-current="page">C01 — What Is a Computational Problem?</a>
+</li>
+                                    
+<li>
+    <a href="../C02/" class="dropdown-item">C02 — Algorithms, Cost Models, and Asymptotics</a>
+</li>
+                                    
+<li>
+    <a href="../C03/" class="dropdown-item">C03 — Efficient Computation and the Class P</a>
+</li>
+                                    
+<li>
+    <a href="../C04/" class="dropdown-item">C04 — Verification, Certificates, and NP</a>
+</li>
+                                    
+<li>
+    <a href="../C05/" class="dropdown-item">C05 — Reductions: Translating Problems, Transporting Difficulty</a>
+</li>
+                                    
+<li>
+    <a href="../C06/" class="dropdown-item">C06 — NP-Completeness: Finding the Hardest Verification Problems</a>
+</li>
+                                    
+<li>
+    <a href="../C07/" class="dropdown-item">C07 — coNP: When a Counterexample Is Easy to Check</a>
+</li>
+                                    
+<li>
+    <a href="../C08/" class="dropdown-item">C08 — P versus NP: The Boundary We Cannot Yet Draw</a>
+</li>
+                                    
+<li>
+    <a href="../C09/" class="dropdown-item">C09 — Quantifiers, Alternation, and the Polynomial Hierarchy</a>
+</li>
+                                    
+<li>
+    <a href="../C10/" class="dropdown-item">C10 — Space: How Much Must a Computation Remember?</a>
+</li>
+                                    
+<li>
+    <a href="../C11/" class="dropdown-item">C11 — Quantified Boolean Games and PSPACE-Completeness</a>
+</li>
+                                    
+<li>
+    <a href="../C12/" class="dropdown-item">C12 — Beyond Polynomial Time: Exponential Resources and Hierarchies</a>
+</li>
+                                    
+<li>
+    <a href="../C13/" class="dropdown-item">C13 — Counting Solutions: #P, the Permanent, and PP</a>
+</li>
+                                    
+<li>
+    <a href="../C14/" class="dropdown-item">C14 — Randomness as a Computational Resource</a>
+</li>
+                                    
+<li>
+    <a href="../C15/" class="dropdown-item">C15 — Quantum Computation: What Changes When the Machine Changes?</a>
+</li>
+                                    
+<li>
+    <a href="../C16/" class="dropdown-item">C16 — Parallel Computation: Work, Depth, NC, and P-Completeness</a>
+</li>
+                                    
+<li>
+    <a href="../C17/" class="dropdown-item">C17 — Parameterized Complexity: Which Part of the Input Is Difficult?</a>
+</li>
+                                    
+<li>
+    <a href="../C18/" class="dropdown-item">C18 — Approximation: How Close Is Close Enough?</a>
+</li>
+                                    
+<li>
+    <a href="../C19/" class="dropdown-item">C19 — Average-Case Complexity: Difficulty Under Which Distribution?</a>
+</li>
+                                    
+<li>
+    <a href="../C20/" class="dropdown-item">C20 — Decidability: Where Computation Ends</a>
+</li>
+                                    
+<li>
+    <a href="../C21/" class="dropdown-item">C21 — Reductions Beyond Decidability</a>
+</li>
+                                    
+<li>
+    <a href="../C22/" class="dropdown-item">C22 — The Arithmetical Hierarchy: Layers of Unsolvability</a>
+</li>
+                                    
+<li>
+    <a href="../C23/" class="dropdown-item">C23 — The Atlas: A Multidimensional Map of Computational Difficulty</a>
+</li>
+                                </ul>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown"  aria-expanded="false">Figures</a>
+                                <ul class="dropdown-menu">
+                                    
+<li>
+    <a href="../../figures/F15_1_CAPTION/" class="dropdown-item">Figure F15.1 — Classical and quantum unstructured-search query scaling</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F23_1_CAPTION/" class="dropdown-item">F23.1 — Class containment</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F23_2_CAPTION/" class="dropdown-item">F23.2 — Reduction relations</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F23_3_CAPTION/" class="dropdown-item">F23.3 — Resource coordinates</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F23_4_CAPTION/" class="dropdown-item">F23.4 — Proved separations</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F23_5_CAPTION/" class="dropdown-item">F23.5 — Open relationships</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F23_6_CAPTION/" class="dropdown-item">F23.6 — Practical solvability</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F23_7_CAPTION/" class="dropdown-item">F23.7 — Computability and verification</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F2_1_CAPTION/" class="dropdown-item">F2.1 — A reduction is an executable translation</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F3_1_CAPTION/" class="dropdown-item">Figure F3.1 — One setting, several computational problems</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F3_2_CAPTION/" class="dropdown-item">F3.2 — Certificates and deterministic verification</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F4_3_CAPTION/" class="dropdown-item">F4.3 — A midpoint makes reachability recursive</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F6_2_CAPTION/" class="dropdown-item">F6.2 — Diagonal contradiction for the universal halting decider</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP02_CAPTION/" class="dropdown-item">FP02 — Growth in abstract steps</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP03_CAPTION/" class="dropdown-item">FP03 — Reachability by breadth-first layers</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP06_CAPTION/" class="dropdown-item">FP06 — A clause-occurrence clique witness</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP07_CAPTION/" class="dropdown-item">FP07 — Witnesses for SAT and non-tautology</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP08_CAPTION/" class="dropdown-item">FP08 — A conditional search algorithm</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP09_CAPTION/" class="dropdown-item">FP09 — Quantifier order and dependency</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP10_CAPTION/" class="dropdown-item">FP10 — A midpoint proof for one reachable pair</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP11_CAPTION/" class="dropdown-item">FP11 — Winning responses in a quantified game</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP12_CAPTION/" class="dropdown-item">FP12 — An exponential execution with small space</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP13_CAPTION/" class="dropdown-item">FP13 — Existence, counting and majority</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP14_CAPTION/" class="dropdown-item">FP14 — Randomness and one-sided errors</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP15_CAPTION/" class="dropdown-item">FP15 — Order six exposes factors of 21</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP16_CAPTION/" class="dropdown-item">FP16 — Same parity, different dependency depth</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP17_CAPTION/" class="dropdown-item">FP17 — One edge forces a complete search branch</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP18T_CAPTION/" class="dropdown-item">FP18T — A shortcut needs the triangle inequality</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP18_CAPTION/" class="dropdown-item">FP18 — Same graph, two maximal matchings</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP19_CAPTION/" class="dropdown-item">FP19 — One graph, different probability weights</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP21_CAPTION/" class="dropdown-item">FP21 — Computable translators versus oracle access</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP22_CAPTION/" class="dropdown-item">FP22 — Bounded and unbounded quantifiers</a>
+</li>
+                                </ul>
+                            </li>
+                        </ul>
+
+                    <ul class="nav navbar-nav ms-md-auto">
+                        <li class="nav-item">
+                            <a href="#" class="nav-link" data-bs-toggle="modal" data-bs-target="#mkdocs_search_modal">
+                                <i class="fa fa-search"></i> Search
+                            </a>
+                        </li>
+                            <li class="nav-item">
+                                <a rel="prev" href="../../workshop/" class="nav-link">
+                                    <i class="fa fa-arrow-left"></i> Previous
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a rel="next" href="../C02/" class="nav-link">
+                                    Next <i class="fa fa-arrow-right"></i>
+                                </a>
+                            </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="row">
+                    <div class="col-md-3"><div class="navbar-expand-md bs-sidebar hidden-print affix" role="complementary">
+    <div class="navbar-header">
+        <button type="button" class="navbar-toggler collapsed" data-bs-toggle="collapse" data-bs-target="#toc-collapse" title="Table of Contents">
+            <span class="fa fa-angle-down"></span>
+        </button>
+    </div>
+
+    
+    <div id="toc-collapse" class="navbar-collapse collapse card bg-body-tertiary">
+        <ul class="nav flex-column">
+            
+            <li class="nav-item" data-bs-level="1"><a href="#c01-what-is-a-computational-problem" class="nav-link">C01 — What Is a Computational Problem?</a>
+              <ul class="nav flex-column">
+            <li class="nav-item" data-bs-level="2"><a href="#section-1-a-question-must-have-a-contract" class="nav-link">Section 1 — A question must have a contract</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#section-2-strings-encodings-and-length" class="nav-link">Section 2 — Strings, encodings, and length</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#section-3-five-different-kinds-of-question" class="nav-link">Section 3 — Five different kinds of question</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#section-4-the-traveling-salesperson-fork" class="nav-link">Section 4 — The traveling-salesperson fork</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#section-5-integer-factorization-and-the-halting-question" class="nav-link">Section 5 — Integer factorization and the halting question</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#section-6-a-boundary-promise-problems" class="nav-link">Section 6 — A boundary: promise problems</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#section-7-what-we-may-and-may-not-conclude" class="nav-link">Section 7 — What we may and may not conclude</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#section-8-exercises" class="nav-link">Section 8 — Exercises</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#section-9-map-update" class="nav-link">Section 9 — Map update</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#read-onward" class="nav-link">Read onward</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+              </ul>
+            </li>
+        </ul>
+    </div>
+</div></div>
+                    <div class="col-md-9" role="main">
+
+<h1 id="c01-what-is-a-computational-problem">C01 — What Is a Computational Problem?</h1>
+<p><strong>Prerequisites:</strong> Discrete mathematics and basic proof literacy.<br />
+<strong>Reader's question:</strong> Before we ask whether a problem is difficult, what precisely is the task?</p>
+<h2 id="section-1-a-question-must-have-a-contract">Section 1 — A question must have a contract</h2>
+<p>Imagine receiving the instruction: <em>Solve traveling salesperson.</em> You might be asked to decide whether a cheap tour exists, exhibit a tour, find the cheapest tour, or count tours under a budget. These tasks concern the same objects but demand different answers. A complexity classification applies to a <strong>task and its representation</strong>, not to a topic.</p>
+<p>A computational problem therefore needs at least four things: an admissible instance, a finite representation of that instance, a specification of a correct output, and an algorithmic model against which resource use can be measured. When we say an algorithm is <em>efficient</em>, we will eventually specify which resource (time or memory), which measure of input size, and which family of inputs we mean.</p>
+<p><strong>Intuition pump.</strong> Asking "How difficult is chess?" without defining the board size and requested output is like asking "How far away is the destination?" without identifying either endpoint. A legal move in a fixed position, a winning strategy on a generalized board, and optimal play under a time budget are different computational tasks.</p>
+<h2 id="section-2-strings-encodings-and-length">Section 2 — Strings, encodings, and length</h2>
+<p>Fix a finite alphabet <span class="arithmatex">\(\Sigma\)</span>, often <span class="arithmatex">\(\{0,1\}\)</span>. The set <span class="arithmatex">\(\Sigma^*\)</span> contains every finite string over that alphabet. An <strong>encoding</strong> is a specified procedure representing admissible mathematical instances as finite strings. We write <span class="arithmatex">\(\langle x\rangle\)</span> for the encoded representation of an object <span class="arithmatex">\(x\)</span>, and <span class="arithmatex">\(|\langle x\rangle|\)</span> for its <strong>input length</strong>. An encoding must say how invalid strings and ambiguous descriptions are handled.</p>
+<p>A number's <em>value</em> is not its binary <em>length</em>: the positive integer <span class="arithmatex">\(N\)</span> ordinarily requires <span class="arithmatex">\(\lfloor\log_2 N\rfloor+1\)</span> bits. Thus a method taking <span class="arithmatex">\(N\)</span> steps can require exponential time in the bit length of <span class="arithmatex">\(N\)</span>. For example, on input the binary integer <span class="arithmatex">\(N=2^k\)</span>, counting from <span class="arithmatex">\(1\)</span> to <span class="arithmatex">\(N\)</span> performs <span class="arithmatex">\(2^k\)</span> iterations despite the input requiring only <span class="arithmatex">\(k+1\)</span> bits. This is the first reason to distinguish mathematical magnitude from computational size.</p>
+<p>The precise encoding matters. In complexity comparisons we often use encodings with polynomial-time translation in both directions, including the cost of producing outputs. Such a proviso cannot be dropped: an encoding that succinctly compresses huge structures may alter complexity drastically. We will state encoding assumptions when they matter.</p>
+<p>A single fixed input is not normally what a complexity class describes. Complexity concerns a <strong>family</strong> of arbitrarily large instances and how resource requirements grow with their representation length.</p>
+<h2 id="section-3-five-different-kinds-of-question">Section 3 — Five different kinds of question</h2>
+<p>A <strong>decision problem</strong> asks for one bit of information, yes or no. Its yes-instances form a <strong>language</strong> <span class="arithmatex">\(L\subseteq\Sigma^*\)</span>. An algorithm decides <span class="arithmatex">\(L\)</span> if it halts on every input and answers yes exactly when the input lies in <span class="arithmatex">\(L\)</span>.</p>
+<p>A <strong>search problem</strong> asks for a witness <span class="arithmatex">\(y\)</span> satisfying a specified relation <span class="arithmatex">\(R(x,y)\)</span>, or reports that none exists. A relation's witnesses may need a prescribed representation and size bound; merely saying "find a solution" does not supply these details.</p>
+<p>A <strong>function problem</strong> asks for a specified output <span class="arithmatex">\(f(x)\)</span>, such as an exact numerical result or canonical representation. Search can allow several correct witnesses, whereas a function assigns a designated answer.</p>
+<p>An <strong>optimization problem</strong> asks to minimize or maximize an objective over feasible candidates, with conventions for infeasible instances and ties. An <strong>associated decision question</strong> may ask whether the optimum is at most a threshold; that does not make the original optimization task itself a decision problem.</p>
+<p>A <strong>counting problem</strong> asks how many witnesses satisfy <span class="arithmatex">\(R(x,y)\)</span>, with a precisely bounded domain of counted witnesses. Its output may contain many bits, and a counting classification requires appropriate constraints on the relation.</p>
+<p>These are formulations, not mutually exclusive subject areas: one underlying mathematical setting can support every one of them.</p>
+<h2 id="section-4-the-traveling-salesperson-fork">Section 4 — The traveling-salesperson fork</h2>
+<p><img alt="Wolfram vector figure: a weighted traveling-salesperson graph branches into decision, search, optimization, and counting questions." src="../../figures/generated/F3_1_tsp_formulation_fork.svg" /></p>
+<p><em>Figure F3.1.</em> A single mathematical setting induces distinct computational output contracts, not a hierarchy of complexity. See <a href="../../figures/F3_1_CAPTION/">caption and scope</a>.</p>
+<p>Let <span class="arithmatex">\(G=(V,E)\)</span> be a complete simple undirected graph on at least three vertices with nonnegative integer edge weights encoded in binary, and let a tour be a Hamiltonian cycle. For definiteness we treat the tour as undirected, so traversing it in reverse does not produce a distinct cycle.</p>
+<ul>
+<li><strong>Decision:</strong> Given <span class="arithmatex">\((G,w,B)\)</span>, is there a tour of total weight at most <span class="arithmatex">\(B\)</span>?</li>
+<li><strong>Search:</strong> Given <span class="arithmatex">\((G,w,B)\)</span>, produce such a tour if one exists.</li>
+<li><strong>Optimization:</strong> Given <span class="arithmatex">\((G,w)\)</span>, output a tour of minimum total weight (with any optimal tour acceptable).</li>
+<li><strong>Function:</strong> Given <span class="arithmatex">\((G,w)\)</span>, output the numerical minimum tour weight.</li>
+<li><strong>Counting:</strong> Given <span class="arithmatex">\((G,w,B)\)</span>, how many distinct undirected tours have weight at most <span class="arithmatex">\(B\)</span>?</li>
+</ul>
+<p>The classical claim that the <strong>decision</strong> traveling-salesperson problem is NP-complete (under the usual polynomial-time many-one reductions) is not literally a classification of the optimization or counting versions as NP-complete. Those variants have their own appropriate notions of difficulty. Chapters C04–C06 will define NP and completeness; no knowledge of those classes is required to use the present distinction. The classical NP-completeness result is historically grounded in Richard M. Karp, <em>Reducibility among Combinatorial Problems</em> (1972), <a href="https://doi.org/10.1007/978-1-4684-2001-2_9">DOI:10.1007/978-1-4684-2001-2_9</a>; the reduction from Hamiltonian cycle appears in C06.</p>
+<p><strong>A small worked instance.</strong> On four cities <span class="arithmatex">\(A,B,C,D\)</span>, suppose the edges around the cycle <span class="arithmatex">\(A-B-C-D-A\)</span> cost <span class="arithmatex">\(2\)</span> each, while the two diagonals cost <span class="arithmatex">\(7\)</span> each. The tour <span class="arithmatex">\(A,B,C,D,A\)</span> costs <span class="arithmatex">\(8\)</span>. Any different undirected Hamiltonian cycle uses two diagonals and costs <span class="arithmatex">\(18\)</span>. Thus the threshold question at <span class="arithmatex">\(B=9\)</span> answers <strong>yes</strong>; the threshold at <span class="arithmatex">\(B=7\)</span> answers <strong>no</strong>; the optimum weight is <span class="arithmatex">\(8\)</span>; and precisely one undirected tour costs at most <span class="arithmatex">\(9\)</span>. These data support all five formulations listed above: a decision answer, a feasible tour, an optimal tour, a numerical minimum, and a count. Figure F3.1 deliberately illustrates four selected output contracts; the numerical minimum is the separate function-valued answer.</p>
+<h2 id="section-5-integer-factorization-and-the-halting-question">Section 5 — Integer factorization and the halting question</h2>
+<p>A standard <strong>factorization search task</strong> receives a binary integer <span class="arithmatex">\(N&gt;1\)</span> and must produce its prime factorization, with multiplicities. Another task asks only for a nontrivial divisor when the input is composite. To specify the latter as a total task one must also say what to output on prime inputs. These formulations are closely connected but not interchangeable without stating the transformations.</p>
+<p>Factorization is not, simply by virtue of being famous, known to be NP-complete. Its decision, search, function, randomized, and quantum resource questions must be distinguished. Later chapters will examine this carefully.</p>
+<p>By contrast, the <strong>halting problem</strong> is naturally framed as a decision language: encode a program <span class="arithmatex">\(M\)</span> and input <span class="arithmatex">\(x\)</span>, and ask whether <span class="arithmatex">\(M\)</span> eventually stops when run on <span class="arithmatex">\(x\)</span>. An algorithm purporting to decide this language must itself halt with a correct answer on every encoded pair. The central computability result, established in C20, is that no such algorithm exists for a sufficiently expressive general model of computation. This is fundamentally different from requiring a very large running time. Here we are only setting the question, not presupposing its proof.</p>
+<h2 id="section-6-a-boundary-promise-problems">Section 6 — A boundary: promise problems</h2>
+<p>Sometimes a task is specified only on a subset <span class="arithmatex">\(D\subseteq\Sigma^*\)</span> of allowed encodings. A <strong>promise decision problem</strong> consists of disjoint sets <span class="arithmatex">\(Y,N\subseteq\Sigma^*\)</span>, with <span class="arithmatex">\(D=Y\cup N\)</span>: on inputs in <span class="arithmatex">\(Y\)</span>, answer yes; on inputs in <span class="arithmatex">\(N\)</span>, answer no; outside <span class="arithmatex">\(D\)</span>, no behavior is required. This is not automatically an ordinary language decision problem unless behavior on out-of-promise inputs is fixed.</p>
+<p>The promise is a genuine part of the task contract, not a convenient assumption that can be discarded in a reduction. Later we will distinguish reductions that preserve a promise from ones that do not.</p>
+<h2 id="section-7-what-we-may-and-may-not-conclude">Section 7 — What we may and may not conclude</h2>
+<p>At this stage we have <strong>definitions</strong>, not proofs of class containment or separation. A diagram placing two complexity classes near one another is not itself evidence of either equality or strict inclusion. Worst-case running time is not the same as typical running time, and theoretical asymptotics do not by themselves predict performance at a particular input size.</p>
+<p>A fixed chess board is a finite state space; <em>generalized chess</em>, in which a parameter grows, is a family. Statements about the computational complexity of the two require different interpretations. Likewise, "TSP is NP-complete" is legitimate shorthand only when the surrounding context already fixes the <strong>decision</strong> formulation.</p>
+<h2 id="section-8-exercises">Section 8 — Exercises</h2>
+<ol>
+<li><strong>Threshold conversion.</strong> Given an optimization task minimizing integer cost <span class="arithmatex">\(c(s)\)</span>, write its associated decision question using a threshold <span class="arithmatex">\(B\)</span>. What extra assumptions would be needed to recover an optimal witness from decision answers?</li>
+<li><strong>Input length.</strong> Let <span class="arithmatex">\(N=2^{100}\)</span>. How many bits are required to encode <span class="arithmatex">\(N\)</span> in binary? How many iterations does a loop execute if it performs one iteration for each integer from <span class="arithmatex">\(1\)</span> through <span class="arithmatex">\(N\)</span>? Explain the difference.</li>
+<li><strong>Spot the category error.</strong> Critique: "Finding a shortest traveling-salesperson tour is NP-complete because TSP is NP-complete."</li>
+<li><strong>Classification.</strong> Classify each task as decision, search, function, optimization, or counting: (a) determine whether a graph has a path from <span class="arithmatex">\(s\)</span> to <span class="arithmatex">\(t\)</span>; (b) output such a path; (c) count such paths restricted to be simple; (d) find a shortest path by weight; (e) output only the shortest-path distance.</li>
+<li><strong>Promises.</strong> Specify a task that must identify whether a binary string contains more zeros or ones, under the promise that the counts differ. Explain what happens to the task contract if equal counts are permitted.</li>
+</ol>
+<h2 id="section-9-map-update">Section 9 — Map update</h2>
+<p>We began with informal <strong>topics</strong> and a vague sense that some topics are harder than others. We now distinguish <strong>formal families of encoded inputs and prescribed outputs</strong>, along with the computational model and resource being measured. This is the coordinate system on which the rest of the Atlas will be built.</p>
+<p><strong>Exit test.</strong> If asked "What is the complexity of factoring?", a careful reader should first ask: Which factoring task? How is the integer represented? What output is required, and which computational resource and model are being measured?</p>
+<h2 id="read-onward">Read onward</h2>
+<p>Once a task is fixed, the next question is how much an algorithm spends on its encoded input. The tour formulations here will return when we study approximation in Chapter 18.</p>
+<p><a href="../C02/">Continue to Chapter 2</a></p></div>
+            </div>
+        </div>
+
+        <footer class="col-md-12">
+            <hr>
+            <p>Documentation built with <a href="https://www.mkdocs.org/">MkDocs</a>.</p>
+        </footer>
+        <script src="../../js/bootstrap.bundle.min.js"></script>
+        <script>
+            var base_url = "../..",
+                shortcuts = {"help": 191, "next": 78, "previous": 80, "search": 83};
+        </script>
+        <script src="../../js/base.js"></script>
+        <script src="../../assets/mathjax-3.2.2-tex-mml-svg.js"></script>
+        <script src="../../search/main.js"></script>
+
+        <div class="modal" id="mkdocs_search_modal" tabindex="-1" role="dialog" aria-labelledby="searchModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="searchModalLabel">Search</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p>From here you can search these documents. Enter your search terms below.</p>
+                <form>
+                    <div class="form-group">
+                        <input type="search" class="form-control" placeholder="Search..." id="mkdocs-search-query" title="Type search term here">
+                    </div>
+                </form>
+                <div id="mkdocs-search-results" data-no-results-text="No results found"></div>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div><div class="modal" id="mkdocs_keyboard_modal" tabindex="-1" role="dialog" aria-labelledby="keyboardModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="keyboardModalLabel">Keyboard Shortcuts</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th style="width: 20%;">Keys</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="help shortcut"><kbd>?</kbd></td>
+                    <td>Open this help</td>
+                  </tr>
+                  <tr>
+                    <td class="next shortcut"><kbd>n</kbd></td>
+                    <td>Next page</td>
+                  </tr>
+                  <tr>
+                    <td class="prev shortcut"><kbd>p</kbd></td>
+                    <td>Previous page</td>
+                  </tr>
+                  <tr>
+                    <td class="search shortcut"><kbd>s</kbd></td>
+                    <td>Search</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div>
+
+    </body>
+</html>

@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        
+        
+        
+        <link rel="shortcut icon" href="../../img/favicon.ico">
+        <title>C23 — The Atlas: A Multidimensional Map of Computational Difficulty - Computational Difficulty Atlas</title>
+        <link href="../../css/bootstrap.min.css" rel="stylesheet">
+        <link href="../../css/fontawesome.min.css" rel="stylesheet">
+        <link href="../../css/brands.min.css" rel="stylesheet">
+        <link href="../../css/solid.min.css" rel="stylesheet">
+        <link href="../../css/v4-font-face.min.css" rel="stylesheet">
+        <link href="../../css/base.css" rel="stylesheet">
+        <link id="hljs-light" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" >
+        <link id="hljs-dark" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github-dark.min.css" disabled>
+        <link href="../../assets/keystone-review.css" rel="stylesheet">
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+        <script>hljs.highlightAll();</script> 
+    </head>
+
+    <body>
+        <div class="navbar fixed-top navbar-expand-lg navbar-dark bg-primary">
+            <div class="container">
+                <a class="navbar-brand" href="../..">Computational Difficulty Atlas</a>
+                <!-- Expander button -->
+                <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar-collapse" aria-controls="navbar-collapse" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- Expanded navigation -->
+                <div id="navbar-collapse" class="navbar-collapse collapse">
+                        <!-- Main navigation -->
+                        <ul class="nav navbar-nav">
+                            <li class="nav-item">
+                                <a href="../.." class="nav-link">A Mathematical Atlas of Computational Difficulty</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../solutions/" class="nav-link">Worked solutions to the transfer workshop</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../workshop/" class="nav-link">The transfer workshop</a>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle active" aria-current="page" role="button" data-bs-toggle="dropdown"  aria-expanded="false">Chapters</a>
+                                <ul class="dropdown-menu">
+                                    
+<li>
+    <a href="../C01/" class="dropdown-item">C01 — What Is a Computational Problem?</a>
+</li>
+                                    
+<li>
+    <a href="../C02/" class="dropdown-item">C02 — Algorithms, Cost Models, and Asymptotics</a>
+</li>
+                                    
+<li>
+    <a href="../C03/" class="dropdown-item">C03 — Efficient Computation and the Class P</a>
+</li>
+                                    
+<li>
+    <a href="../C04/" class="dropdown-item">C04 — Verification, Certificates, and NP</a>
+</li>
+                                    
+<li>
+    <a href="../C05/" class="dropdown-item">C05 — Reductions: Translating Problems, Transporting Difficulty</a>
+</li>
+                                    
+<li>
+    <a href="../C06/" class="dropdown-item">C06 — NP-Completeness: Finding the Hardest Verification Problems</a>
+</li>
+                                    
+<li>
+    <a href="../C07/" class="dropdown-item">C07 — coNP: When a Counterexample Is Easy to Check</a>
+</li>
+                                    
+<li>
+    <a href="../C08/" class="dropdown-item">C08 — P versus NP: The Boundary We Cannot Yet Draw</a>
+</li>
+                                    
+<li>
+    <a href="../C09/" class="dropdown-item">C09 — Quantifiers, Alternation, and the Polynomial Hierarchy</a>
+</li>
+                                    
+<li>
+    <a href="../C10/" class="dropdown-item">C10 — Space: How Much Must a Computation Remember?</a>
+</li>
+                                    
+<li>
+    <a href="../C11/" class="dropdown-item">C11 — Quantified Boolean Games and PSPACE-Completeness</a>
+</li>
+                                    
+<li>
+    <a href="../C12/" class="dropdown-item">C12 — Beyond Polynomial Time: Exponential Resources and Hierarchies</a>
+</li>
+                                    
+<li>
+    <a href="../C13/" class="dropdown-item">C13 — Counting Solutions: #P, the Permanent, and PP</a>
+</li>
+                                    
+<li>
+    <a href="../C14/" class="dropdown-item">C14 — Randomness as a Computational Resource</a>
+</li>
+                                    
+<li>
+    <a href="../C15/" class="dropdown-item">C15 — Quantum Computation: What Changes When the Machine Changes?</a>
+</li>
+                                    
+<li>
+    <a href="../C16/" class="dropdown-item">C16 — Parallel Computation: Work, Depth, NC, and P-Completeness</a>
+</li>
+                                    
+<li>
+    <a href="../C17/" class="dropdown-item">C17 — Parameterized Complexity: Which Part of the Input Is Difficult?</a>
+</li>
+                                    
+<li>
+    <a href="../C18/" class="dropdown-item">C18 — Approximation: How Close Is Close Enough?</a>
+</li>
+                                    
+<li>
+    <a href="../C19/" class="dropdown-item">C19 — Average-Case Complexity: Difficulty Under Which Distribution?</a>
+</li>
+                                    
+<li>
+    <a href="../C20/" class="dropdown-item">C20 — Decidability: Where Computation Ends</a>
+</li>
+                                    
+<li>
+    <a href="../C21/" class="dropdown-item">C21 — Reductions Beyond Decidability</a>
+</li>
+                                    
+<li>
+    <a href="../C22/" class="dropdown-item">C22 — The Arithmetical Hierarchy: Layers of Unsolvability</a>
+</li>
+                                    
+<li>
+    <a href="./" class="dropdown-item active" aria-current="page">C23 — The Atlas: A Multidimensional Map of Computational Difficulty</a>
+</li>
+                                </ul>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown"  aria-expanded="false">Figures</a>
+                                <ul class="dropdown-menu">
+                                    
+<li>
+    <a href="../../figures/F15_1_CAPTION/" class="dropdown-item">Figure F15.1 — Classical and quantum unstructured-search query scaling</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F23_1_CAPTION/" class="dropdown-item">F23.1 — Class containment</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F23_2_CAPTION/" class="dropdown-item">F23.2 — Reduction relations</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F23_3_CAPTION/" class="dropdown-item">F23.3 — Resource coordinates</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F23_4_CAPTION/" class="dropdown-item">F23.4 — Proved separations</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F23_5_CAPTION/" class="dropdown-item">F23.5 — Open relationships</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F23_6_CAPTION/" class="dropdown-item">F23.6 — Practical solvability</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F23_7_CAPTION/" class="dropdown-item">F23.7 — Computability and verification</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F2_1_CAPTION/" class="dropdown-item">F2.1 — A reduction is an executable translation</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F3_1_CAPTION/" class="dropdown-item">Figure F3.1 — One setting, several computational problems</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F3_2_CAPTION/" class="dropdown-item">F3.2 — Certificates and deterministic verification</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F4_3_CAPTION/" class="dropdown-item">F4.3 — A midpoint makes reachability recursive</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F6_2_CAPTION/" class="dropdown-item">F6.2 — Diagonal contradiction for the universal halting decider</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP02_CAPTION/" class="dropdown-item">FP02 — Growth in abstract steps</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP03_CAPTION/" class="dropdown-item">FP03 — Reachability by breadth-first layers</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP06_CAPTION/" class="dropdown-item">FP06 — A clause-occurrence clique witness</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP07_CAPTION/" class="dropdown-item">FP07 — Witnesses for SAT and non-tautology</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP08_CAPTION/" class="dropdown-item">FP08 — A conditional search algorithm</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP09_CAPTION/" class="dropdown-item">FP09 — Quantifier order and dependency</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP10_CAPTION/" class="dropdown-item">FP10 — A midpoint proof for one reachable pair</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP11_CAPTION/" class="dropdown-item">FP11 — Winning responses in a quantified game</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP12_CAPTION/" class="dropdown-item">FP12 — An exponential execution with small space</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP13_CAPTION/" class="dropdown-item">FP13 — Existence, counting and majority</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP14_CAPTION/" class="dropdown-item">FP14 — Randomness and one-sided errors</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP15_CAPTION/" class="dropdown-item">FP15 — Order six exposes factors of 21</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP16_CAPTION/" class="dropdown-item">FP16 — Same parity, different dependency depth</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP17_CAPTION/" class="dropdown-item">FP17 — One edge forces a complete search branch</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP18T_CAPTION/" class="dropdown-item">FP18T — A shortcut needs the triangle inequality</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP18_CAPTION/" class="dropdown-item">FP18 — Same graph, two maximal matchings</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP19_CAPTION/" class="dropdown-item">FP19 — One graph, different probability weights</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP21_CAPTION/" class="dropdown-item">FP21 — Computable translators versus oracle access</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP22_CAPTION/" class="dropdown-item">FP22 — Bounded and unbounded quantifiers</a>
+</li>
+                                </ul>
+                            </li>
+                        </ul>
+
+                    <ul class="nav navbar-nav ms-md-auto">
+                        <li class="nav-item">
+                            <a href="#" class="nav-link" data-bs-toggle="modal" data-bs-target="#mkdocs_search_modal">
+                                <i class="fa fa-search"></i> Search
+                            </a>
+                        </li>
+                            <li class="nav-item">
+                                <a rel="prev" href="../C22/" class="nav-link">
+                                    <i class="fa fa-arrow-left"></i> Previous
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a rel="next" href="../../figures/F15_1_CAPTION/" class="nav-link">
+                                    Next <i class="fa fa-arrow-right"></i>
+                                </a>
+                            </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="row">
+                    <div class="col-md-3"><div class="navbar-expand-md bs-sidebar hidden-print affix" role="complementary">
+    <div class="navbar-header">
+        <button type="button" class="navbar-toggler collapsed" data-bs-toggle="collapse" data-bs-target="#toc-collapse" title="Table of Contents">
+            <span class="fa fa-angle-down"></span>
+        </button>
+    </div>
+
+    
+    <div id="toc-collapse" class="navbar-collapse collapse card bg-body-tertiary">
+        <ul class="nav flex-column">
+            
+            <li class="nav-item" data-bs-level="1"><a href="#c23-the-atlas-a-multidimensional-map-of-computational-difficulty" class="nav-link">C23 — The Atlas: A Multidimensional Map of Computational Difficulty</a>
+              <ul class="nav flex-column">
+            <li class="nav-item" data-bs-level="2"><a href="#question-what-does-it-mean-to-say-one-problem-is-harder-than-another" class="nav-link">Question: what does it mean to say one problem is harder than another?</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#section-1-containment" class="nav-link">Section 1 — Containment</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#section-2-reduction-relations" class="nav-link">Section 2 — Reduction relations</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#section-3-resource-coordinates" class="nav-link">Section 3 — Resource coordinates</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#section-4-anchors-revisited" class="nav-link">Section 4 — Anchors revisited</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#section-5-research-case-study-the-transfer-boundary" class="nav-link">Section 5 — Research case study: the transfer boundary</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#section-6-how-to-read-a-claim" class="nav-link">Section 6 — How to read a claim</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#exercises" class="nav-link">Exercises</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#primary-sources-and-boundaries" class="nav-link">Primary sources and boundaries</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#map-update" class="nav-link">Map update</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#seven-synthesis-maps" class="nav-link">Seven synthesis maps</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#after-the-atlas" class="nav-link">After the atlas</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+              </ul>
+            </li>
+        </ul>
+    </div>
+</div></div>
+                    <div class="col-md-9" role="main">
+
+<h1 id="c23-the-atlas-a-multidimensional-map-of-computational-difficulty">C23 — The Atlas: A Multidimensional Map of Computational Difficulty</h1>
+<p><strong>Prerequisites:</strong> C01–C22.</p>
+<h2 id="question-what-does-it-mean-to-say-one-problem-is-harder-than-another">Question: what does it mean to say one problem is harder than another?</h2>
+<p>There is no universal altitude called difficulty. A problem can be easy to verify, hard for a specified proof system, and amenable to a structural shortcut. The Atlas supplies coordinates, not one ladder.</p>
+<h2 id="section-1-containment">Section 1 — Containment</h2>
+<p>For standard uniform decision classes,</p>
+<div class="arithmatex">\[
+P\subseteq NP\subseteq PH\subseteq PSPACE\subseteq EXPTIME.
+\]</div>
+<p>The time hierarchy gives <span class="arithmatex">\(P\ne EXPTIME\)</span>. At least one adjacent inclusion in the displayed chain must therefore be strict: if all were equal, the endpoints would be equal. This argument does not identify any particular strict adjacent inclusion. P = NP remains open. P is contained in BQP. We import the polynomial-space upper bound for BQP (Bernstein and Vazirani, cited in C15). Neither general NP/BQP containment is known. RE contains decidable languages and undecidable recognizable ones. Inclusion is not an instance difficulty ranking.</p>
+<h2 id="section-2-reduction-relations">Section 2 — Reduction relations</h2>
+<p>An arrow from <span class="arithmatex">\(A\)</span> to <span class="arithmatex">\(B\)</span> means a solver for <span class="arithmatex">\(B\)</span> can be used to solve <span class="arithmatex">\(A\)</span> in the specified sense. Distinguish polynomial many-one, logspace, parameterized, gap-preserving, distribution-dominating, computable many-one and oracle reductions. A theorem for one edge type cannot silently be used for another. Completeness is relative to both class and reduction.</p>
+<h2 id="section-3-resource-coordinates">Section 3 — Resource coordinates</h2>
+<p>Time counts operations; space counts memory; parallel work and depth count operations and dependencies. Query models charge oracle access. Quantum computation specifies allowed gates and uniformity. Interactive proofs constrain verifier resources and prover communication. Approximation adds objective quality, parameterization adds a separate size measure, and average-case analysis adds a distribution. Improvement on one coordinate may worsen another.</p>
+<h2 id="section-4-anchors-revisited">Section 4 — Anchors revisited</h2>
+<ul>
+<li>SAT: NP-completeness, decision/search equivalence, variable-count parameter and model-specific proof bounds.</li>
+<li>TSP: decision, optimization and approximation differ; metric and general formulations require different assumptions.</li>
+<li>QBF: standard alternating formula problem is PSPACE-complete.</li>
+<li>Factoring: a function task with quantum algorithms; the bounded-divisor decision language of C07 is in <span class="arithmatex">\(NP\cap coNP\)</span> and is not known NP-complete.</li>
+<li>HALT: recognizable but undecidable; RE-complete under computable many-one reductions.</li>
+</ul>
+<h3 id="return-to-the-first-sat-witness">Return to the first SAT witness</h3>
+<p>Chapter 4 used the formula</p>
+<div class="arithmatex">\[
+\varphi=(a\lor b)\land(\neg a\lor c)\land(\neg b\lor\neg c).
+\]</div>
+<p>If <span class="arithmatex">\(a=0\)</span>, the first clause forces <span class="arithmatex">\(b=1\)</span> and the last forces <span class="arithmatex">\(c=0\)</span>. If <span class="arithmatex">\(a=1\)</span>, the second forces <span class="arithmatex">\(c=1\)</span> and the last forces <span class="arithmatex">\(b=0\)</span>. In the variable order <span class="arithmatex">\((a,b,c)\)</span>, exactly two assignments satisfy the formula: 010 and 101.</p>
+<p>The decision answer is yes. A witness is 101; the count is two. Trying 0 first in Chapter 8 gives 010. Trying 1 first gives 101, the lexicographically greatest witness. Chapter 8 explains how a hypothetical efficient SAT decider would allow that canonical choice by testing prefixes, without counting all witnesses. Chapter 13 asks for the count instead. Chapter 14 distinguishes a random trial's success probability (here <span class="arithmatex">\(2/8=1/4\)</span> for uniform assignments) from a bounded-error algorithm for every formula. The arithmetic of this one instance explains the differences; it does not prove a uniform efficiency theorem.</p>
+<h3 id="a-readers-comparison-sheet">A reader's comparison sheet</h3>
+<table>
+<thead>
+<tr>
+<th>Task</th>
+<th>What is established</th>
+<th>What does not follow</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Vertex cover with a budget</td>
+<td>NP-completeness; exact FPT branching in the budget</td>
+<td>A polynomial all-budget algorithm or a lower bound for every algorithm</td>
+</tr>
+<tr>
+<td>Minimum vertex cover</td>
+<td>Polynomial factor-two approximation; matching certificate</td>
+<td>Exact optimality on all instances</td>
+</tr>
+<tr>
+<td>SAT</td>
+<td>NP-completeness; polynomial decision-to-witness transfer conditional on a polynomial SAT decider</td>
+<td>A proof that every SAT algorithm is superpolynomial</td>
+</tr>
+<tr>
+<td>HALT</td>
+<td>Recognizability and undecidability</td>
+<td>That every individual halting instance is unknowable</td>
+</tr>
+</tbody>
+</table>
+<p>A disciplined comparison begins with a contract, then identifies a constructive upper bound or a proved obstruction. Next ask which relation would be needed to transport that result to the claim of interest. The following case study puts this discipline under pressure.</p>
+<h3 id="apply-the-six-questions-to-the-other-anchors">Apply the six questions to the other anchors</h3>
+<p>Read the six rows in order: (1) specify the task, (2) identify the resource, (3) understand the mechanism, (4) establish the guarantee, (5) examine the obstruction, and (6) prove the transfer.</p>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Reachability</th>
+<th>Factoring</th>
+<th>Traveling salesperson</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Decide existence of a directed path</td>
+<td>Output prime factors; or decide a bounded-divisor query</td>
+<td>Minimum tour, or decision at a threshold</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Work, memory, parallel depth</td>
+<td>Bit-length time and quantum gates</td>
+<td>Time and approximation ratio</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Frontier search, midpoint recursion, Boolean squaring</td>
+<td>Period finding followed by gcd</td>
+<td>Double a minimum spanning tree and shortcut</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Exact membership; explicit work/space/depth bounds for the specified constructions</td>
+<td>Correct factor from a suitable order; imported polynomial quantum algorithm</td>
+<td>At most twice optimum on metric instances</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Neither one slow traversal nor the cost of one construction proves intrinsic hardness</td>
+<td>No classical lower bound follows from a quantum upper bound</td>
+<td>Nonmetric shortcuts can increase cost</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Logspace configuration-graph reduction to REACH</td>
+<td>Factorization reduces to bounded-divisor queries by binary search</td>
+<td>Triangle inequality transfers walk bound to tour bound</td>
+</tr>
+</tbody>
+</table>
+<p>The six questions are a practical reading procedure. They separate what is computed from the manner of computation, and distinguish a proved resource guarantee from an observed cost. The last question is often the decisive one: the relationship carrying a result from one contract to another has to be established, not inferred from a shared name.</p>
+<h2 id="section-5-research-case-study-the-transfer-boundary">Section 5 — Research case study: the transfer boundary</h2>
+<p>GCL PNP-ABOVE WP37 proves large semantic refutation width for a specified bounded-support binary inference system on explicit parity constraints. Yet the varying-charge family is polynomial-time decidable by aggregate parity. Here is the mechanism.</p>
+<p>Take <span class="arithmatex">\(N\)</span> vertices, with a separate Boolean variable for each ordered pair of distinct vertices. Each variable occurs at both endpoints. Give each vertex <span class="arithmatex">\(v\)</span> a charge <span class="arithmatex">\(c_v\in\{0,1\}\)</span>, and require the XOR of its incident variables to equal <span class="arithmatex">\(c_v\)</span>. Summing all equations over <span class="arithmatex">\(\mathbb F_2\)</span> cancels every variable twice, so satisfiability requires <span class="arithmatex">\(\sum_v c_v=0\)</span> in <span class="arithmatex">\(\mathbb F_2\)</span>. Conversely, choose a root <span class="arithmatex">\(r\)</span>, set the variables on ordered pairs <span class="arithmatex">\((r,v)\)</span> for <span class="arithmatex">\(v\ne r\)</span> to <span class="arithmatex">\(c_v\)</span>, and set every other variable to zero. Each nonroot equation holds; the root equation holds exactly when the total charge is even. Thus the explicit varying-charge family is decidable by reading and XORing the charges. This is a complete decision criterion for this presentation, not for opaque encoded constraints.</p>
+<p>The width result in WP37 uses odd total charge, satisfiability of every proper subsystem, and many boundary variables crossing intermediate constraint sets. A proof line can be an arbitrary Boolean predicate, but its support is bounded and inference is binary. That restriction is where the lower bound lives. The XOR criterion shows concretely why no unrestricted time lower bound follows from width alone.</p>
+<p>WP38A/B formalize, in a pinned native computation model and under the explicit verifier boundedness premise, equivalence of polynomial SAT decision, arbitrary witness construction, canonical witness construction and restricted valid compressed promise solving. The witness constructors must be total polynomial programs, but correctness of the output is required only on satisfiable formulas; the canonical choice is lexicographically greatest in the fixed support order. On a no-instance, the sound verifier rejects any proposed witness. Standard SAT self-reducibility underlies this result; the project-specific work is exact native compilation and scope accounting. An unrestricted witness-construction lower bound would suffice within that model; it remains unproved. Standard Turing-machine concordance, P versus NP resolution and independent certification do not follow. MIP* = RE concerns a distinct verification model and does not close this gap.</p>
+<h2 id="section-6-how-to-read-a-claim">Section 6 — How to read a claim</h2>
+<p>Identify encoding and promise, output type, machine and uniformity, charged resources, quantified algorithm scope, reduction type and cost, and proved versus conditional status. Ask whether the transfer itself is proved. Wide resolution clauses alone do not establish that SAT is slow for all algorithms.</p>
+<h3 id="practice-interrogating-a-difficulty-claim">Practice: interrogating a difficulty claim</h3>
+<p>Suppose someone reports that an exact vertex-cover search visits exponentially many branches. Before calling this a lower bound, ask whether the count describes a particular implementation or a necessary cost for all algorithms, which parameter is growing, and whether the desired output is exact or approximate. The matching argument provides a concrete alternative for approximation; it does not settle the exact task.</p>
+<p>Suppose instead a proof system requires broad supports to refute a family of parity equations. The aggregate parity test above illustrates a change of representation and inference mechanism. A proof-width lower bound may be perfectly sound while the decision problem has a shortcut. To infer a time lower bound one needs an additional theorem connecting all admissible computational histories to the restricted proof system, with appropriate resource accounting.</p>
+<p>Finally consider a program that has not halted after a million steps. A resource bound can describe those steps; it cannot replace the quantifier over all future times. An oracle, if granted, changes the contract rather than resolving the original undecidability proof. The reader should be able to explain these three distinctions without recalling a single class diagram.</p>
+<h2 id="exercises">Exercises</h2>
+<ol>
+<li>Locate vertex cover on worst-case, parameterized and approximation maps.</li>
+<li>Contrast existential certificates with multiprover entangled verification.</li>
+<li>Identify the missing implication in a width-to-P-versus-NP argument.</li>
+<li>Draw HALT <span class="arithmatex">\(\le_m\)</span> ACCEPT and <span class="arithmatex">\(NP\subseteq PSPACE\)</span> using distinct edge types.</li>
+</ol>
+<h2 id="primary-sources-and-boundaries">Primary sources and boundaries</h2>
+<p>See preceding chapters for standard theorems. Project records: <a href="https://github.com/grandchallenge/MATHSOLVE/blob/7e47aa5d3a1c8f40d66bc00b3262eda48012f4f5/research/PNP-ABOVE/WP37_RESULT.md">WP37</a>, <a href="https://github.com/grandchallenge/MATHSOLVE/blob/7e47aa5d3a1c8f40d66bc00b3262eda48012f4f5/research/PNP-ABOVE/WP38_RESULT.md">WP38A</a>, <a href="https://github.com/grandchallenge/MATHSOLVE/blob/7e47aa5d3a1c8f40d66bc00b3262eda48012f4f5/research/PNP-ABOVE/WP38B_RESULT.md">WP38B</a>, and <a href="https://arxiv.org/abs/2001.04383">MIP*=RE</a>.</p>
+<h2 id="map-update">Map update</h2>
+<p>The Atlas uses separate views for containment, reductions, resources, proven separations, conjectured separations, practical solvability and computability. Final figures must preserve semantic edge types and open boundaries. This is not a public release.</p>
+<h2 id="seven-synthesis-maps">Seven synthesis maps</h2>
+<h3 id="map-1-class-containment">Map 1 — Class containment</h3>
+<p><img alt="Solid inclusions are proved; strict endpoint P versus EXPTIME forces some adjacent strictness but does not identify which inclusion is strict. No NP/BQP relation is asserted." src="../../figures/generated/F23_1.svg" /></p>
+<p><a href="../../figures/F23_1_CAPTION/">Caption and claim scope</a>.</p>
+<h3 id="map-2-reduction-relations">Map 2 — Reduction relations</h3>
+<p><img alt="A many-one translator preserves source membership; a target solver solves the source after translation. The seven reduction contracts differ; adaptive oracle reductions may use multiple queries and negation." src="../../figures/generated/F23_2.svg" /></p>
+<p><a href="../../figures/F23_2_CAPTION/">Caption and claim scope</a>.</p>
+<h3 id="map-3-resource-coordinates">Map 3 — Resource coordinates</h3>
+<p><img alt="Time and space count operations and memory cells. Work and depth count total operations and the longest dependency path. Randomness tracks choices and error. Queries and quantum computation specify oracle accesses and gates. Interaction limits verifier time, messages and prover behavior. Parameters separate k from input size. Approximation measures feasible quality. Distributions describe input probabilities and runtime tails." src="../../figures/generated/F23_3.svg" /></p>
+<p><a href="../../figures/F23_3_CAPTION/">Caption and claim scope</a>.</p>
+<h3 id="map-4-proved-separations">Map 4 — Proved separations</h3>
+<p><img alt="Time hierarchy and strict Turing jumps concern different relations. A named proof-system lower bound does not transfer without a theorem." src="../../figures/generated/F23_4.svg" /></p>
+<p><a href="../../figures/F23_4_CAPTION/">Caption and claim scope</a>.</p>
+<h3 id="map-5-open-relationships">Map 5 — Open relationships</h3>
+<p><img alt="Open equalities are P versus NP, NP versus coNP, and FPT versus W[1]. Inequality is commonly conjectured for the first and third. Both directions of inclusion between NP and BQP remain open." src="../../figures/generated/F23_5.svg" /></p>
+<p><a href="../../figures/F23_5_CAPTION/">Caption and claim scope</a>.</p>
+<h3 id="map-6-practical-solvability">Map 6 — Practical solvability</h3>
+<p><img alt="The same slow algorithm incurs a delay of two to the n on one string. Uniform and point-mass distributions give different expectations; no language lower bound is claimed." src="../../figures/generated/F23_6.svg" /></p>
+<p><a href="../../figures/F23_6_CAPTION/">Caption and claim scope</a>.</p>
+<h3 id="map-7-computability-and-verification">Map 7 — Computability and verification</h3>
+<p><img alt="Decidable languages are the intersection of recognizable and co-recognizable. HALT and TOT occupy distinct quantifier levels. MIP* = RE concerns a bounded-gap interactive verifier, not an ordinary halting decider." src="../../figures/generated/F23_7.svg" /></p>
+<p><a href="../../figures/F23_7_CAPTION/">Caption and claim scope</a>.</p>
+<h2 id="after-the-atlas">After the atlas</h2>
+<p>Return to the original question of Chapter 1: what exactly is the task? For vertex cover alone, we have seen a decision language, an exact parameterized algorithm, and a guaranteed approximate optimization algorithm. For SAT, we have seen certificates, completeness, decision-to-search transfer, counting, probability, and the difference between a proof-system obstruction and an algorithmic lower bound. For HALT, the question is no longer one of efficient resource use. A useful atlas lets us move between these perspectives only when a justified bridge is available.</p>
+<p>The central discipline is not memorizing every class name. It is learning to ask what a theorem actually rules out, and what it leaves possible. That discipline is the starting point for research.</p>
+<p><strong>Part reflection.</strong> Given a new computational difficulty claim, can you specify the exact task, model, resource, quantifier and transfer theorem before drawing a conclusion?</p>
+<p><strong>Transfer workshop.</strong> Attempt <a href="../../workshop/#w09">W09</a> and <a href="../../workshop/#w10">W10</a> before reading the worked solutions.</p></div>
+            </div>
+        </div>
+
+        <footer class="col-md-12">
+            <hr>
+            <p>Documentation built with <a href="https://www.mkdocs.org/">MkDocs</a>.</p>
+        </footer>
+        <script src="../../js/bootstrap.bundle.min.js"></script>
+        <script>
+            var base_url = "../..",
+                shortcuts = {"help": 191, "next": 78, "previous": 80, "search": 83};
+        </script>
+        <script src="../../js/base.js"></script>
+        <script src="../../assets/mathjax-3.2.2-tex-mml-svg.js"></script>
+        <script src="../../search/main.js"></script>
+
+        <div class="modal" id="mkdocs_search_modal" tabindex="-1" role="dialog" aria-labelledby="searchModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="searchModalLabel">Search</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p>From here you can search these documents. Enter your search terms below.</p>
+                <form>
+                    <div class="form-group">
+                        <input type="search" class="form-control" placeholder="Search..." id="mkdocs-search-query" title="Type search term here">
+                    </div>
+                </form>
+                <div id="mkdocs-search-results" data-no-results-text="No results found"></div>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div><div class="modal" id="mkdocs_keyboard_modal" tabindex="-1" role="dialog" aria-labelledby="keyboardModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="keyboardModalLabel">Keyboard Shortcuts</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th style="width: 20%;">Keys</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="help shortcut"><kbd>?</kbd></td>
+                    <td>Open this help</td>
+                  </tr>
+                  <tr>
+                    <td class="next shortcut"><kbd>n</kbd></td>
+                    <td>Next page</td>
+                  </tr>
+                  <tr>
+                    <td class="prev shortcut"><kbd>p</kbd></td>
+                    <td>Previous page</td>
+                  </tr>
+                  <tr>
+                    <td class="search shortcut"><kbd>s</kbd></td>
+                    <td>Search</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div>
+
+    </body>
+</html>

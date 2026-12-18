@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        
+        
+        
+        <link rel="shortcut icon" href="../../img/favicon.ico">
+        <title>C09 — Quantifiers, Alternation, and the Polynomial Hierarchy - Computational Difficulty Atlas</title>
+        <link href="../../css/bootstrap.min.css" rel="stylesheet">
+        <link href="../../css/fontawesome.min.css" rel="stylesheet">
+        <link href="../../css/brands.min.css" rel="stylesheet">
+        <link href="../../css/solid.min.css" rel="stylesheet">
+        <link href="../../css/v4-font-face.min.css" rel="stylesheet">
+        <link href="../../css/base.css" rel="stylesheet">
+        <link id="hljs-light" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" >
+        <link id="hljs-dark" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github-dark.min.css" disabled>
+        <link href="../../assets/keystone-review.css" rel="stylesheet">
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+        <script>hljs.highlightAll();</script> 
+    </head>
+
+    <body>
+        <div class="navbar fixed-top navbar-expand-lg navbar-dark bg-primary">
+            <div class="container">
+                <a class="navbar-brand" href="../..">Computational Difficulty Atlas</a>
+                <!-- Expander button -->
+                <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar-collapse" aria-controls="navbar-collapse" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- Expanded navigation -->
+                <div id="navbar-collapse" class="navbar-collapse collapse">
+                        <!-- Main navigation -->
+                        <ul class="nav navbar-nav">
+                            <li class="nav-item">
+                                <a href="../.." class="nav-link">A Mathematical Atlas of Computational Difficulty</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../solutions/" class="nav-link">Worked solutions to the transfer workshop</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../workshop/" class="nav-link">The transfer workshop</a>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle active" aria-current="page" role="button" data-bs-toggle="dropdown"  aria-expanded="false">Chapters</a>
+                                <ul class="dropdown-menu">
+                                    
+<li>
+    <a href="../C01/" class="dropdown-item">C01 — What Is a Computational Problem?</a>
+</li>
+                                    
+<li>
+    <a href="../C02/" class="dropdown-item">C02 — Algorithms, Cost Models, and Asymptotics</a>
+</li>
+                                    
+<li>
+    <a href="../C03/" class="dropdown-item">C03 — Efficient Computation and the Class P</a>
+</li>
+                                    
+<li>
+    <a href="../C04/" class="dropdown-item">C04 — Verification, Certificates, and NP</a>
+</li>
+                                    
+<li>
+    <a href="../C05/" class="dropdown-item">C05 — Reductions: Translating Problems, Transporting Difficulty</a>
+</li>
+                                    
+<li>
+    <a href="../C06/" class="dropdown-item">C06 — NP-Completeness: Finding the Hardest Verification Problems</a>
+</li>
+                                    
+<li>
+    <a href="../C07/" class="dropdown-item">C07 — coNP: When a Counterexample Is Easy to Check</a>
+</li>
+                                    
+<li>
+    <a href="../C08/" class="dropdown-item">C08 — P versus NP: The Boundary We Cannot Yet Draw</a>
+</li>
+                                    
+<li>
+    <a href="./" class="dropdown-item active" aria-current="page">C09 — Quantifiers, Alternation, and the Polynomial Hierarchy</a>
+</li>
+                                    
+<li>
+    <a href="../C10/" class="dropdown-item">C10 — Space: How Much Must a Computation Remember?</a>
+</li>
+                                    
+<li>
+    <a href="../C11/" class="dropdown-item">C11 — Quantified Boolean Games and PSPACE-Completeness</a>
+</li>
+                                    
+<li>
+    <a href="../C12/" class="dropdown-item">C12 — Beyond Polynomial Time: Exponential Resources and Hierarchies</a>
+</li>
+                                    
+<li>
+    <a href="../C13/" class="dropdown-item">C13 — Counting Solutions: #P, the Permanent, and PP</a>
+</li>
+                                    
+<li>
+    <a href="../C14/" class="dropdown-item">C14 — Randomness as a Computational Resource</a>
+</li>
+                                    
+<li>
+    <a href="../C15/" class="dropdown-item">C15 — Quantum Computation: What Changes When the Machine Changes?</a>
+</li>
+                                    
+<li>
+    <a href="../C16/" class="dropdown-item">C16 — Parallel Computation: Work, Depth, NC, and P-Completeness</a>
+</li>
+                                    
+<li>
+    <a href="../C17/" class="dropdown-item">C17 — Parameterized Complexity: Which Part of the Input Is Difficult?</a>
+</li>
+                                    
+<li>
+    <a href="../C18/" class="dropdown-item">C18 — Approximation: How Close Is Close Enough?</a>
+</li>
+                                    
+<li>
+    <a href="../C19/" class="dropdown-item">C19 — Average-Case Complexity: Difficulty Under Which Distribution?</a>
+</li>
+                                    
+<li>
+    <a href="../C20/" class="dropdown-item">C20 — Decidability: Where Computation Ends</a>
+</li>
+                                    
+<li>
+    <a href="../C21/" class="dropdown-item">C21 — Reductions Beyond Decidability</a>
+</li>
+                                    
+<li>
+    <a href="../C22/" class="dropdown-item">C22 — The Arithmetical Hierarchy: Layers of Unsolvability</a>
+</li>
+                                    
+<li>
+    <a href="../C23/" class="dropdown-item">C23 — The Atlas: A Multidimensional Map of Computational Difficulty</a>
+</li>
+                                </ul>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown"  aria-expanded="false">Figures</a>
+                                <ul class="dropdown-menu">
+                                    
+<li>
+    <a href="../../figures/F15_1_CAPTION/" class="dropdown-item">Figure F15.1 — Classical and quantum unstructured-search query scaling</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F23_1_CAPTION/" class="dropdown-item">F23.1 — Class containment</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F23_2_CAPTION/" class="dropdown-item">F23.2 — Reduction relations</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F23_3_CAPTION/" class="dropdown-item">F23.3 — Resource coordinates</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F23_4_CAPTION/" class="dropdown-item">F23.4 — Proved separations</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F23_5_CAPTION/" class="dropdown-item">F23.5 — Open relationships</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F23_6_CAPTION/" class="dropdown-item">F23.6 — Practical solvability</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F23_7_CAPTION/" class="dropdown-item">F23.7 — Computability and verification</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F2_1_CAPTION/" class="dropdown-item">F2.1 — A reduction is an executable translation</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F3_1_CAPTION/" class="dropdown-item">Figure F3.1 — One setting, several computational problems</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F3_2_CAPTION/" class="dropdown-item">F3.2 — Certificates and deterministic verification</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F4_3_CAPTION/" class="dropdown-item">F4.3 — A midpoint makes reachability recursive</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F6_2_CAPTION/" class="dropdown-item">F6.2 — Diagonal contradiction for the universal halting decider</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP02_CAPTION/" class="dropdown-item">FP02 — Growth in abstract steps</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP03_CAPTION/" class="dropdown-item">FP03 — Reachability by breadth-first layers</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP06_CAPTION/" class="dropdown-item">FP06 — A clause-occurrence clique witness</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP07_CAPTION/" class="dropdown-item">FP07 — Witnesses for SAT and non-tautology</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP08_CAPTION/" class="dropdown-item">FP08 — A conditional search algorithm</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP09_CAPTION/" class="dropdown-item">FP09 — Quantifier order and dependency</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP10_CAPTION/" class="dropdown-item">FP10 — A midpoint proof for one reachable pair</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP11_CAPTION/" class="dropdown-item">FP11 — Winning responses in a quantified game</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP12_CAPTION/" class="dropdown-item">FP12 — An exponential execution with small space</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP13_CAPTION/" class="dropdown-item">FP13 — Existence, counting and majority</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP14_CAPTION/" class="dropdown-item">FP14 — Randomness and one-sided errors</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP15_CAPTION/" class="dropdown-item">FP15 — Order six exposes factors of 21</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP16_CAPTION/" class="dropdown-item">FP16 — Same parity, different dependency depth</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP17_CAPTION/" class="dropdown-item">FP17 — One edge forces a complete search branch</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP18T_CAPTION/" class="dropdown-item">FP18T — A shortcut needs the triangle inequality</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP18_CAPTION/" class="dropdown-item">FP18 — Same graph, two maximal matchings</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP19_CAPTION/" class="dropdown-item">FP19 — One graph, different probability weights</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP21_CAPTION/" class="dropdown-item">FP21 — Computable translators versus oracle access</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP22_CAPTION/" class="dropdown-item">FP22 — Bounded and unbounded quantifiers</a>
+</li>
+                                </ul>
+                            </li>
+                        </ul>
+
+                    <ul class="nav navbar-nav ms-md-auto">
+                        <li class="nav-item">
+                            <a href="#" class="nav-link" data-bs-toggle="modal" data-bs-target="#mkdocs_search_modal">
+                                <i class="fa fa-search"></i> Search
+                            </a>
+                        </li>
+                            <li class="nav-item">
+                                <a rel="prev" href="../C08/" class="nav-link">
+                                    <i class="fa fa-arrow-left"></i> Previous
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a rel="next" href="../C10/" class="nav-link">
+                                    Next <i class="fa fa-arrow-right"></i>
+                                </a>
+                            </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="row">
+                    <div class="col-md-3"><div class="navbar-expand-md bs-sidebar hidden-print affix" role="complementary">
+    <div class="navbar-header">
+        <button type="button" class="navbar-toggler collapsed" data-bs-toggle="collapse" data-bs-target="#toc-collapse" title="Table of Contents">
+            <span class="fa fa-angle-down"></span>
+        </button>
+    </div>
+
+    
+    <div id="toc-collapse" class="navbar-collapse collapse card bg-body-tertiary">
+        <ul class="nav flex-column">
+            
+            <li class="nav-item" data-bs-level="1"><a href="#c09-quantifiers-alternation-and-the-polynomial-hierarchy" class="nav-link">C09 — Quantifiers, Alternation, and the Polynomial Hierarchy</a>
+              <ul class="nav flex-column">
+            <li class="nav-item" data-bs-level="2"><a href="#question-how-many-rounds-of-checking-are-needed" class="nav-link">Question: how many rounds of checking are needed?</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#section-1-the-difference-between-exists-and-for-all" class="nav-link">Section 1 — The difference between exists and for all</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#section-2-polynomially-bounded-quantified-witnesses" class="nav-link">Section 2 — Polynomially bounded quantified witnesses</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#section-3-an-explicit-two-round-example" class="nav-link">Section 3 — An explicit two-round example</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#section-4-quantified-boolean-formulas-as-computational-tasks" class="nav-link">Section 4 — Quantified Boolean formulas as computational tasks</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#section-5-the-oracle-machine-interpretation" class="nav-link">Section 5 — The oracle-machine interpretation</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#section-6-known-containments-unknown-strictness" class="nav-link">Section 6 — Known containments, unknown strictness</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#section-7-collapse-implications-and-their-proper-status" class="nav-link">Section 7 — Collapse implications and their proper status</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#section-8-quantifiers-are-not-merely-a-hardness-meter" class="nav-link">Section 8 — Quantifiers are not merely a hardness meter</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#section-9-common-mistakes" class="nav-link">Section 9 — Common mistakes</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#exercises" class="nav-link">Exercises</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#primary-sources-and-exact-format-caveats" class="nav-link">Primary sources and exact format caveats</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#map-update" class="nav-link">Map update</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#read-onward" class="nav-link">Read onward</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+              </ul>
+            </li>
+        </ul>
+    </div>
+</div></div>
+                    <div class="col-md-9" role="main">
+
+<h1 id="c09-quantifiers-alternation-and-the-polynomial-hierarchy">C09 — Quantifiers, Alternation, and the Polynomial Hierarchy</h1>
+<p><strong>Prerequisites:</strong> C04–C08, including NP, coNP, reductions and the open P-versus-NP boundary.<br />
+<strong>Next:</strong> C10 (space complexity), then C11 (quantified Boolean formulas and games).</p>
+<h2 id="question-how-many-rounds-of-checking-are-needed">Question: how many rounds of checking are needed?</h2>
+<p>An NP verifier asks whether there <strong>exists</strong> a short certificate that passes a deterministic check. A coNP formulation asks whether <strong>every</strong> candidate fails some corresponding yes-witness test. What happens if a decision problem alternates such choices?</p>
+<p>Imagine a game: one player proposes a move, an adversary chooses a counter-move, and the first player may then respond after seeing the counter-move. The question "can the first player guarantee success?" has a different logical structure from "does there exist one fixed solution that works for everything?"</p>
+<p>This leads to a hierarchy defined by <strong>alternating polynomially bounded quantifiers</strong>, not by an assertion that each new level is known to be strictly harder.</p>
+<h2 id="section-1-the-difference-between-exists-and-for-all">Section 1 — The difference between exists and for all</h2>
+<p>For a Boolean predicate <span class="arithmatex">\(R(x,y)\)</span>, the statements</p>
+<div class="arithmatex">\[
+\exists x\,\forall y\ R(x,y)
+\quad\text{and}\quad
+\forall y\,\exists x\ R(x,y)
+\]</div>
+<p>are generally different.</p>
+<p>The first requires <strong>one fixed</strong> value of <span class="arithmatex">\(x\)</span> that works against every <span class="arithmatex">\(y\)</span>. In the second, <span class="arithmatex">\(x\)</span> may depend on the previously selected <span class="arithmatex">\(y\)</span>.</p>
+<p>Consider <span class="arithmatex">\(R(x,y)\)</span> meaning <span class="arithmatex">\(x=y\)</span> with <span class="arithmatex">\(x,y\in\{0,1\}\)</span>.</p>
+<ul>
+<li><span class="arithmatex">\(\forall y\,\exists x\ (x=y)\)</span> is true: after observing <span class="arithmatex">\(y\)</span>, choose <span class="arithmatex">\(x=y\)</span>.</li>
+<li><span class="arithmatex">\(\exists x\,\forall y\ (x=y)\)</span> is false: no fixed binary <span class="arithmatex">\(x\)</span> equals both possible values of <span class="arithmatex">\(y\)</span>.</li>
+</ul>
+<p>This is a logical distinction before it is a complexity distinction. A hierarchical class is defined only after we also bound the length of quantified strings and the cost of checking the underlying predicate.</p>
+<h2 id="section-2-polynomially-bounded-quantified-witnesses">Section 2 — Polynomially bounded quantified witnesses</h2>
+<p>Take a binary input <span class="arithmatex">\(w\)</span> of length <span class="arithmatex">\(n\)</span>. Let <span class="arithmatex">\(R(w,y_1,\ldots,y_k)\)</span> be a relation decidable in deterministic time polynomial in the <strong>total length</strong> of its arguments, and suppose every quantified <span class="arithmatex">\(y_i\)</span> has length at most some polynomial <span class="arithmatex">\(p(n)\)</span>.</p>
+<p>A language belongs to <span class="arithmatex">\(\Sigma_k^P\)</span> when membership can be expressed, for some such <span class="arithmatex">\(R\)</span> and polynomial bounds, by a formula with <span class="arithmatex">\(k\)</span> alternating <strong>blocks</strong> beginning existentially:</p>
+<div class="arithmatex">\[
+w\in L
+\quad\Longleftrightarrow\quad
+\exists y_1\,\forall y_2\,\exists y_3\,\cdots Q_k y_k\
+R(w,y_1,\ldots,y_k).
+\]</div>
+<p>A language belongs to <span class="arithmatex">\(\Pi_k^P\)</span> when it has a corresponding <span class="arithmatex">\(k\)</span>-block expression beginning universally:</p>
+<div class="arithmatex">\[
+w\in L
+\quad\Longleftrightarrow\quad
+\forall y_1\,\exists y_2\,\forall y_3\,\cdots \overline Q_k y_k\
+R(w,y_1,\ldots,y_k).
+\]</div>
+<p>Here every quantified string is polynomially bounded; the alternating quantifier symbol at the last block depends on the parity of <span class="arithmatex">\(k\)</span>. A block may contain several strings of the same quantifier type, since they can be packed into one polynomial-length string.</p>
+<p><strong>Base conventions:</strong></p>
+<div class="arithmatex">\[
+\Sigma_0^P=\Pi_0^P=P,\qquad
+\Sigma_1^P=NP,\qquad
+\Pi_1^P=coNP.
+\]</div>
+<p>The union of all fixed levels is the <strong>polynomial hierarchy</strong>:</p>
+<div class="arithmatex">\[
+PH=\bigcup_{k\ge0}\Sigma_k^P
+   =\bigcup_{k\ge0}\Pi_k^P.
+\]</div>
+<p>The two unions are equal because a language at one kind of level can be expressed at the next level with an unused leading block of the opposite quantifier. Importantly, <span class="arithmatex">\(k\)</span> is <strong>fixed for a given level</strong>; a number of alternations that grows with the input length is not automatically confined to any particular finite level of PH.</p>
+<h2 id="section-3-an-explicit-two-round-example">Section 3 — An explicit two-round example</h2>
+<p>Consider</p>
+<div class="arithmatex">\[
+\Phi=\exists x\,\forall y\,
+  \bigl[(x\lor y)\land(x\lor\neg y)\bigr].
+\]</div>
+<p>This is true: choose <span class="arithmatex">\(x=1\)</span>. Both clauses then hold for either <span class="arithmatex">\(y\)</span>.</p>
+<p>If <span class="arithmatex">\(x=0\)</span>, the inner formula becomes <span class="arithmatex">\(y\land\neg y\)</span>, which fails for both choices of <span class="arithmatex">\(y\)</span>. Thus the existential player must choose <span class="arithmatex">\(x=1\)</span> to guarantee success.</p>
+<p>Now compare</p>
+<div class="arithmatex">\[
+\Psi=\forall y\,\exists x\
+  \bigl[(x\lor y)\land(x\lor\neg y)\bigr].
+\]</div>
+<p>This is also true, but the original fact that <span class="arithmatex">\(\Phi\)</span> was true does not show the quantifiers can always be exchanged. In this specific formula a fixed <span class="arithmatex">\(x=1\)</span> already works; other predicates, such as equality, distinguish the orders sharply.</p>
+<p>A genuine <strong>third quantifier block</strong> permits a response to a preceding adversarial move. For example,</p>
+<div class="arithmatex">\[
+\exists u\,\forall x\,\exists z\ [(u=0)\land(z=x)].
+\]</div>
+<p>The first player commits to <span class="arithmatex">\(u=0\)</span>; after the second player chooses <span class="arithmatex">\(x\)</span>, the first player chooses <span class="arithmatex">\(z=x\)</span>. This is a three-block <span class="arithmatex">\(\exists\forall\exists\)</span> prefix, and the final <span class="arithmatex">\(z\)</span> may depend on <span class="arithmatex">\(x\)</span> whereas <span class="arithmatex">\(u\)</span> cannot. The value of <span class="arithmatex">\(u\)</span> is deliberately simple so the example isolates the dependency of the <em>third block</em>, not a claim of higher-level hardness for this tiny Boolean game.</p>
+<h2 id="section-4-quantified-boolean-formulas-as-computational-tasks">Section 4 — Quantified Boolean formulas as computational tasks</h2>
+<p>A quantified Boolean formula (QBF) has Boolean variables and a quantifier prefix. Its <strong>truth problem</strong> asks whether the fully quantified formula evaluates to true, not whether a particular free-variable assignment is supplied.</p>
+<p>Restrict the prefix to <strong>two alternating blocks</strong>, beginning existentially, and let the matrix be an arbitrary efficiently evaluable Boolean formula or circuit. This describes the canonical <span class="arithmatex">\(\Sigma_2^P\)</span> quantifier pattern, with polynomially many variables in each block.</p>
+<p>The corresponding leading-universal pattern belongs to <span class="arithmatex">\(\Pi_2^P\)</span>.</p>
+<p><strong>Established result (cited, not proved in full here).</strong> Appropriate bounded-alternation QBF truth problems with arbitrary polynomial-size Boolean matrices are complete for the corresponding level of the polynomial hierarchy under polynomial-time many-one reductions.</p>
+<p>The word <strong>appropriate</strong> is mathematically important. Restricting the matrix to a specially convenient normal form may lower the problem's complexity. For example, in an <span class="arithmatex">\(\exists X\,\forall Y\)</span> formula with a <em>CNF</em> matrix, the universal quantifier interacts clause-by-clause with the conjunction. Fixing the existential <span class="arithmatex">\(X\)</span>-assignment, a clause is true for <strong>all</strong> assignments of <span class="arithmatex">\(Y\)</span> if (a) an <span class="arithmatex">\(X\)</span>-literal is already true, or (b) its <span class="arithmatex">\(Y\)</span>-literals include both a variable and its negation. Thus clauses of type (b) impose no condition, and each other clause reduces to its disjunction of <span class="arithmatex">\(X\)</span>-literals. The original quantified truth question becomes an ordinary CNF-SAT instance over <span class="arithmatex">\(X\)</span> (with an empty reduced clause denoting false), computable in polynomial time. It is therefore <strong>NP-complete</strong> under the ordinary allowance of unrestricted CNF clauses and empty variable blocks: it is in NP by this reduction, and SAT reduces to it using no effective <span class="arithmatex">\(Y\)</span> variables. If the representation requires a nonempty <span class="arithmatex">\(Y\)</span> block, a dummy universally quantified variable not occurring in the matrix has the same effect. This concrete reduction is why the presence of an <span class="arithmatex">\(\exists\forall\)</span> prefix <strong>does not by itself</strong> establish <span class="arithmatex">\(\Sigma_2^P\)</span>-completeness. Full QBF with <strong>unbounded</strong> alternation is treated in C11 and has a different, PSPACE-complete classification.</p>
+<p>The classification concerns the encoded decision problem, including its allowed prefix and matrix representation, not just the presence of quantifier symbols on the page.</p>
+<h2 id="section-5-the-oracle-machine-interpretation">Section 5 — The oracle-machine interpretation</h2>
+<p>An oracle machine may ask yes/no questions to an abstract oracle language and receive correct answers in one query step. The standard oracle characterization is</p>
+<div class="arithmatex">\[
+\Sigma_{k+1}^P=NP^{\Sigma_k^P},
+\]</div>
+<p>with an appropriate complete oracle for the <span class="arithmatex">\(k\)</span>th level. At <span class="arithmatex">\(k=0\)</span>, this recovers <span class="arithmatex">\(\Sigma_1^P=NP\)</span>.</p>
+<p>The notation means an NP machine allowed polynomially many adaptive queries to a language complete for the preceding level. It is a <strong>mathematical definition/equivalence</strong>, not a claim that a physical device can evaluate hard oracle queries at zero actual expense.</p>
+<p>Oracle access can make a resource comparison more expressive. But the total hierarchy is still defined by fixed polynomial bounds and fixed alternation depth.</p>
+<p>This chapter uses the quantified-relation characterization for proofs and intuition. A full machine-model equivalence requires encoding oracle computations or alternating nondeterministic choices with proper length bounds; that equivalence is standard established theory rather than a new derivation here.</p>
+<h2 id="section-6-known-containments-unknown-strictness">Section 6 — Known containments, unknown strictness</h2>
+<p>The first levels fit into the familiar picture:</p>
+<div class="arithmatex">\[
+P=\Sigma_0^P=\Pi_0^P
+\subseteq\Sigma_1^P=NP
+\subseteq\Sigma_2^P
+\subseteq\cdots.
+\]</div>
+<p>Similarly,</p>
+<div class="arithmatex">\[
+P\subseteq\Pi_1^P=coNP
+\subseteq\Pi_2^P
+\subseteq\cdots.
+\]</div>
+<p>These are <strong>proved containments</strong>. They are not a proof that each inclusion is strict. Whether the polynomial hierarchy has infinitely many distinct levels is not known.</p>
+<p>There is also a uniform space upper bound:</p>
+<div class="arithmatex">\[
+PH\subseteq PSPACE.
+\]</div>
+<p>To see the intuition, recursively enumerate the possible assignments to polynomial-length quantified strings, evaluating the inner polynomial-time predicate only at a leaf. The search tree can have exponentially many branches, but depth is a fixed <span class="arithmatex">\(k\)</span> and the computation can reuse polynomial working space. This gives the required containment, not a polynomial-time decision procedure for general quantified problems.</p>
+<p>C10 will formalize space reuse; C11 will consider arbitrary-length quantifier alternation and the PSPACE boundary more closely.</p>
+<h2 id="section-7-collapse-implications-and-their-proper-status">Section 7 — Collapse implications and their proper status</h2>
+<p><strong>Theorem (conditional).</strong> If <span class="arithmatex">\(P=NP\)</span>, then <span class="arithmatex">\(PH=P\)</span>.</p>
+<p><strong>Reason.</strong> The oracle formulation says each successor level applies nondeterministic polynomial time to an oracle for the preceding level. If the preceding level is P, that oracle can be simulated by an ordinary deterministic polynomial-time routine, so <span class="arithmatex">\(NP^P=NP\)</span>. Under the hypothesis <span class="arithmatex">\(NP=P\)</span>, the next level is P as well. Induction collapses every fixed level to P.</p>
+<p>This is a theorem about what <strong>would follow if</strong> an open equality held. It does not establish the hypothesis.</p>
+<p>Another classical theorem says that if <span class="arithmatex">\(\Sigma_k^P=\Pi_k^P\)</span> at a fixed positive level <span class="arithmatex">\(k\)</span>, then the polynomial hierarchy collapses to that level. Its full proof requires more machinery than is appropriate here and will be supplied in the advanced treatment or cited; it is an established conditional theorem, not evidence that such equality actually holds.</p>
+<p><strong>Do not infer:</strong> because level <span class="arithmatex">\(k\)</span> is defined by more alternations than level <span class="arithmatex">\(k-1\)</span>, it must contain a strictly larger collection of languages. The formal definitions alone do not provide that separation.</p>
+<h2 id="section-8-quantifiers-are-not-merely-a-hardness-meter">Section 8 — Quantifiers are not merely a hardness meter</h2>
+<p>The alternating choices resemble game strategies, but they are not a one-dimensional scale of practical difficulty. A special formula with many quantifiers may be trivial; a particular NP instance may be hard for current solvers; and computational resource classes may overlap in ways we have not proved strict.</p>
+<p>Also, a problem with a <em>fixed number</em> of alternating quantifier blocks differs from a problem with input-dependent alternations. Quantified Boolean truth with arbitrary prefixes belongs to PSPACE and is PSPACE-complete under standard encodings (C11), while each fixed-level canonical truth problem captures a corresponding PH level.</p>
+<p>All such claims depend on what the input includes: a fixed bound on alternation is a different language from the unrestricted quantified truth problem.</p>
+<h2 id="section-9-common-mistakes">Section 9 — Common mistakes</h2>
+<ul>
+<li><strong>"Universal means coNP at every depth."</strong> Alternating blocks define higher levels; coNP is the one-universal-block level.</li>
+<li><strong>"One more alternation is proved strictly harder."</strong> The containments are known; their strictness generally is not.</li>
+<li><strong>"Changing the order of quantifiers has no effect."</strong> Even binary equality gives a counterexample.</li>
+<li><strong>"An arbitrary quantified formula is always at a fixed PH level."</strong> The prefix length may grow with the input.</li>
+<li><strong>"Every <span class="arithmatex">\(\exists\forall\)</span> formula problem is <span class="arithmatex">\(\Sigma_2^P\)</span>-complete."</strong> Matrix restrictions and encoding conventions matter.</li>
+<li><strong>"An oracle is a free physical subroutine."</strong> The oracle model is a formal tool with artificially unit-priced answers.</li>
+<li><strong>"A collapse theorem proves a collapse."</strong> It states an implication conditional on an unproved equality.</li>
+</ul>
+<h2 id="exercises">Exercises</h2>
+<ol>
+<li>Evaluate <span class="arithmatex">\(\forall y\,\exists x\,(x=y)\)</span> and <span class="arithmatex">\(\exists x\,\forall y\,(x=y)\)</span> over Boolean variables and explain the difference.</li>
+<li>Verify directly that <span class="arithmatex">\(\exists x\,\forall y\,[(x\lor y)\land(x\lor\neg y)]\)</span> is true, identifying the winning existential choice.</li>
+<li>State <span class="arithmatex">\(\Sigma_1^P\)</span> and <span class="arithmatex">\(\Pi_1^P\)</span> using their polynomially bounded witness predicates.</li>
+<li>Describe, in words, what an <span class="arithmatex">\(\exists\forall\exists\)</span> prefix allows the last existential choice to depend upon.</li>
+<li>Explain why a fixed two-block QBF truth problem is not identical to unrestricted quantified Boolean truth.</li>
+<li>Give a reason that recursively evaluating quantified assignments can use polynomial <em>space</em> even if it uses enormous <em>time</em>.</li>
+<li>Under the hypothesis <span class="arithmatex">\(P=NP\)</span>, use the oracle characterization to explain why PH would collapse.</li>
+<li>Explain why the name "polynomial hierarchy" does not by itself establish an infinite strictly ascending hierarchy.</li>
+</ol>
+<h2 id="primary-sources-and-exact-format-caveats">Primary sources and exact format caveats</h2>
+<p>Larry J. Stockmeyer, <em>The Polynomial-Time Hierarchy</em> (1976), <a href="https://doi.org/10.1016/0304-3975(76)90061-X">DOI:10.1016/0304-3975(76)90061-X</a>, establishes the hierarchy's resource and alternation framework. Celia Wrathall, <em>Complete Sets and the Polynomial-Time Hierarchy</em> (1976), <a href="https://doi.org/10.1016/0304-3975(76)90062-1">DOI:10.1016/0304-3975(76)90062-1</a>, develops polynomially bounded-quantifier characterizations and complete problems. The full polynomial-hierarchy collapse theorems and oracle-machine equivalences are imported classical results, not proved completely by this chapter's finite examples. The restricted <span class="arithmatex">\(\exists\forall\)</span>-CNF observation above follows from an elementary, explicitly demonstrated elimination of the universal block and does not depend on a false general QBF-normal-form assumption.</p>
+<h2 id="map-update">Map update</h2>
+<p>The Atlas now adds the <strong>alternation axis</strong>. The first existential level is NP, the first universal level is coNP, and additional fixed alternating blocks lead to further classes inside PSPACE. The containments and conditional collapse theorems are known; the strictness of adjacent levels is not.</p>
+<p>The final map must represent this hierarchy with <strong>uncertain boundaries</strong>, not simply stack successively larger circles as if every separation had been proved. C10 introduces the independent resource axis of memory, and C11 connects quantified games to the PSPACE-complete unrestricted QBF problem.</p>
+<p><img alt="For equality of two bits, choosing x before all y fails, while responding with x equal to y succeeds. The polynomial hierarchy uses bounded quantifier blocks." src="../../figures/generated/FP09.svg" /></p>
+<p><em>Figure FP09.</em> <a href="../../figures/FP09_CAPTION/">Caption and source scope</a>.</p>
+<p><strong>Exit test:</strong> Explain the difference between witness checking and a bounded alternating strategy, state the first three base levels, and tell an unknown class separation from a proved containment or a conditional collapse theorem.</p>
+<h2 id="read-onward">Read onward</h2>
+<p>A fixed number of alternating blocks introduces a hierarchy of verification conditions. Before allowing an input-dependent number of blocks in Chapter 11, Chapter 10 supplies the memory model needed to understand their evaluation.</p>
+<p><a href="../C10/">Continue to Chapter 10</a></p></div>
+            </div>
+        </div>
+
+        <footer class="col-md-12">
+            <hr>
+            <p>Documentation built with <a href="https://www.mkdocs.org/">MkDocs</a>.</p>
+        </footer>
+        <script src="../../js/bootstrap.bundle.min.js"></script>
+        <script>
+            var base_url = "../..",
+                shortcuts = {"help": 191, "next": 78, "previous": 80, "search": 83};
+        </script>
+        <script src="../../js/base.js"></script>
+        <script src="../../assets/mathjax-3.2.2-tex-mml-svg.js"></script>
+        <script src="../../search/main.js"></script>
+
+        <div class="modal" id="mkdocs_search_modal" tabindex="-1" role="dialog" aria-labelledby="searchModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="searchModalLabel">Search</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p>From here you can search these documents. Enter your search terms below.</p>
+                <form>
+                    <div class="form-group">
+                        <input type="search" class="form-control" placeholder="Search..." id="mkdocs-search-query" title="Type search term here">
+                    </div>
+                </form>
+                <div id="mkdocs-search-results" data-no-results-text="No results found"></div>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div><div class="modal" id="mkdocs_keyboard_modal" tabindex="-1" role="dialog" aria-labelledby="keyboardModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="keyboardModalLabel">Keyboard Shortcuts</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th style="width: 20%;">Keys</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="help shortcut"><kbd>?</kbd></td>
+                    <td>Open this help</td>
+                  </tr>
+                  <tr>
+                    <td class="next shortcut"><kbd>n</kbd></td>
+                    <td>Next page</td>
+                  </tr>
+                  <tr>
+                    <td class="prev shortcut"><kbd>p</kbd></td>
+                    <td>Previous page</td>
+                  </tr>
+                  <tr>
+                    <td class="search shortcut"><kbd>s</kbd></td>
+                    <td>Search</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div>
+
+    </body>
+</html>

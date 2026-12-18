@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        
+        
+        
+        <link rel="shortcut icon" href="../img/favicon.ico">
+        <title>Worked solutions to the transfer workshop - Computational Difficulty Atlas</title>
+        <link href="../css/bootstrap.min.css" rel="stylesheet">
+        <link href="../css/fontawesome.min.css" rel="stylesheet">
+        <link href="../css/brands.min.css" rel="stylesheet">
+        <link href="../css/solid.min.css" rel="stylesheet">
+        <link href="../css/v4-font-face.min.css" rel="stylesheet">
+        <link href="../css/base.css" rel="stylesheet">
+        <link id="hljs-light" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" >
+        <link id="hljs-dark" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github-dark.min.css" disabled>
+        <link href="../assets/keystone-review.css" rel="stylesheet">
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+        <script>hljs.highlightAll();</script> 
+    </head>
+
+    <body>
+        <div class="navbar fixed-top navbar-expand-lg navbar-dark bg-primary">
+            <div class="container">
+                <a class="navbar-brand" href="..">Computational Difficulty Atlas</a>
+                <!-- Expander button -->
+                <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar-collapse" aria-controls="navbar-collapse" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- Expanded navigation -->
+                <div id="navbar-collapse" class="navbar-collapse collapse">
+                        <!-- Main navigation -->
+                        <ul class="nav navbar-nav">
+                            <li class="nav-item">
+                                <a href=".." class="nav-link">A Mathematical Atlas of Computational Difficulty</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="./" class="nav-link active" aria-current="page">Worked solutions to the transfer workshop</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../workshop/" class="nav-link">The transfer workshop</a>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown"  aria-expanded="false">Chapters</a>
+                                <ul class="dropdown-menu">
+                                    
+<li>
+    <a href="../chapters/C01/" class="dropdown-item">C01 — What Is a Computational Problem?</a>
+</li>
+                                    
+<li>
+    <a href="../chapters/C02/" class="dropdown-item">C02 — Algorithms, Cost Models, and Asymptotics</a>
+</li>
+                                    
+<li>
+    <a href="../chapters/C03/" class="dropdown-item">C03 — Efficient Computation and the Class P</a>
+</li>
+                                    
+<li>
+    <a href="../chapters/C04/" class="dropdown-item">C04 — Verification, Certificates, and NP</a>
+</li>
+                                    
+<li>
+    <a href="../chapters/C05/" class="dropdown-item">C05 — Reductions: Translating Problems, Transporting Difficulty</a>
+</li>
+                                    
+<li>
+    <a href="../chapters/C06/" class="dropdown-item">C06 — NP-Completeness: Finding the Hardest Verification Problems</a>
+</li>
+                                    
+<li>
+    <a href="../chapters/C07/" class="dropdown-item">C07 — coNP: When a Counterexample Is Easy to Check</a>
+</li>
+                                    
+<li>
+    <a href="../chapters/C08/" class="dropdown-item">C08 — P versus NP: The Boundary We Cannot Yet Draw</a>
+</li>
+                                    
+<li>
+    <a href="../chapters/C09/" class="dropdown-item">C09 — Quantifiers, Alternation, and the Polynomial Hierarchy</a>
+</li>
+                                    
+<li>
+    <a href="../chapters/C10/" class="dropdown-item">C10 — Space: How Much Must a Computation Remember?</a>
+</li>
+                                    
+<li>
+    <a href="../chapters/C11/" class="dropdown-item">C11 — Quantified Boolean Games and PSPACE-Completeness</a>
+</li>
+                                    
+<li>
+    <a href="../chapters/C12/" class="dropdown-item">C12 — Beyond Polynomial Time: Exponential Resources and Hierarchies</a>
+</li>
+                                    
+<li>
+    <a href="../chapters/C13/" class="dropdown-item">C13 — Counting Solutions: #P, the Permanent, and PP</a>
+</li>
+                                    
+<li>
+    <a href="../chapters/C14/" class="dropdown-item">C14 — Randomness as a Computational Resource</a>
+</li>
+                                    
+<li>
+    <a href="../chapters/C15/" class="dropdown-item">C15 — Quantum Computation: What Changes When the Machine Changes?</a>
+</li>
+                                    
+<li>
+    <a href="../chapters/C16/" class="dropdown-item">C16 — Parallel Computation: Work, Depth, NC, and P-Completeness</a>
+</li>
+                                    
+<li>
+    <a href="../chapters/C17/" class="dropdown-item">C17 — Parameterized Complexity: Which Part of the Input Is Difficult?</a>
+</li>
+                                    
+<li>
+    <a href="../chapters/C18/" class="dropdown-item">C18 — Approximation: How Close Is Close Enough?</a>
+</li>
+                                    
+<li>
+    <a href="../chapters/C19/" class="dropdown-item">C19 — Average-Case Complexity: Difficulty Under Which Distribution?</a>
+</li>
+                                    
+<li>
+    <a href="../chapters/C20/" class="dropdown-item">C20 — Decidability: Where Computation Ends</a>
+</li>
+                                    
+<li>
+    <a href="../chapters/C21/" class="dropdown-item">C21 — Reductions Beyond Decidability</a>
+</li>
+                                    
+<li>
+    <a href="../chapters/C22/" class="dropdown-item">C22 — The Arithmetical Hierarchy: Layers of Unsolvability</a>
+</li>
+                                    
+<li>
+    <a href="../chapters/C23/" class="dropdown-item">C23 — The Atlas: A Multidimensional Map of Computational Difficulty</a>
+</li>
+                                </ul>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown"  aria-expanded="false">Figures</a>
+                                <ul class="dropdown-menu">
+                                    
+<li>
+    <a href="../figures/F15_1_CAPTION/" class="dropdown-item">Figure F15.1 — Classical and quantum unstructured-search query scaling</a>
+</li>
+                                    
+<li>
+    <a href="../figures/F23_1_CAPTION/" class="dropdown-item">F23.1 — Class containment</a>
+</li>
+                                    
+<li>
+    <a href="../figures/F23_2_CAPTION/" class="dropdown-item">F23.2 — Reduction relations</a>
+</li>
+                                    
+<li>
+    <a href="../figures/F23_3_CAPTION/" class="dropdown-item">F23.3 — Resource coordinates</a>
+</li>
+                                    
+<li>
+    <a href="../figures/F23_4_CAPTION/" class="dropdown-item">F23.4 — Proved separations</a>
+</li>
+                                    
+<li>
+    <a href="../figures/F23_5_CAPTION/" class="dropdown-item">F23.5 — Open relationships</a>
+</li>
+                                    
+<li>
+    <a href="../figures/F23_6_CAPTION/" class="dropdown-item">F23.6 — Practical solvability</a>
+</li>
+                                    
+<li>
+    <a href="../figures/F23_7_CAPTION/" class="dropdown-item">F23.7 — Computability and verification</a>
+</li>
+                                    
+<li>
+    <a href="../figures/F2_1_CAPTION/" class="dropdown-item">F2.1 — A reduction is an executable translation</a>
+</li>
+                                    
+<li>
+    <a href="../figures/F3_1_CAPTION/" class="dropdown-item">Figure F3.1 — One setting, several computational problems</a>
+</li>
+                                    
+<li>
+    <a href="../figures/F3_2_CAPTION/" class="dropdown-item">F3.2 — Certificates and deterministic verification</a>
+</li>
+                                    
+<li>
+    <a href="../figures/F4_3_CAPTION/" class="dropdown-item">F4.3 — A midpoint makes reachability recursive</a>
+</li>
+                                    
+<li>
+    <a href="../figures/F6_2_CAPTION/" class="dropdown-item">F6.2 — Diagonal contradiction for the universal halting decider</a>
+</li>
+                                    
+<li>
+    <a href="../figures/FP02_CAPTION/" class="dropdown-item">FP02 — Growth in abstract steps</a>
+</li>
+                                    
+<li>
+    <a href="../figures/FP03_CAPTION/" class="dropdown-item">FP03 — Reachability by breadth-first layers</a>
+</li>
+                                    
+<li>
+    <a href="../figures/FP06_CAPTION/" class="dropdown-item">FP06 — A clause-occurrence clique witness</a>
+</li>
+                                    
+<li>
+    <a href="../figures/FP07_CAPTION/" class="dropdown-item">FP07 — Witnesses for SAT and non-tautology</a>
+</li>
+                                    
+<li>
+    <a href="../figures/FP08_CAPTION/" class="dropdown-item">FP08 — A conditional search algorithm</a>
+</li>
+                                    
+<li>
+    <a href="../figures/FP09_CAPTION/" class="dropdown-item">FP09 — Quantifier order and dependency</a>
+</li>
+                                    
+<li>
+    <a href="../figures/FP10_CAPTION/" class="dropdown-item">FP10 — A midpoint proof for one reachable pair</a>
+</li>
+                                    
+<li>
+    <a href="../figures/FP11_CAPTION/" class="dropdown-item">FP11 — Winning responses in a quantified game</a>
+</li>
+                                    
+<li>
+    <a href="../figures/FP12_CAPTION/" class="dropdown-item">FP12 — An exponential execution with small space</a>
+</li>
+                                    
+<li>
+    <a href="../figures/FP13_CAPTION/" class="dropdown-item">FP13 — Existence, counting and majority</a>
+</li>
+                                    
+<li>
+    <a href="../figures/FP14_CAPTION/" class="dropdown-item">FP14 — Randomness and one-sided errors</a>
+</li>
+                                    
+<li>
+    <a href="../figures/FP15_CAPTION/" class="dropdown-item">FP15 — Order six exposes factors of 21</a>
+</li>
+                                    
+<li>
+    <a href="../figures/FP16_CAPTION/" class="dropdown-item">FP16 — Same parity, different dependency depth</a>
+</li>
+                                    
+<li>
+    <a href="../figures/FP17_CAPTION/" class="dropdown-item">FP17 — One edge forces a complete search branch</a>
+</li>
+                                    
+<li>
+    <a href="../figures/FP18T_CAPTION/" class="dropdown-item">FP18T — A shortcut needs the triangle inequality</a>
+</li>
+                                    
+<li>
+    <a href="../figures/FP18_CAPTION/" class="dropdown-item">FP18 — Same graph, two maximal matchings</a>
+</li>
+                                    
+<li>
+    <a href="../figures/FP19_CAPTION/" class="dropdown-item">FP19 — One graph, different probability weights</a>
+</li>
+                                    
+<li>
+    <a href="../figures/FP21_CAPTION/" class="dropdown-item">FP21 — Computable translators versus oracle access</a>
+</li>
+                                    
+<li>
+    <a href="../figures/FP22_CAPTION/" class="dropdown-item">FP22 — Bounded and unbounded quantifiers</a>
+</li>
+                                </ul>
+                            </li>
+                        </ul>
+
+                    <ul class="nav navbar-nav ms-md-auto">
+                        <li class="nav-item">
+                            <a href="#" class="nav-link" data-bs-toggle="modal" data-bs-target="#mkdocs_search_modal">
+                                <i class="fa fa-search"></i> Search
+                            </a>
+                        </li>
+                            <li class="nav-item">
+                                <a rel="prev" href=".." class="nav-link">
+                                    <i class="fa fa-arrow-left"></i> Previous
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a rel="next" href="../workshop/" class="nav-link">
+                                    Next <i class="fa fa-arrow-right"></i>
+                                </a>
+                            </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="row">
+                    <div class="col-md-3"><div class="navbar-expand-md bs-sidebar hidden-print affix" role="complementary">
+    <div class="navbar-header">
+        <button type="button" class="navbar-toggler collapsed" data-bs-toggle="collapse" data-bs-target="#toc-collapse" title="Table of Contents">
+            <span class="fa fa-angle-down"></span>
+        </button>
+    </div>
+
+    
+    <div id="toc-collapse" class="navbar-collapse collapse card bg-body-tertiary">
+        <ul class="nav flex-column">
+            
+            <li class="nav-item" data-bs-level="1"><a href="#worked-solutions-to-the-transfer-workshop" class="nav-link">Worked solutions to the transfer workshop</a>
+              <ul class="nav flex-column">
+            <li class="nav-item" data-bs-level="2"><a href="#w01" class="nav-link">W01</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#w02" class="nav-link">W02</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#w03" class="nav-link">W03</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#w04" class="nav-link">W04</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#w05" class="nav-link">W05</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#w06" class="nav-link">W06</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#w07" class="nav-link">W07</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#w08" class="nav-link">W08</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#w09" class="nav-link">W09</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#w10" class="nav-link">W10</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#what-to-revisit" class="nav-link">What to revisit</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+              </ul>
+            </li>
+        </ul>
+    </div>
+</div></div>
+                    <div class="col-md-9" role="main">
+
+<h1 id="worked-solutions-to-the-transfer-workshop">Worked solutions to the transfer workshop</h1>
+<p>Attempt the investigations before reading these solutions. Each uses the same six questions, not because every problem requires the same technique, but because the questions expose what must be justified.</p>
+<p><strong>Self-assessment.</strong> Score each of the six answers from 0 to 2: 0 = missing or mathematically incorrect; 1 = identifies the relevant distinction but omits a needed argument or hypothesis; 2 = correct and justified, with the appropriate scope. This gives 12 points per investigation, 24 per part, and 120 in total. A missing hypothesis that invalidates a transfer or guarantee earns zero for that step even if the numerical example is correct. Rework such a step before moving on. An alternative correct proof earns the same credit. These scores guide study; they are not a validated assessment of learning or a pass/fail certification.</p>
+<h2 id="w01">W01</h2>
+<p><a href="../workshop/#w01">Return to investigation W01</a></p>
+<p><strong>A small table, a large number</strong></p>
+<p><strong>1. Task.</strong> Decide exact subset sum, allowing each position at most once. A witness is a set of selected indices; it is a different output from a bit. Invalid encodings can be rejected.</p>
+<p><strong>2. Resource.</strong> Count Boolean table operations, memory cells and, ultimately, time in the bit length <span class="arithmatex">\(L\)</span> of the explicit list and target. The number <span class="arithmatex">\(T\)</span> may be exponential in <span class="arithmatex">\(L\)</span>, since its own representation has only <span class="arithmatex">\(O(\log(T+1)+1)\)</span> bits.</p>
+<p><strong>3. Mechanism.</strong> Let <span class="arithmatex">\(D(i,t)\)</span> mean that a subset of the first <span class="arithmatex">\(i\)</span> positions sums to <span class="arithmatex">\(t\)</span>, for <span class="arithmatex">\(0\le t\le T\)</span>. Initialize <span class="arithmatex">\(D(0,0)=1\)</span> and <span class="arithmatex">\(D(0,t)=0\)</span> for <span class="arithmatex">\(t&gt;0\)</span>. With weight <span class="arithmatex">\(w_i\)</span>, use</p>
+<div class="arithmatex">\[
+D(i,t)=D(i-1,t)\lor\bigl(t\ge w_i\land D(i-1,t-w_i)\bigr),
+\]</div>
+<p>where the second term is false when <span class="arithmatex">\(t&lt;w_i\)</span>. The alternatives exclude or include position <span class="arithmatex">\(i\)</span>; each uses only the preceding row. For target 8 the reachable totals by row are</p>
+<table>
+<thead>
+<tr>
+<th>Weights processed</th>
+<th>Reachable totals at most 8</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>None</td>
+<td>0</td>
+</tr>
+<tr>
+<td>3</td>
+<td>0, 3</td>
+</tr>
+<tr>
+<td>3, 5</td>
+<td>0, 3, 5, 8</td>
+</tr>
+<tr>
+<td>3, 5, 6</td>
+<td>0, 3, 5, 6, 8</td>
+</tr>
+</tbody>
+</table>
+<p>For target 7 restrict these rows to totals at most 7; positivity ensures larger totals cannot later decrease.</p>
+<p><strong>4. Guarantee.</strong> By induction on <span class="arithmatex">\(i\)</span>, the recurrence represents exactly the feasible totals. Hence 8 is YES and 7 is NO. There are <span class="arithmatex">\((m+1)(T+1)\)</span> entries; each takes constant Boolean operations in the indexed-table model, plus index and arithmetic overhead in a bit model. Two rows use <span class="arithmatex">\(O(T+1)\)</span> Boolean cells; the full table uses <span class="arithmatex">\(O((m+1)(T+1))\)</span>. Both bounds are polynomial in the numerical target and list length.</p>
+<p><strong>5. Obstruction.</strong> This is a pseudo-polynomial algorithm. For example, weights <span class="arithmatex">\((2^k,2^k+1)\)</span> and target <span class="arithmatex">\(T=2^k\)</span> have input length <span class="arithmatex">\(O(k)\)</span> but the stated table has exponentially many columns. The full-table implementation is polynomial when <span class="arithmatex">\(T\)</span> is polynomially bounded in input length, as with a unary target; that condition is not automatic for binary inputs. This observation is not a lower bound on all subset-sum algorithms.</p>
+<p><strong>6. Transfer.</strong> On a YES instance, begin at <span class="arithmatex">\((m,T)\)</span>. If the preceding row contains <span class="arithmatex">\(t\)</span>, omit the current position; otherwise include it and subtract its weight. The recurrence guarantees the selected predecessor is true. The process reaches <span class="arithmatex">\((0,0)\)</span>, so the selected positions sum to <span class="arithmatex">\(T\)</span>. In the example it omits 6 and includes 5 and 3. Retaining the full table enables witness reconstruction within the same pseudo-polynomial resource bound; retaining only the final bit does not provide the reconstruction history.</p>
+<h2 id="w02">W02</h2>
+<p><a href="../workshop/#w02">Return to investigation W02</a></p>
+<p><strong>Transporting a solver</strong></p>
+<p><strong>1. Task.</strong> Both languages are exact decision problems on explicit lists of positive binary integers. The reduction must preserve YES and NO, including the encoding convention.</p>
+<p><strong>2. Resource.</strong> Construct the new weights using addition and subtraction of integers of at most <span class="arithmatex">\(O(L)\)</span> bits, where <span class="arithmatex">\(L\)</span> is the original encoding length. Their binary lengths are at most a constant plus the bit length of <span class="arithmatex">\(S\)</span>; computing <span class="arithmatex">\(S\)</span> is polynomial in <span class="arithmatex">\(L\)</span>. Only two positions are added.</p>
+<p><strong>3. Mechanism.</strong> The new total is <span class="arithmatex">\(S+(2S-T)+(S+T)=4S\)</span>, so each partition side must weigh <span class="arithmatex">\(2S\)</span>. Each new weight exceeds <span class="arithmatex">\(S\)</span> and their sum is <span class="arithmatex">\(3S&gt;2S\)</span>. They must therefore be placed on different sides. The side containing <span class="arithmatex">\(2S-T\)</span> needs original positions of sum exactly <span class="arithmatex">\(T\)</span>.</p>
+<p>For <span class="arithmatex">\(S=14\)</span>, the target 8 produces <span class="arithmatex">\((3,5,6,20,22)\)</span>; target 7 produces <span class="arithmatex">\((3,5,6,21,21)\)</span>.</p>
+<p><strong>4. Guarantee.</strong> If the source has a subset of sum <span class="arithmatex">\(T\)</span>, put it with <span class="arithmatex">\(2S-T\)</span> and the complement with <span class="arithmatex">\(S+T\)</span>. Both sides weigh <span class="arithmatex">\(2S\)</span>. Conversely, a valid partition places the two new positions on opposite sides, so the first side yields the required source subset. In the YES example the groups can be <span class="arithmatex">\((3,5,20)\)</span> and <span class="arithmatex">\((6,22)\)</span>, both 28. The target 7 example is NO because W01 showed no subset of sum 7. For <span class="arithmatex">\(T=0\)</span> or <span class="arithmatex">\(T=S\)</span>, output a fixed YES instance <span class="arithmatex">\((1,1)\)</span>; for <span class="arithmatex">\(T&gt;S\)</span> or malformed input output a fixed NO instance <span class="arithmatex">\((1)\)</span>. This includes the empty list with target zero.</p>
+<p><strong>5. Obstruction.</strong> The proof has a direction. The construction produces a PARTITION input from a SUBSET SUM input, not a SUBSET SUM input from an arbitrary PARTITION input. A valid reduction may also expand input length while remaining polynomial; it does not establish preservation of a particular parameter or distribution.</p>
+<p><strong>6. Transfer.</strong> Composing the translator with a polynomial PARTITION decider gives a polynomial SUBSET SUM decider. The reverse implication does hold by a different, simple reduction: for a valid PARTITION instance compute its total <span class="arithmatex">\(S\)</span>, reject odd totals, and otherwise ask SUBSET SUM with target <span class="arithmatex">\(S/2\)</span>; map malformed instances and odd totals to fixed NO instances. That is a separate proof, not a consequence of reversing the first arrow.</p>
+<h2 id="w03">W03</h2>
+<p><a href="../workshop/#w03">Return to investigation W03</a></p>
+<p><strong>One bit is not a witness</strong></p>
+<p><strong>1. Task.</strong> Find the greatest satisfying assignment in a fixed variable order, or report unsatisfiability. This is a designated search/function output, not a decision bit.</p>
+<p><strong>2. Resource.</strong> Count exact SAT oracle queries, their construction costs and lengths. The polynomial-time conclusion is conditional on a polynomial implementation of the oracle.</p>
+<p><strong>3. Mechanism.</strong> Query <span class="arithmatex">\(F\)</span> first; it is satisfiable. Maintain the invariant that the current restricted formula is satisfiable. At each variable try its positive literal; keep it if the oracle says YES, otherwise keep the negative literal. For this formula the successive trial queries are <span class="arithmatex">\(F\land a\)</span>, <span class="arithmatex">\(F\land a\land b\)</span>, and <span class="arithmatex">\(F\land a\land b\land c\)</span>. All return YES.</p>
+<p><strong>4. Guarantee.</strong> For any satisfiable formula, at least one extension at the next variable is satisfiable; choosing the positive branch whenever possible gives the greatest prefix and hence the greatest complete witness. Here <span class="arithmatex">\(b=0\)</span> forces <span class="arithmatex">\(a=1\)</span> and <span class="arithmatex">\(c=1\)</span>, contradicting the last clause. With <span class="arithmatex">\(b=1\)</span>, <span class="arithmatex">\(a=0\)</span> permits either <span class="arithmatex">\(c\)</span>, while <span class="arithmatex">\(a=1\)</span> forces <span class="arithmatex">\(c=1\)</span>. The full witness set is <span class="arithmatex">\(\{010,011,111\}\)</span>; the greatest is 111. For <span class="arithmatex">\(n\)</span> variables the construction uses at most <span class="arithmatex">\(n+1\)</span> queries, all with polynomial-length encodings.</p>
+<p><strong>5. Obstruction.</strong> Existence of a feasible prefix does not reveal how many assignments extend it. The prefix algorithm examines one branch per variable; it supplies no efficient general counting procedure. Nor does its finite trace on three variables implement a SAT oracle for arbitrary formulas.</p>
+<p><strong>6. Transfer.</strong> An exact polynomial-time SAT decider would give polynomial-time canonical witness construction, and by the completeness theorem in C06 would imply <span class="arithmatex">\(P=NP\)</span>. This is an implication with an unproved antecedent. It does not prove <span class="arithmatex">\(P=NP\)</span> or any general collapse for counting classes.</p>
+<h2 id="w04">W04</h2>
+<p><a href="../workshop/#w04">Return to investigation W04</a></p>
+<p><strong>A graph that is not explicitly listed</strong></p>
+<p><strong>1. Task.</strong> The input is a compact rule for one cycle, fixed by the problem definition, plus two vertices. Decide reachability, return the minimum number of steps in binary, or output the whole path: these are three distinct tasks. Reject invalid strings.</p>
+<p><strong>2. Resource.</strong> The encoded input length is <span class="arithmatex">\(\Theta(k)\)</span>, but the explicit graph contains <span class="arithmatex">\(2^k\)</span> vertices and <span class="arithmatex">\(2^k\)</span> arcs. Expansion itself takes exponential time and space for an explicitly stored graph.</p>
+<p><strong>3. Mechanism.</strong> The effect of <span class="arithmatex">\(t\)</span> steps is addition of <span class="arithmatex">\(t\)</span> modulo <span class="arithmatex">\(2^k\)</span>. Therefore the shortest length from <span class="arithmatex">\(s\)</span> to <span class="arithmatex">\(v\)</span> is the unique residue</p>
+<div class="arithmatex">\[
+d=(v-s)\bmod 2^k,\qquad 0\le d&lt;2^k.
+\]</div>
+<p>For 0 to 7 with <span class="arithmatex">\(k=3\)</span>, this is 7: the path is 0, 1, 2, 3, 4, 5, 6, 7.</p>
+<p><strong>4. Guarantee.</strong> The symbolic formula is correct because reaching <span class="arithmatex">\(v\)</span> requires precisely that congruence; all nonnegative solutions differ by multiples of <span class="arithmatex">\(2^k\)</span>, so the least is the stated residue. Every valid pair is reachable, including equal endpoints by a zero-length path. Binary subtraction modulo <span class="arithmatex">\(2^k\)</span> can be performed in time polynomial in <span class="arithmatex">\(k\)</span>; reachability itself is immediate after validation. An explicit BFS is also correct, but generating the adjacency lists already emits exponentially many vertex and edge records; the BFS core scans at most that many. A direct walk needs only a current vertex and a step counter, or <span class="arithmatex">\(O(k)\)</span> work bits, even when its step count is exponential.</p>
+<p><strong>5. Obstruction.</strong> A direct walk to the target can take <span class="arithmatex">\(2^k-1\)</span> transitions. That describes a particular mechanism, not the cost of every algorithm returning a bit or a binary distance. If the requested output lists every vertex on the shortest path, the 0-to-all-ones instance really does require exponentially many output symbols under that representation. That output-length lower bound belongs to the explicit-path task.</p>
+<p><strong>6. Transfer.</strong> The polynomial bound in C03 was for explicit input length. To transport it to a succinct input via expansion would require a polynomial-size, polynomial-time expansion or another reduction preserving the relevant resource. This expansion is exponential. A different structural argument works here because the rule is modular addition; it is not a general algorithm for arbitrary succinct graphs.</p>
+<h2 id="w05">W05</h2>
+<p><a href="../workshop/#w05">Return to investigation W05</a></p>
+<p><strong>A randomized check with a precise error</strong></p>
+<p><strong>1. Task.</strong> Decide equality of two explicitly supplied equal-length bit strings, with a specified bounded error. Invalid encodings are rejected before random testing.</p>
+<p><strong>2. Resource.</strong> In an elementary bit-operation model a trial reads the two strings and the <span class="arithmatex">\(n\)</span> random bits and uses <span class="arithmatex">\(O(n)\)</span> operations. With <span class="arithmatex">\(q\)</span> independent trials, a direct implementation uses <span class="arithmatex">\(O(qn)\)</span> operations and <span class="arithmatex">\(qn\)</span> independent random bits.</p>
+<p><strong>3. Mechanism.</strong> Write <span class="arithmatex">\(d=x\oplus y\)</span>. Acceptance is equivalent to <span class="arithmatex">\(\bigoplus_i r_i d_i=0\)</span>. For equal strings <span class="arithmatex">\(d=0\)</span>, so every mask accepts. For unequal strings choose an index <span class="arithmatex">\(j\)</span> with <span class="arithmatex">\(d_j=1\)</span>. Pair each mask with the mask obtained by flipping bit <span class="arithmatex">\(j\)</span>. Exactly one of each pair accepts.</p>
+<p>For 101 versus 100, <span class="arithmatex">\(d=001\)</span>. Accept masks 000, 010, 100 and 110; reject 001, 011, 101 and 111.</p>
+<p><strong>4. Guarantee.</strong> For every fixed unequal input the false-acceptance probability is <span class="arithmatex">\(1/2\)</span>. Under independent uniform masks, accepting only if all <span class="arithmatex">\(q\)</span> trials accept reduces it to <span class="arithmatex">\(2^{-q}\)</span>. Equal inputs remain accepted with probability one. For error at most <span class="arithmatex">\(\varepsilon\)</span> with <span class="arithmatex">\(0&lt;\varepsilon&lt;1\)</span>, take <span class="arithmatex">\(q=\lceil\log_2(1/\varepsilon)\rceil\)</span>.</p>
+<p><strong>5. Obstruction.</strong> Exponential decay of an error probability is not exponential improvement in running time. For explicitly available strings, deterministic equality takes <span class="arithmatex">\(O(n)\)</span> bit comparisons and makes no errors. The randomized algorithm is not a faster general equality algorithm in this model.</p>
+<p><strong>6. Transfer.</strong> The probability bound holds for every fixed input pair, with probability taken over the independent random masks. It therefore holds after averaging over any input-pair distribution independent of the masks. A different communication model, in which distant parties hold the strings, would require a new accounting of shared randomness and communication. Reusing one mask <span class="arithmatex">\(q\)</span> times would not give the independent-repetition error bound.</p>
+<h2 id="w06">W06</h2>
+<p><a href="../workshop/#w06">Return to investigation W06</a></p>
+<p><strong>Work versus quality on two processors</strong></p>
+<p><strong>1. Task.</strong> Produce an assignment of every job to one of two identical machines, with makespan measured against the optimal assignment. All jobs are available initially; there are no precedence constraints or machine-dependent processing times.</p>
+<p><strong>2. Resource.</strong> The greedy construction uses one comparison and one load update per job, with polynomial bit cost. The approximation ratio measures schedule quality, not the time spent computing the assignment.</p>
+<p><strong>3. Mechanism.</strong> On <span class="arithmatex">\((1,1,2)\)</span> the loads evolve from <span class="arithmatex">\((0,0)\)</span> to <span class="arithmatex">\((1,0)\)</span>, then <span class="arithmatex">\((1,1)\)</span>, then <span class="arithmatex">\((3,1)\)</span>. Greedy makespan is 3. Assign the two unit jobs to one machine and the length-two job to the other: makespan 2. The total duration is 4, so no schedule can have makespan below 2.</p>
+<p><strong>4. Guarantee.</strong> Let <span class="arithmatex">\(W\)</span> be total duration and <span class="arithmatex">\(p\)</span> the duration of the last job assigned to a machine attaining the greedy makespan <span class="arithmatex">\(C\)</span>. Immediately before that assignment its load was the smaller of the two loads (possibly equal). The sum of the two loads at that instant was at most <span class="arithmatex">\(W-p\)</span>, so its load was at most <span class="arithmatex">\((W-p)/2\)</span>. Since it receives no more jobs,</p>
+<div class="arithmatex">\[
+C\le (W-p)/2+p=W/2+p/2.
+\]</div>
+<p>Every feasible schedule has makespan at least <span class="arithmatex">\(W/2\)</span> and at least <span class="arithmatex">\(p\)</span>, because jobs are indivisible. Consequently <span class="arithmatex">\(C\le 3\mathrm{OPT}/2\)</span>. The example attains equality. An empty job list has both makespans zero and satisfies the inequality directly.</p>
+<p><strong>5. Obstruction.</strong> This proves a quality bound for an assignment construction under the stated scheduling model, not a claim about the computational depth of the greedy procedure or an exact optimality result. If processing times depend on machine speed, the load comparison and sum bound no longer have the same meaning. Precedence constraints may force idle time or prohibit a proposed schedule.</p>
+<p><strong>6. Transfer.</strong> The proof transports the two lower bounds on the unknown optimum into a bound on the greedy output. To transfer it to a different scheduling model one would need new bounds and a construction that is feasible there. For example, the corresponding load argument extends to <span class="arithmatex">\(h\)</span> identical machines as <span class="arithmatex">\(C\le W/h+(1-1/h)p\le(2-1/h)\mathrm{OPT}\)</span>, with <span class="arithmatex">\(h\)</span> a positive number of machines. This is a new explicit calculation, not a machine-speed guarantee.</p>
+<h2 id="w07">W07</h2>
+<p><a href="../workshop/#w07">Return to investigation W07</a></p>
+<p><strong>Silence is not a negative answer</strong></p>
+<p><strong>1. Task.</strong> Decide the bounded-halting language: does the encoded machine halt on the encoded input within <span class="arithmatex">\(B\)</span> steps? Fix a step-count convention and reject malformed inputs. This differs from HALT, which has no time cutoff.</p>
+<p><strong>2. Resource.</strong> A finite simulation is computable. Its time depends on <span class="arithmatex">\(B\)</span> and simulation overhead; a binary encoding of <span class="arithmatex">\(B\)</span> does not imply polynomial running time in its bit length.</p>
+<p><strong>3. Mechanism.</strong> Perform at most <span class="arithmatex">\(B\)</span> transitions and check for a halting state, including the initial configuration. A machine that makes <span class="arithmatex">\(B+1\)</span> dummy transitions before halting is a valid YES instance of HALT but a NO instance of bounded halting at <span class="arithmatex">\(B\)</span>.</p>
+<p><strong>4. Guarantee.</strong> The bounded procedure returns exactly whether halting occurs by the specified bound. If it returns NO, the only conclusion is that no halting state was reached during that interval. The machine may halt later.</p>
+<p><strong>5. Obstruction.</strong> Suppose a total computable <span class="arithmatex">\(b(M,x)\)</span> bounded the halting time of every eventually halting valid pair. Compute that value and run the bounded simulation. It accepts every halting pair and rejects every nonhalting pair, contradicting HALT's undecidability in C20. Hence no such uniform computable bound exists. This does not forbid finite upper bounds for particular programs with separate termination proofs.</p>
+<p><strong>6. Transfer.</strong> A timeout yields a sound negative HALT answer only when a separately proved bound for the relevant instance or restricted family applies. An engineering policy may stop a process when its resource budget is exhausted and report TIMEOUT; that is a legitimate third operational outcome. It cannot be relabelled as mathematical nontermination.</p>
+<h2 id="w08">W08</h2>
+<p><a href="../workshop/#w08">Return to investigation W08</a></p>
+<p><strong>Turning a quantifier into a program</strong></p>
+<p><strong>1. Task.</strong> Transform a natural-number parameter <span class="arithmatex">\(e\)</span> into code for a program that halts on every natural-number input exactly when the quantified predicate is true. Use a fixed natural-number encoding; if a general string-input totality convention is used, define the program to halt on malformed natural-number strings.</p>
+<p><strong>2. Resource.</strong> The translator is required to be total computable, not polynomial-time in this exercise. Running the translated program may be unbounded. The translation only writes a fixed search loop with the parameter <span class="arithmatex">\(e\)</span> embedded.</p>
+<p><strong>3. Mechanism.</strong> On input <span class="arithmatex">\(x\)</span>, enumerate natural numbers <span class="arithmatex">\(y\)</span> in increasing order; run the given decider for <span class="arithmatex">\(R(e,x,y)\)</span> on each one. Halt when it returns true. Since each predicate evaluation terminates, any finite witnessing <span class="arithmatex">\(y\)</span> is eventually reached. If there is no witness, the loop never halts.</p>
+<p><strong>4. Guarantee.</strong> If <span class="arithmatex">\(\forall x\,\exists y\,R(e,x,y)\)</span>, the preceding mechanism halts for each input. Conversely, if the program is total, on each input it halts at some witness <span class="arithmatex">\(y\)</span>, proving the quantified condition. For <span class="arithmatex">\(e=0\)</span>, the first witness is <span class="arithmatex">\(y=x\)</span> for every <span class="arithmatex">\(x\)</span>. For <span class="arithmatex">\(e=1\)</span>, the same first witness exists except at <span class="arithmatex">\(x=3\)</span>, where no witness exists and the program loops forever. Thus <span class="arithmatex">\(P_0\)</span> is total and <span class="arithmatex">\(P_1\)</span> is not.</p>
+<p><strong>5. Obstruction.</strong> Finite successful tests establish only finitely many existential witnesses. For any finite tested set, a program that halts everywhere except one untested input passes those tests but is not total. Nor does a run that has not yet halted establish that no witness exists.</p>
+<p><strong>6. Transfer.</strong> The equivalence gives a computable many-one reduction from the encoded parameter language defined by the displayed universal-existential predicate to TOT. It works because code generation preserves both truth and falsity without solving the quantified condition. This is the constructive mechanism of the totality classification in C22. It does not place TOT in a resource-bounded decision class or prove that finite testing suffices.</p>
+<h2 id="w09">W09</h2>
+<p><a href="../workshop/#w09">Return to investigation W09</a></p>
+<p><strong>An obstruction depends on the proof model</strong></p>
+<p><strong>1. Task.</strong> Decide simultaneous satisfiability of the explicitly supplied cycle equations and, on YES instances, construct edge values. Use indices <span class="arithmatex">\(0,\ldots,m-1\)</span>.</p>
+<p><strong>2. Resource.</strong> Count Boolean operations and output bits in the explicit charge-vector length <span class="arithmatex">\(m\)</span>. A proof-width measure, if one is introduced, is a different resource and must specify what a proof line and inference are.</p>
+<p><strong>3. Mechanism.</strong> XOR all equations. Every edge variable occurs twice, so the left side is zero. A necessary condition is <span class="arithmatex">\(\bigoplus_i c_i=0\)</span>. For sufficiency set <span class="arithmatex">\(z_{m-1}=0\)</span> and propagate <span class="arithmatex">\(z_i=z_{i-1}\oplus c_i\)</span> for <span class="arithmatex">\(i=0,\ldots,m-2\)</span>. The last equation holds exactly when total charge is zero.</p>
+<p><strong>4. Guarantee.</strong> For <span class="arithmatex">\((1,0,1,0)\)</span> the propagation yields <span class="arithmatex">\((1,1,0,0)\)</span>, satisfying every equation. For <span class="arithmatex">\((1,0,0,0)\)</span> the total charge is odd, so no assignment exists. In general the decision criterion takes linear Boolean work and a satisfying assignment can be constructed with linear work and <span class="arithmatex">\(m\)</span> output bits. If a proper subset of equations is given, select a missing vertex <span class="arithmatex">\(j\)</span>. Assign an arbitrary value to its outgoing edge <span class="arithmatex">\(z_j\)</span>, then propagate around the cycle through vertices <span class="arithmatex">\(j+1,\ldots,j-1\)</span> modulo <span class="arithmatex">\(m\)</span>. This satisfies every equation except possibly the omitted one. In particular it satisfies the specified proper subset, irrespective of the total charge.</p>
+<p><strong>5. Obstruction.</strong> Minimal inconsistency under deletion is a statement about which equations must be imposed together. It does not imply that detecting inconsistency requires enumeration of assignments or subsets. The global XOR criterion is an explicit counterexample to the exponential-time claim for this family.</p>
+<p><strong>6. Transfer.</strong> A lower bound for a specified restricted proof system could become a lower bound on a larger computational model only through a theorem connecting every admissible algorithm in that model to proofs in the system, with controlled resource overhead. No proof system or such theorem is supplied. The exercise illustrates the same logical boundary as the case study in C23, without asserting its separate width theorem for cycles.</p>
+<h2 id="w10">W10</h2>
+<p><a href="../workshop/#w10">Return to investigation W10</a></p>
+<p><strong>When a solver's promise matters</strong></p>
+<p><strong>1. Task.</strong> Unrestricted SAT requires a correct answer on every valid formula. The promised oracle has YES inputs with exactly one witness and NO inputs with zero witnesses; formulas with multiple witnesses lie outside its promise.</p>
+<p><strong>2. Resource.</strong> A polynomial-time translator and one polynomial-time oracle call would give polynomial decision time only if the translated input satisfies the promise and its length is polynomially bounded.</p>
+<p><strong>3. Mechanism.</strong> The formula <span class="arithmatex">\(x\lor y\)</span> has witnesses 01, 10 and 11. It is a SAT YES instance but falls outside the oracle's promise. The formula <span class="arithmatex">\(x\land\neg x\)</span> has no witnesses and belongs to the promised NO set.</p>
+<p><strong>4. Guarantee.</strong> The identity map is not a promise-preserving reduction. A correct translator <span class="arithmatex">\(f\)</span> would have to produce exactly one satisfying assignment when its source formula is satisfiable, and no satisfying assignments when the source is unsatisfiable. It would also need total polynomial computation on the adopted encoding, including mapping malformed source strings to a fixed promised NO instance.</p>
+<p><strong>5. Obstruction.</strong> Nothing constrains an oracle's answer or running time outside its promise. Efficiently checking a supplied witness can establish that a reported YES is sound, but it cannot ensure the solver actually returns a witness on every satisfiable unrestricted input. An absent or invalid witness does not prove unsatisfiability.</p>
+<p><strong>6. Transfer.</strong> If such a translator and the specified oracle both existed, their composition would decide SAT in polynomial time. The antecedent supplies the promise-preserving obligation; no construction of it follows from the identity map or the efficient witness verifier. This conditional transfer is not a proof of <span class="arithmatex">\(P=NP\)</span>.</p>
+<h2 id="what-to-revisit">What to revisit</h2>
+<p>If your weakest steps are Task or Resource, revisit Part I before studying another class map. If Mechanism or Guarantee is weak, reconstruct the proofs in Parts II and III without looking at the solutions. For Obstruction or Transfer, revisit Parts IV and V and write the exact missing hypothesis in each failed inference.</p>
+<p>For a final independent check, take a computational claim not covered in the workshop. Write the same six answers, identify one mathematical result that is actually established, and give one additional result that would be needed to justify a stronger claim. The aim is a reusable method of investigation, not memorization of these ten answers.</p></div>
+            </div>
+        </div>
+
+        <footer class="col-md-12">
+            <hr>
+            <p>Documentation built with <a href="https://www.mkdocs.org/">MkDocs</a>.</p>
+        </footer>
+        <script src="../js/bootstrap.bundle.min.js"></script>
+        <script>
+            var base_url = "..",
+                shortcuts = {"help": 191, "next": 78, "previous": 80, "search": 83};
+        </script>
+        <script src="../js/base.js"></script>
+        <script src="../assets/mathjax-3.2.2-tex-mml-svg.js"></script>
+        <script src="../search/main.js"></script>
+
+        <div class="modal" id="mkdocs_search_modal" tabindex="-1" role="dialog" aria-labelledby="searchModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="searchModalLabel">Search</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p>From here you can search these documents. Enter your search terms below.</p>
+                <form>
+                    <div class="form-group">
+                        <input type="search" class="form-control" placeholder="Search..." id="mkdocs-search-query" title="Type search term here">
+                    </div>
+                </form>
+                <div id="mkdocs-search-results" data-no-results-text="No results found"></div>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div><div class="modal" id="mkdocs_keyboard_modal" tabindex="-1" role="dialog" aria-labelledby="keyboardModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="keyboardModalLabel">Keyboard Shortcuts</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th style="width: 20%;">Keys</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="help shortcut"><kbd>?</kbd></td>
+                    <td>Open this help</td>
+                  </tr>
+                  <tr>
+                    <td class="next shortcut"><kbd>n</kbd></td>
+                    <td>Next page</td>
+                  </tr>
+                  <tr>
+                    <td class="prev shortcut"><kbd>p</kbd></td>
+                    <td>Previous page</td>
+                  </tr>
+                  <tr>
+                    <td class="search shortcut"><kbd>s</kbd></td>
+                    <td>Search</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div>
+
+    </body>
+</html>

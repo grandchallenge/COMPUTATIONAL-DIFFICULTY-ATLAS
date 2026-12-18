@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        
+        
+        
+        <link rel="shortcut icon" href="../../img/favicon.ico">
+        <title>C06 — NP-Completeness: Finding the Hardest Verification Problems - Computational Difficulty Atlas</title>
+        <link href="../../css/bootstrap.min.css" rel="stylesheet">
+        <link href="../../css/fontawesome.min.css" rel="stylesheet">
+        <link href="../../css/brands.min.css" rel="stylesheet">
+        <link href="../../css/solid.min.css" rel="stylesheet">
+        <link href="../../css/v4-font-face.min.css" rel="stylesheet">
+        <link href="../../css/base.css" rel="stylesheet">
+        <link id="hljs-light" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" >
+        <link id="hljs-dark" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github-dark.min.css" disabled>
+        <link href="../../assets/keystone-review.css" rel="stylesheet">
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+        <script>hljs.highlightAll();</script> 
+    </head>
+
+    <body>
+        <div class="navbar fixed-top navbar-expand-lg navbar-dark bg-primary">
+            <div class="container">
+                <a class="navbar-brand" href="../..">Computational Difficulty Atlas</a>
+                <!-- Expander button -->
+                <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar-collapse" aria-controls="navbar-collapse" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- Expanded navigation -->
+                <div id="navbar-collapse" class="navbar-collapse collapse">
+                        <!-- Main navigation -->
+                        <ul class="nav navbar-nav">
+                            <li class="nav-item">
+                                <a href="../.." class="nav-link">A Mathematical Atlas of Computational Difficulty</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../solutions/" class="nav-link">Worked solutions to the transfer workshop</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../workshop/" class="nav-link">The transfer workshop</a>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle active" aria-current="page" role="button" data-bs-toggle="dropdown"  aria-expanded="false">Chapters</a>
+                                <ul class="dropdown-menu">
+                                    
+<li>
+    <a href="../C01/" class="dropdown-item">C01 — What Is a Computational Problem?</a>
+</li>
+                                    
+<li>
+    <a href="../C02/" class="dropdown-item">C02 — Algorithms, Cost Models, and Asymptotics</a>
+</li>
+                                    
+<li>
+    <a href="../C03/" class="dropdown-item">C03 — Efficient Computation and the Class P</a>
+</li>
+                                    
+<li>
+    <a href="../C04/" class="dropdown-item">C04 — Verification, Certificates, and NP</a>
+</li>
+                                    
+<li>
+    <a href="../C05/" class="dropdown-item">C05 — Reductions: Translating Problems, Transporting Difficulty</a>
+</li>
+                                    
+<li>
+    <a href="./" class="dropdown-item active" aria-current="page">C06 — NP-Completeness: Finding the Hardest Verification Problems</a>
+</li>
+                                    
+<li>
+    <a href="../C07/" class="dropdown-item">C07 — coNP: When a Counterexample Is Easy to Check</a>
+</li>
+                                    
+<li>
+    <a href="../C08/" class="dropdown-item">C08 — P versus NP: The Boundary We Cannot Yet Draw</a>
+</li>
+                                    
+<li>
+    <a href="../C09/" class="dropdown-item">C09 — Quantifiers, Alternation, and the Polynomial Hierarchy</a>
+</li>
+                                    
+<li>
+    <a href="../C10/" class="dropdown-item">C10 — Space: How Much Must a Computation Remember?</a>
+</li>
+                                    
+<li>
+    <a href="../C11/" class="dropdown-item">C11 — Quantified Boolean Games and PSPACE-Completeness</a>
+</li>
+                                    
+<li>
+    <a href="../C12/" class="dropdown-item">C12 — Beyond Polynomial Time: Exponential Resources and Hierarchies</a>
+</li>
+                                    
+<li>
+    <a href="../C13/" class="dropdown-item">C13 — Counting Solutions: #P, the Permanent, and PP</a>
+</li>
+                                    
+<li>
+    <a href="../C14/" class="dropdown-item">C14 — Randomness as a Computational Resource</a>
+</li>
+                                    
+<li>
+    <a href="../C15/" class="dropdown-item">C15 — Quantum Computation: What Changes When the Machine Changes?</a>
+</li>
+                                    
+<li>
+    <a href="../C16/" class="dropdown-item">C16 — Parallel Computation: Work, Depth, NC, and P-Completeness</a>
+</li>
+                                    
+<li>
+    <a href="../C17/" class="dropdown-item">C17 — Parameterized Complexity: Which Part of the Input Is Difficult?</a>
+</li>
+                                    
+<li>
+    <a href="../C18/" class="dropdown-item">C18 — Approximation: How Close Is Close Enough?</a>
+</li>
+                                    
+<li>
+    <a href="../C19/" class="dropdown-item">C19 — Average-Case Complexity: Difficulty Under Which Distribution?</a>
+</li>
+                                    
+<li>
+    <a href="../C20/" class="dropdown-item">C20 — Decidability: Where Computation Ends</a>
+</li>
+                                    
+<li>
+    <a href="../C21/" class="dropdown-item">C21 — Reductions Beyond Decidability</a>
+</li>
+                                    
+<li>
+    <a href="../C22/" class="dropdown-item">C22 — The Arithmetical Hierarchy: Layers of Unsolvability</a>
+</li>
+                                    
+<li>
+    <a href="../C23/" class="dropdown-item">C23 — The Atlas: A Multidimensional Map of Computational Difficulty</a>
+</li>
+                                </ul>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown"  aria-expanded="false">Figures</a>
+                                <ul class="dropdown-menu">
+                                    
+<li>
+    <a href="../../figures/F15_1_CAPTION/" class="dropdown-item">Figure F15.1 — Classical and quantum unstructured-search query scaling</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F23_1_CAPTION/" class="dropdown-item">F23.1 — Class containment</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F23_2_CAPTION/" class="dropdown-item">F23.2 — Reduction relations</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F23_3_CAPTION/" class="dropdown-item">F23.3 — Resource coordinates</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F23_4_CAPTION/" class="dropdown-item">F23.4 — Proved separations</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F23_5_CAPTION/" class="dropdown-item">F23.5 — Open relationships</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F23_6_CAPTION/" class="dropdown-item">F23.6 — Practical solvability</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F23_7_CAPTION/" class="dropdown-item">F23.7 — Computability and verification</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F2_1_CAPTION/" class="dropdown-item">F2.1 — A reduction is an executable translation</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F3_1_CAPTION/" class="dropdown-item">Figure F3.1 — One setting, several computational problems</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F3_2_CAPTION/" class="dropdown-item">F3.2 — Certificates and deterministic verification</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F4_3_CAPTION/" class="dropdown-item">F4.3 — A midpoint makes reachability recursive</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F6_2_CAPTION/" class="dropdown-item">F6.2 — Diagonal contradiction for the universal halting decider</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP02_CAPTION/" class="dropdown-item">FP02 — Growth in abstract steps</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP03_CAPTION/" class="dropdown-item">FP03 — Reachability by breadth-first layers</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP06_CAPTION/" class="dropdown-item">FP06 — A clause-occurrence clique witness</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP07_CAPTION/" class="dropdown-item">FP07 — Witnesses for SAT and non-tautology</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP08_CAPTION/" class="dropdown-item">FP08 — A conditional search algorithm</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP09_CAPTION/" class="dropdown-item">FP09 — Quantifier order and dependency</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP10_CAPTION/" class="dropdown-item">FP10 — A midpoint proof for one reachable pair</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP11_CAPTION/" class="dropdown-item">FP11 — Winning responses in a quantified game</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP12_CAPTION/" class="dropdown-item">FP12 — An exponential execution with small space</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP13_CAPTION/" class="dropdown-item">FP13 — Existence, counting and majority</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP14_CAPTION/" class="dropdown-item">FP14 — Randomness and one-sided errors</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP15_CAPTION/" class="dropdown-item">FP15 — Order six exposes factors of 21</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP16_CAPTION/" class="dropdown-item">FP16 — Same parity, different dependency depth</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP17_CAPTION/" class="dropdown-item">FP17 — One edge forces a complete search branch</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP18T_CAPTION/" class="dropdown-item">FP18T — A shortcut needs the triangle inequality</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP18_CAPTION/" class="dropdown-item">FP18 — Same graph, two maximal matchings</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP19_CAPTION/" class="dropdown-item">FP19 — One graph, different probability weights</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP21_CAPTION/" class="dropdown-item">FP21 — Computable translators versus oracle access</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP22_CAPTION/" class="dropdown-item">FP22 — Bounded and unbounded quantifiers</a>
+</li>
+                                </ul>
+                            </li>
+                        </ul>
+
+                    <ul class="nav navbar-nav ms-md-auto">
+                        <li class="nav-item">
+                            <a href="#" class="nav-link" data-bs-toggle="modal" data-bs-target="#mkdocs_search_modal">
+                                <i class="fa fa-search"></i> Search
+                            </a>
+                        </li>
+                            <li class="nav-item">
+                                <a rel="prev" href="../C05/" class="nav-link">
+                                    <i class="fa fa-arrow-left"></i> Previous
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a rel="next" href="../C07/" class="nav-link">
+                                    Next <i class="fa fa-arrow-right"></i>
+                                </a>
+                            </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="row">
+                    <div class="col-md-3"><div class="navbar-expand-md bs-sidebar hidden-print affix" role="complementary">
+    <div class="navbar-header">
+        <button type="button" class="navbar-toggler collapsed" data-bs-toggle="collapse" data-bs-target="#toc-collapse" title="Table of Contents">
+            <span class="fa fa-angle-down"></span>
+        </button>
+    </div>
+
+    
+    <div id="toc-collapse" class="navbar-collapse collapse card bg-body-tertiary">
+        <ul class="nav flex-column">
+            
+            <li class="nav-item" data-bs-level="1"><a href="#c06-np-completeness-finding-the-hardest-verification-problems" class="nav-link">C06 — NP-Completeness: Finding the Hardest Verification Problems</a>
+              <ul class="nav flex-column">
+            <li class="nav-item" data-bs-level="2"><a href="#question-can-one-problem-represent-the-entire-difficulty-of-np" class="nav-link">Question: can one problem represent the entire difficulty of NP?</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#section-1-three-distinct-claims" class="nav-link">Section 1 — Three distinct claims</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#section-2-boolean-satisfiability-as-the-historical-anchor" class="nav-link">Section 2 — Boolean satisfiability as the historical anchor</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#section-3-from-sat-to-3sat" class="nav-link">Section 3 — From SAT to 3SAT</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#section-4-a-complete-reduction-3sat-to-clique" class="nav-link">Section 4 — A complete reduction: 3SAT to CLIQUE</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#section-5-two-tiny-examples" class="nav-link">Section 5 — Two tiny examples</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#section-6-how-hardness-propagates" class="nav-link">Section 6 — How hardness propagates</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#section-7-what-completeness-would-implyand-what-it-does-not" class="nav-link">Section 7 — What completeness would imply—and what it does not</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#section-8-common-errors-and-epistemic-boundaries" class="nav-link">Section 8 — Common errors and epistemic boundaries</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#exercises" class="nav-link">Exercises</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#map-update" class="nav-link">Map update</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#read-onward" class="nav-link">Read onward</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+              </ul>
+            </li>
+        </ul>
+    </div>
+</div></div>
+                    <div class="col-md-9" role="main">
+
+<h1 id="c06-np-completeness-finding-the-hardest-verification-problems">C06 — NP-Completeness: Finding the Hardest Verification Problems</h1>
+<p><strong>Prerequisites:</strong> C01–C05, especially C04 (certificates and NP) and C05 (polynomial-time reductions).<br />
+<strong>Next:</strong> C07 (coNP) and C08 (the P versus NP question).</p>
+<h2 id="question-can-one-problem-represent-the-entire-difficulty-of-np">Question: can one problem represent the entire difficulty of NP?</h2>
+<p>A satisfiability instance asks whether some assignment makes a Boolean formula true. A graph clique instance asks whether some group of vertices are all connected to one another. The problems seem unrelated. Yet a carefully constructed translation can turn a satisfiability instance into a graph whose large cliques represent satisfying choices.</p>
+<p>This is the point of <strong>NP-completeness</strong>: not a claim that one particular solver is slow, but a proof that solving the target problem efficiently would give efficient algorithms for <strong>every</strong> problem in NP.</p>
+<p>The direction of the translation matters. The source problem is the one we already know to be hard; the target problem inherits that hardness.</p>
+<h2 id="section-1-three-distinct-claims">Section 1 — Three distinct claims</h2>
+<p>Let <span class="arithmatex">\(A\)</span> and <span class="arithmatex">\(B\)</span> denote languages over encoded finite instances, and let <span class="arithmatex">\(A\le_m^P B\)</span> mean that a deterministic polynomial-time function <span class="arithmatex">\(f\)</span> satisfies</p>
+<div class="arithmatex">\[
+x\in A\quad\Longleftrightarrow\quad f(x)\in B
+\]</div>
+<p>for every encoded input <span class="arithmatex">\(x\)</span>. C05 established why such a translator lets a solver for <span class="arithmatex">\(B\)</span> decide <span class="arithmatex">\(A\)</span>.</p>
+<p><strong>Definition: NP-hard.</strong> A language <span class="arithmatex">\(H\)</span> is NP-hard under polynomial-time many-one reductions when <span class="arithmatex">\(L\le_m^P H\)</span> for <strong>every</strong> language <span class="arithmatex">\(L\in NP\)</span>.</p>
+<p><strong>Definition: NP-complete.</strong> A language <span class="arithmatex">\(C\)</span> is NP-complete when (i) <span class="arithmatex">\(C\in NP\)</span> and (ii) <span class="arithmatex">\(C\)</span> is NP-hard.</p>
+<p>These are separate proof obligations. For the first, supply a polynomially bounded witness and a deterministic polynomial-time verifier. For the second, use a known NP-hard source and a correct, polynomial-time, answer-preserving reduction to the target.</p>
+<p><strong>Important:</strong> NP-hard does not mean membership in NP. A problem may be NP-hard without possessing polynomial-length yes-certificates, and some NP-hard languages are undecidable. NP-complete is the intersection of the NP membership requirement and NP-hardness.</p>
+<p>An arbitrary NP problem is not proved NP-complete merely because nobody has discovered an efficient algorithm.</p>
+<h2 id="section-2-boolean-satisfiability-as-the-historical-anchor">Section 2 — Boolean satisfiability as the historical anchor</h2>
+<p>A Boolean formula is built from Boolean variables, negation, conjunction, and disjunction. It is <strong>satisfiable</strong> if at least one assignment of truth values makes the entire formula true.</p>
+<p>For example,</p>
+<div class="arithmatex">\[
+\varphi=(a\lor b)\land(\neg a\lor c)
+\]</div>
+<p>is satisfied by <span class="arithmatex">\(a=\text{true}\)</span> and <span class="arithmatex">\(c=\text{true}\)</span>, regardless of <span class="arithmatex">\(b\)</span>. A verifier can evaluate the given assignment by walking through the formula, so SAT lies in NP.</p>
+<p>The <strong>Cook–Levin theorem</strong> proves the much stronger result that SAT is NP-hard, and hence NP-complete.</p>
+<p><strong>Theorem (Cook–Levin, cited).</strong> Every language in NP has a polynomial-time many-one reduction to SAT.</p>
+<p>This is an established theorem being <strong>used</strong>, not a fully rederived theorem in this introductory chapter. The mechanism explains the relevance: a polynomial-time verifier has a polynomial-size accepting computation tableau or Boolean circuit description. Boolean variables represent the local computation's bits and constraints enforce legal transitions, consistency, and acceptance. There are only polynomially many local constraints, so the resulting formula is polynomial in the original input length and is satisfiable exactly when an accepting witness exists.</p>
+<p>A rigorous full proof must account for the machine encoding, tableau size, constraints, and the polynomial-time reduction. Nothing in a handful of SAT examples supplies that proof. The later advanced notes may unpack the construction in detail.</p>
+<p><strong>Primary sources:</strong> Stephen A. Cook, <em>The Complexity of Theorem-Proving Procedures</em> (1971), DOI <a href="https://doi.org/10.1145/800157.805047">10.1145/800157.805047</a>; Richard M. Karp, <em>Reducibility Among Combinatorial Problems</em> (1972), DOI <a href="https://doi.org/10.1007/978-1-4684-2001-2_9">10.1007/978-1-4684-2001-2_9</a>. The chapter's NP-hardness origin relies explicitly on Cook's published theorem. We do not use Levin's independent work as a separate premise.</p>
+<p><strong>The tour problem in C01.</strong> Import Karp’s NP-completeness theorem for undirected Hamiltonian cycle. On a simple graph with <span class="arithmatex">\(n\ge3\)</span> vertices, complete the graph, weight each original edge 1 and each added edge 2, and set the budget to <span class="arithmatex">\(n\)</span>. A tour uses exactly <span class="arithmatex">\(n\)</span> edges, so it meets the budget precisely when all its edges are original. Map malformed or smaller inputs to a unit-weight triangle with budget two. This polynomial translation and C04’s verifier establish NP-completeness of the decision version.</p>
+<h2 id="section-3-from-sat-to-3sat">Section 3 — From SAT to 3SAT</h2>
+<p>A <em>literal</em> is a variable or its negation. A clause is a disjunction of literals, and a formula in conjunctive normal form (CNF) is a conjunction of clauses.</p>
+<p>In <strong>3SAT</strong>, every clause has between one and three literals; a clause of one or two literals can be padded to exactly three by repeating literals. An empty clause makes the formula immediately unsatisfiable and is handled as a special case. An empty conjunction is satisfiable and likewise has a direct special case.</p>
+<p>It is not enough simply to distribute conjunctions over disjunctions: unrestricted distribution can blow up a formula exponentially. Instead, introduce fresh variables for subformula gates.</p>
+<p>For a conjunction gate <span class="arithmatex">\(z\leftrightarrow(p\land q)\)</span>, the following CNF constraints enforce exactly its truth table:</p>
+<div class="arithmatex">\[
+(\neg z\lor p)\land(\neg z\lor q)
+ \land(z\lor\neg p\lor\neg q).
+\]</div>
+<p>For a disjunction gate <span class="arithmatex">\(z\leftrightarrow(p\lor q)\)</span>, use</p>
+<div class="arithmatex">\[
+(z\lor\neg p)\land(z\lor\neg q)
+ \land(\neg z\lor p\lor q).
+\]</div>
+<p>For negation <span class="arithmatex">\(z\leftrightarrow\neg p\)</span>, use</p>
+<div class="arithmatex">\[
+(\neg z\lor\neg p)\land(z\lor p).
+\]</div>
+<p>Add a unit clause requiring the output variable to be true. Any satisfying assignment of the original circuit can be extended to the new gate variables, and any satisfying assignment of the constraints describes a consistent computation with true output. With a constant number of bounded-size clauses per gate, the transformation is polynomial.</p>
+<p>Thus SAT reduces to 3SAT. Because SAT is NP-hard and 3SAT belongs to NP, 3SAT is NP-complete. The result follows from the cited Cook–Levin theorem and the explicit bounded-size gate construction, not from an unsupported assertion that CNF expansion is always cheap.</p>
+<h2 id="section-4-a-complete-reduction-3sat-to-clique">Section 4 — A complete reduction: 3SAT to CLIQUE</h2>
+<p>A <em>clique</em> of size <span class="arithmatex">\(k\)</span> in an undirected simple graph is a set of <span class="arithmatex">\(k\)</span> distinct vertices in which every two different vertices are adjacent.</p>
+<p>Define</p>
+<div class="arithmatex">\[
+\mathrm{CLIQUE}=
+\{\langle G,k\rangle:G\text{ contains a clique of size at least }k\}.
+\]</div>
+<p>Membership in NP is immediate: a witness lists <span class="arithmatex">\(k\)</span> distinct vertex identifiers, and a verifier checks all <span class="arithmatex">\(\binom{k}{2}\)</span> pairs against the graph, with ordinary parsing and integer-size checks. If <span class="arithmatex">\(k\)</span> exceeds the vertex count, the instance is a no-instance.</p>
+<p>Now let a well-formed 3CNF formula be</p>
+<div class="arithmatex">\[
+\Phi=C_1\land C_2\land\cdots\land C_m.
+\]</div>
+<p>Construct a graph <span class="arithmatex">\(G_\Phi\)</span> with one vertex <span class="arithmatex">\((i,\ell)\)</span> for each <strong>literal occurrence</strong> <span class="arithmatex">\(\ell\)</span> in clause <span class="arithmatex">\(C_i\)</span>. Literal occurrences, not merely variable names, are separate vertices. Add an undirected edge between two vertices exactly when:</p>
+<ol>
+<li>they belong to different clauses, and</li>
+<li>their literals are not complementary (not a variable and its negation).</li>
+</ol>
+<p><strong>Total encoded-language construction.</strong> On any binary input, first validate in polynomial time that it encodes a 3CNF formula under the fixed representation. If it does not, output a one-vertex graph with threshold <span class="arithmatex">\(k=2\)</span> (a fixed CLIQUE NO-instance), matching 3SAT's rejection of malformed encodings. For a valid formula, if any clause is empty output that same NO-instance. If the valid conjunction has no clauses, output a one-vertex graph with threshold <span class="arithmatex">\(k=1\)</span> (a fixed YES-instance). In the remaining case <span class="arithmatex">\(m\ge1\)</span> and all clauses are nonempty: output <span class="arithmatex">\(\langle G_\Phi,m\rangle\)</span>. In particular, <strong>never</strong> connect two vertices from the same clause. The validity check and each branch are polynomial-time, so this is a total many-one reduction over all binary strings.</p>
+<p>A three-literal clause gives at most three vertices, so there are at most <span class="arithmatex">\(3m\)</span> vertices and <span class="arithmatex">\(O(m^2)\)</span> potential edges. Constructing the occurrence list and deciding whether two literals contradict takes polynomial time in the encoded formula length. Unit and two-literal clauses work unchanged.</p>
+<h3 id="forward-implication-satisfying-assignment-implies-clique">Forward implication: satisfying assignment implies clique</h3>
+<p>Suppose <span class="arithmatex">\(\Phi\)</span> is satisfiable. In each clause choose a literal occurrence made true by the satisfying assignment. This gives exactly one selected vertex from every clause.</p>
+<p>The selected literals cannot include both <span class="arithmatex">\(x\)</span> and <span class="arithmatex">\(\neg x\)</span>, because a consistent assignment could not make both true. Therefore every pair of selected vertices comes from different clauses and is noncomplementary; the construction connects every pair. The <span class="arithmatex">\(m\)</span> selected vertices form a clique.</p>
+<h3 id="reverse-implication-clique-implies-satisfying-assignment">Reverse implication: clique implies satisfying assignment</h3>
+<p>Suppose <span class="arithmatex">\(G_\Phi\)</span> has a clique of size <span class="arithmatex">\(m\)</span>. No two vertices in the clique can come from the same clause, and there are only <span class="arithmatex">\(m\)</span> clauses. Hence the clique selects exactly one literal occurrence from <strong>each</strong> clause.</p>
+<p>All selected literals are pairwise noncomplementary. They can therefore be made simultaneously true by assigning each mentioned variable the truth value demanded by its selected literal. Unmentioned variables may receive arbitrary truth values.</p>
+<p>Each clause contains one selected true literal, so every clause is true and <span class="arithmatex">\(\Phi\)</span> is satisfiable.</p>
+<p>We have proved</p>
+<div class="arithmatex">\[
+\Phi\in\mathrm{3SAT}
+\quad\Longleftrightarrow\quad
+\langle G_\Phi,m\rangle\in\mathrm{CLIQUE}.
+\]</div>
+<p>Together with the total polynomial construction (including invalid encodings and degenerate formulas) and 3SAT's NP-completeness, this shows CLIQUE is NP-hard; with the explicit witness verifier, CLIQUE is <strong>NP-complete</strong>.</p>
+<h2 id="section-5-two-tiny-examples">Section 5 — Two tiny examples</h2>
+<p><strong>Satisfiable instance.</strong> Let</p>
+<div class="arithmatex">\[
+\Phi=(a\lor b\lor c)
+\land(\neg a\lor b\lor c)
+\land(a\lor\neg b\lor c).
+\]</div>
+<p>The assignment <span class="arithmatex">\(c=\text{true}\)</span> satisfies all three clauses. In the reduction graph, choose the three occurrences of literal <span class="arithmatex">\(c\)</span>, one from each clause. They lie in different clauses and are pairwise noncontradictory, so they form a triangle, a clique of size three.</p>
+<p><strong>Unsatisfiable instance.</strong> Consider <span class="arithmatex">\(\Psi=(a)\land(\neg a)\)</span>. Its graph has one occurrence vertex in each of two clauses. Since the two literals contradict, there is no edge between these vertices and hence no clique of size two. This illustrates the reduction's reverse direction in a minimal case.</p>
+<p>The first example's triangle is an explicit witness. It does not imply that every 3CNF instance is satisfiable; the second example supplies the opposite outcome.</p>
+<h2 id="section-6-how-hardness-propagates">Section 6 — How hardness propagates</h2>
+<p>If <span class="arithmatex">\(A\)</span> is NP-hard and <span class="arithmatex">\(A\le_m^P B\)</span>, then <span class="arithmatex">\(B\)</span> is NP-hard. Indeed, for any <span class="arithmatex">\(L\in NP\)</span>, choose a polynomial-time reduction <span class="arithmatex">\(L\le_m^P A\)</span>, compose it with the given reduction <span class="arithmatex">\(A\le_m^P B\)</span>, and use C02's polynomial composition argument.</p>
+<p>The <strong>direction</strong> is:</p>
+<div class="arithmatex">\[
+\text{known NP-hard source}\ \longrightarrow\
+\text{new target to prove hard}.
+\]</div>
+<p>The reverse implication is not generally valid. A polynomial-time reduction <span class="arithmatex">\(A\le_m^P B\)</span> establishes an <em>upper-bound transport</em> from a <span class="arithmatex">\(B\)</span> solver to an <span class="arithmatex">\(A\)</span> solver. It does not say that a fast solver for <span class="arithmatex">\(A\)</span> would efficiently solve <span class="arithmatex">\(B\)</span>.</p>
+<p>There are multiple reduction notions (many-one, Turing, randomized, approximation-preserving). A completeness claim is incomplete unless the reduction type is known; the NP-completeness statements here use deterministic polynomial-time <strong>many-one</strong> reductions.</p>
+<h2 id="section-7-what-completeness-would-implyand-what-it-does-not">Section 7 — What completeness would imply—and what it does not</h2>
+<p>If <strong>any</strong> NP-complete language belongs to P, then <span class="arithmatex">\(P=NP\)</span>. The proof is short: every <span class="arithmatex">\(L\in NP\)</span> reduces to that complete language, and P is closed under efficient translations, so <span class="arithmatex">\(NP\subseteq P\)</span>. The opposite containment <span class="arithmatex">\(P\subseteq NP\)</span> was already proved in C04.</p>
+<p>Conversely, if <span class="arithmatex">\(P=NP\)</span>, every NP-complete language is in P because it is a member of NP.</p>
+<p>Neither direction decides whether <span class="arithmatex">\(P=NP\)</span> in actual mathematics. NP-complete problems have extensive practical algorithms and heuristics, but exponential worst-case behavior of familiar solvers is not an unconditional lower bound.</p>
+<p>NP-complete also does not mean "most computationally difficult imaginable." Harder resource classes and undecidable problems occupy different mathematical categories, not merely higher positions on one ladder.</p>
+<h2 id="section-8-common-errors-and-epistemic-boundaries">Section 8 — Common errors and epistemic boundaries</h2>
+<ul>
+<li><strong>Membership is not hardness.</strong> Short yes-certificates show NP membership, not that a problem is NP-complete.</li>
+<li><strong>The arrow must point correctly.</strong> To prove B NP-hard, translate a <em>known NP-hard problem into B</em>.</li>
+<li><strong>Not every reduction is polynomial.</strong> An exponential translator does not establish NP-hardness under the chosen reduction.</li>
+<li><strong>An example is not a proof for all instances.</strong> The 3SAT-to-CLIQUE argument is universal because it proves both implications for an arbitrary 3CNF formula.</li>
+<li><strong>The source theorem is not being reproved.</strong> Cook–Levin supplies SAT's initial hardness; our local gate and clique constructions carry that hardness forward.</li>
+<li><strong>Hardness is not membership.</strong> Undecidable NP-hard languages need not lie in NP.</li>
+</ul>
+<p>These distinctions keep the Atlas from conflating membership, hardness, completeness, decidability, and practical solvability.</p>
+<h2 id="exercises">Exercises</h2>
+<ol>
+<li>For the satisfiable three-clause example, list the three clique vertices and verify each of the three edges from the construction rule.</li>
+<li>Construct the graph for <span class="arithmatex">\((a)\land(\neg a)\)</span> and explain why it lacks a clique of size two.</li>
+<li>Prove that a clique of size <span class="arithmatex">\(m\)</span> in the reduction graph cannot contain two vertices from one clause.</li>
+<li>Verify the three gate constraints for <span class="arithmatex">\(z\leftrightarrow(p\land q)\)</span> by checking all four choices of <span class="arithmatex">\(p,q\)</span> and both choices of <span class="arithmatex">\(z\)</span>.</li>
+<li>Explain why introducing one fresh gate variable per subformula avoids exponential distributive expansion.</li>
+<li>If <span class="arithmatex">\(A\)</span> is NP-complete and <span class="arithmatex">\(A\le_m^P B\)</span>, what additional fact about <span class="arithmatex">\(B\)</span> must be established before one can call <span class="arithmatex">\(B\)</span> NP-complete?</li>
+<li>Prove, using the transitivity of polynomial-time reductions, that an efficient algorithm for CLIQUE would imply efficient algorithms for all languages in NP.</li>
+<li>Does an NP-hard problem have to be decidable? Explain the difference between NP-hard and NP-complete.</li>
+</ol>
+<h2 id="map-update">Map update</h2>
+<p>The Atlas now has a <strong>hardness layer</strong> distinct from its membership layer. Problems in NP admit efficiently checkable yes-certificates. A complete problem is a member of NP to which every NP language efficiently reduces. The 3SAT-to-CLIQUE construction makes this operational through a graph whose cliques encode mutually consistent choices of true literals.</p>
+<p>The <strong>strictness</strong> of P versus NP is still unknown. The map must label <span class="arithmatex">\(P\subseteq NP\)</span> as proved, but <span class="arithmatex">\(P\subsetneq NP\)</span> as conjectural rather than established.</p>
+<p><img alt="The table lists the four excluded complementary pairs. All other cross-clause pairs are adjacent. The three c occurrences form a clique." src="../../figures/generated/FP06.svg" /></p>
+<p><em>Figure FP06.</em> <a href="../../figures/FP06_CAPTION/">Caption and source scope</a>.</p>
+<p><strong>Exit test:</strong> Given an unfamiliar 3CNF formula, state the reduction to CLIQUE, prove the two directions without relying on a picture, and explain why NP membership plus NP-hardness are both required for NP-completeness.</p>
+<h2 id="read-onward">Read onward</h2>
+<p>Completeness identifies representative difficulty, not proven superpolynomial time. Chapter 7 changes the question from certifying yes-instances to the corresponding complement language.</p>
+<p><a href="../C07/">Continue to Chapter 7</a></p></div>
+            </div>
+        </div>
+
+        <footer class="col-md-12">
+            <hr>
+            <p>Documentation built with <a href="https://www.mkdocs.org/">MkDocs</a>.</p>
+        </footer>
+        <script src="../../js/bootstrap.bundle.min.js"></script>
+        <script>
+            var base_url = "../..",
+                shortcuts = {"help": 191, "next": 78, "previous": 80, "search": 83};
+        </script>
+        <script src="../../js/base.js"></script>
+        <script src="../../assets/mathjax-3.2.2-tex-mml-svg.js"></script>
+        <script src="../../search/main.js"></script>
+
+        <div class="modal" id="mkdocs_search_modal" tabindex="-1" role="dialog" aria-labelledby="searchModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="searchModalLabel">Search</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p>From here you can search these documents. Enter your search terms below.</p>
+                <form>
+                    <div class="form-group">
+                        <input type="search" class="form-control" placeholder="Search..." id="mkdocs-search-query" title="Type search term here">
+                    </div>
+                </form>
+                <div id="mkdocs-search-results" data-no-results-text="No results found"></div>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div><div class="modal" id="mkdocs_keyboard_modal" tabindex="-1" role="dialog" aria-labelledby="keyboardModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="keyboardModalLabel">Keyboard Shortcuts</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th style="width: 20%;">Keys</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="help shortcut"><kbd>?</kbd></td>
+                    <td>Open this help</td>
+                  </tr>
+                  <tr>
+                    <td class="next shortcut"><kbd>n</kbd></td>
+                    <td>Next page</td>
+                  </tr>
+                  <tr>
+                    <td class="prev shortcut"><kbd>p</kbd></td>
+                    <td>Previous page</td>
+                  </tr>
+                  <tr>
+                    <td class="search shortcut"><kbd>s</kbd></td>
+                    <td>Search</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div>
+
+    </body>
+</html>

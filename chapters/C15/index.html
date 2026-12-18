@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        
+        
+        
+        <link rel="shortcut icon" href="../../img/favicon.ico">
+        <title>C15 — Quantum Computation: What Changes When the Machine Changes? - Computational Difficulty Atlas</title>
+        <link href="../../css/bootstrap.min.css" rel="stylesheet">
+        <link href="../../css/fontawesome.min.css" rel="stylesheet">
+        <link href="../../css/brands.min.css" rel="stylesheet">
+        <link href="../../css/solid.min.css" rel="stylesheet">
+        <link href="../../css/v4-font-face.min.css" rel="stylesheet">
+        <link href="../../css/base.css" rel="stylesheet">
+        <link id="hljs-light" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" >
+        <link id="hljs-dark" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github-dark.min.css" disabled>
+        <link href="../../assets/keystone-review.css" rel="stylesheet">
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+        <script>hljs.highlightAll();</script> 
+    </head>
+
+    <body>
+        <div class="navbar fixed-top navbar-expand-lg navbar-dark bg-primary">
+            <div class="container">
+                <a class="navbar-brand" href="../..">Computational Difficulty Atlas</a>
+                <!-- Expander button -->
+                <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar-collapse" aria-controls="navbar-collapse" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- Expanded navigation -->
+                <div id="navbar-collapse" class="navbar-collapse collapse">
+                        <!-- Main navigation -->
+                        <ul class="nav navbar-nav">
+                            <li class="nav-item">
+                                <a href="../.." class="nav-link">A Mathematical Atlas of Computational Difficulty</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../solutions/" class="nav-link">Worked solutions to the transfer workshop</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../workshop/" class="nav-link">The transfer workshop</a>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle active" aria-current="page" role="button" data-bs-toggle="dropdown"  aria-expanded="false">Chapters</a>
+                                <ul class="dropdown-menu">
+                                    
+<li>
+    <a href="../C01/" class="dropdown-item">C01 — What Is a Computational Problem?</a>
+</li>
+                                    
+<li>
+    <a href="../C02/" class="dropdown-item">C02 — Algorithms, Cost Models, and Asymptotics</a>
+</li>
+                                    
+<li>
+    <a href="../C03/" class="dropdown-item">C03 — Efficient Computation and the Class P</a>
+</li>
+                                    
+<li>
+    <a href="../C04/" class="dropdown-item">C04 — Verification, Certificates, and NP</a>
+</li>
+                                    
+<li>
+    <a href="../C05/" class="dropdown-item">C05 — Reductions: Translating Problems, Transporting Difficulty</a>
+</li>
+                                    
+<li>
+    <a href="../C06/" class="dropdown-item">C06 — NP-Completeness: Finding the Hardest Verification Problems</a>
+</li>
+                                    
+<li>
+    <a href="../C07/" class="dropdown-item">C07 — coNP: When a Counterexample Is Easy to Check</a>
+</li>
+                                    
+<li>
+    <a href="../C08/" class="dropdown-item">C08 — P versus NP: The Boundary We Cannot Yet Draw</a>
+</li>
+                                    
+<li>
+    <a href="../C09/" class="dropdown-item">C09 — Quantifiers, Alternation, and the Polynomial Hierarchy</a>
+</li>
+                                    
+<li>
+    <a href="../C10/" class="dropdown-item">C10 — Space: How Much Must a Computation Remember?</a>
+</li>
+                                    
+<li>
+    <a href="../C11/" class="dropdown-item">C11 — Quantified Boolean Games and PSPACE-Completeness</a>
+</li>
+                                    
+<li>
+    <a href="../C12/" class="dropdown-item">C12 — Beyond Polynomial Time: Exponential Resources and Hierarchies</a>
+</li>
+                                    
+<li>
+    <a href="../C13/" class="dropdown-item">C13 — Counting Solutions: #P, the Permanent, and PP</a>
+</li>
+                                    
+<li>
+    <a href="../C14/" class="dropdown-item">C14 — Randomness as a Computational Resource</a>
+</li>
+                                    
+<li>
+    <a href="./" class="dropdown-item active" aria-current="page">C15 — Quantum Computation: What Changes When the Machine Changes?</a>
+</li>
+                                    
+<li>
+    <a href="../C16/" class="dropdown-item">C16 — Parallel Computation: Work, Depth, NC, and P-Completeness</a>
+</li>
+                                    
+<li>
+    <a href="../C17/" class="dropdown-item">C17 — Parameterized Complexity: Which Part of the Input Is Difficult?</a>
+</li>
+                                    
+<li>
+    <a href="../C18/" class="dropdown-item">C18 — Approximation: How Close Is Close Enough?</a>
+</li>
+                                    
+<li>
+    <a href="../C19/" class="dropdown-item">C19 — Average-Case Complexity: Difficulty Under Which Distribution?</a>
+</li>
+                                    
+<li>
+    <a href="../C20/" class="dropdown-item">C20 — Decidability: Where Computation Ends</a>
+</li>
+                                    
+<li>
+    <a href="../C21/" class="dropdown-item">C21 — Reductions Beyond Decidability</a>
+</li>
+                                    
+<li>
+    <a href="../C22/" class="dropdown-item">C22 — The Arithmetical Hierarchy: Layers of Unsolvability</a>
+</li>
+                                    
+<li>
+    <a href="../C23/" class="dropdown-item">C23 — The Atlas: A Multidimensional Map of Computational Difficulty</a>
+</li>
+                                </ul>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown"  aria-expanded="false">Figures</a>
+                                <ul class="dropdown-menu">
+                                    
+<li>
+    <a href="../../figures/F15_1_CAPTION/" class="dropdown-item">Figure F15.1 — Classical and quantum unstructured-search query scaling</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F23_1_CAPTION/" class="dropdown-item">F23.1 — Class containment</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F23_2_CAPTION/" class="dropdown-item">F23.2 — Reduction relations</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F23_3_CAPTION/" class="dropdown-item">F23.3 — Resource coordinates</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F23_4_CAPTION/" class="dropdown-item">F23.4 — Proved separations</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F23_5_CAPTION/" class="dropdown-item">F23.5 — Open relationships</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F23_6_CAPTION/" class="dropdown-item">F23.6 — Practical solvability</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F23_7_CAPTION/" class="dropdown-item">F23.7 — Computability and verification</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F2_1_CAPTION/" class="dropdown-item">F2.1 — A reduction is an executable translation</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F3_1_CAPTION/" class="dropdown-item">Figure F3.1 — One setting, several computational problems</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F3_2_CAPTION/" class="dropdown-item">F3.2 — Certificates and deterministic verification</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F4_3_CAPTION/" class="dropdown-item">F4.3 — A midpoint makes reachability recursive</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F6_2_CAPTION/" class="dropdown-item">F6.2 — Diagonal contradiction for the universal halting decider</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP02_CAPTION/" class="dropdown-item">FP02 — Growth in abstract steps</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP03_CAPTION/" class="dropdown-item">FP03 — Reachability by breadth-first layers</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP06_CAPTION/" class="dropdown-item">FP06 — A clause-occurrence clique witness</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP07_CAPTION/" class="dropdown-item">FP07 — Witnesses for SAT and non-tautology</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP08_CAPTION/" class="dropdown-item">FP08 — A conditional search algorithm</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP09_CAPTION/" class="dropdown-item">FP09 — Quantifier order and dependency</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP10_CAPTION/" class="dropdown-item">FP10 — A midpoint proof for one reachable pair</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP11_CAPTION/" class="dropdown-item">FP11 — Winning responses in a quantified game</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP12_CAPTION/" class="dropdown-item">FP12 — An exponential execution with small space</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP13_CAPTION/" class="dropdown-item">FP13 — Existence, counting and majority</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP14_CAPTION/" class="dropdown-item">FP14 — Randomness and one-sided errors</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP15_CAPTION/" class="dropdown-item">FP15 — Order six exposes factors of 21</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP16_CAPTION/" class="dropdown-item">FP16 — Same parity, different dependency depth</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP17_CAPTION/" class="dropdown-item">FP17 — One edge forces a complete search branch</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP18T_CAPTION/" class="dropdown-item">FP18T — A shortcut needs the triangle inequality</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP18_CAPTION/" class="dropdown-item">FP18 — Same graph, two maximal matchings</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP19_CAPTION/" class="dropdown-item">FP19 — One graph, different probability weights</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP21_CAPTION/" class="dropdown-item">FP21 — Computable translators versus oracle access</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP22_CAPTION/" class="dropdown-item">FP22 — Bounded and unbounded quantifiers</a>
+</li>
+                                </ul>
+                            </li>
+                        </ul>
+
+                    <ul class="nav navbar-nav ms-md-auto">
+                        <li class="nav-item">
+                            <a href="#" class="nav-link" data-bs-toggle="modal" data-bs-target="#mkdocs_search_modal">
+                                <i class="fa fa-search"></i> Search
+                            </a>
+                        </li>
+                            <li class="nav-item">
+                                <a rel="prev" href="../C14/" class="nav-link">
+                                    <i class="fa fa-arrow-left"></i> Previous
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a rel="next" href="../C16/" class="nav-link">
+                                    Next <i class="fa fa-arrow-right"></i>
+                                </a>
+                            </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="row">
+                    <div class="col-md-3"><div class="navbar-expand-md bs-sidebar hidden-print affix" role="complementary">
+    <div class="navbar-header">
+        <button type="button" class="navbar-toggler collapsed" data-bs-toggle="collapse" data-bs-target="#toc-collapse" title="Table of Contents">
+            <span class="fa fa-angle-down"></span>
+        </button>
+    </div>
+
+    
+    <div id="toc-collapse" class="navbar-collapse collapse card bg-body-tertiary">
+        <ul class="nav flex-column">
+            
+            <li class="nav-item" data-bs-level="1"><a href="#c15-quantum-computation-what-changes-when-the-machine-changes" class="nav-link">C15 — Quantum Computation: What Changes When the Machine Changes?</a>
+              <ul class="nav flex-column">
+            <li class="nav-item" data-bs-level="2"><a href="#question-which-computations-become-easier-with-quantum-operations" class="nav-link">Question: which computations become easier with quantum operations?</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#section-1-a-minimal-quantum-model" class="nav-link">Section 1 — A minimal quantum model</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#section-2-bqp-is-a-decision-class" class="nav-link">Section 2 — BQP is a decision class</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#section-3-the-factoring-trajectory" class="nav-link">Section 3 — The factoring trajectory</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#section-4-grovers-search-an-oracle-lesson" class="nav-link">Section 4 — Grover's search: an oracle lesson</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#section-5-what-the-map-can-show" class="nav-link">Section 5 — What the map can show</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#section-6-common-mistakes" class="nav-link">Section 6 — Common mistakes</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#beyond-single-quantum-computers-interactive-verification" class="nav-link">Beyond single quantum computers — Interactive verification</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#exercises" class="nav-link">Exercises</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#further-reading" class="nav-link">Further reading</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#map-update" class="nav-link">Map update</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#read-onward" class="nav-link">Read onward</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+              </ul>
+            </li>
+        </ul>
+    </div>
+</div></div>
+                    <div class="col-md-9" role="main">
+
+<h1 id="c15-quantum-computation-what-changes-when-the-machine-changes">C15 — Quantum Computation: What Changes When the Machine Changes?</h1>
+<p><strong>Prerequisites:</strong> Problem formulations (C01), bounded verification (C04), and reductions (C05).</p>
+<h2 id="question-which-computations-become-easier-with-quantum-operations">Question: which computations become easier with quantum operations?</h2>
+<p>A quantum computer is not a conventional processor with permission to inspect exponentially many possible answers simultaneously. Instead, it creates and transforms a state whose complex-valued <strong>probability amplitudes</strong> can interfere. Measurement produces a classical outcome drawn from the resulting probability distribution. The algorithmic art is arranging interference to make useful results sufficiently probable.</p>
+<p>We should ask a precise question: <em>for which specified tasks and resource measures does the quantum model provide provably better algorithms?</em> The answer depends on whether we count gates, time, queries to an oracle, or implementation cost.</p>
+<h2 id="section-1-a-minimal-quantum-model">Section 1 — A minimal quantum model</h2>
+<p>A single qubit in a pure state has the form <span class="arithmatex">\(\alpha|0\rangle+\beta|1\rangle\)</span>, where <span class="arithmatex">\(\alpha,\beta\in\mathbb C\)</span> and <span class="arithmatex">\(|\alpha|^2+|\beta|^2=1\)</span>. Measuring in the computational basis gives 0 or 1 with these squared magnitudes as probabilities. A register of <span class="arithmatex">\(m\)</span> qubits has <span class="arithmatex">\(2^m\)</span> basis states. This <strong>does not</strong> mean a measurement reveals <span class="arithmatex">\(2^m\)</span> independently readable values.</p>
+<p>Quantum gates act by unitary transformations and preserve total probability. A circuit uses a sequence of local gates and measurements. We assume a standard finite universal gate set including reversible classical gates and <strong>uniform</strong> circuit families: a deterministic classical procedure, given the input length <span class="arithmatex">\(n\)</span>, produces <strong>a description of the circuit for inputs of length <span class="arithmatex">\(n\)</span></strong> in time polynomial in <span class="arithmatex">\(n\)</span>. The description may itself have polynomially many bits; it need not have exactly <span class="arithmatex">\(n\)</span> bits. This uniformity requirement prevents a different, arbitrarily powerful circuit from being smuggled into each input length.</p>
+<h2 id="section-2-bqp-is-a-decision-class">Section 2 — BQP is a decision class</h2>
+<p>A language <span class="arithmatex">\(L\subseteq\{0,1\}^*\)</span> lies in <span class="arithmatex">\(BQP\)</span> if a uniform family of polynomial-size quantum circuits, on input <span class="arithmatex">\(x\)</span>, outputs 1 with probability at least <span class="arithmatex">\(2/3\)</span> if <span class="arithmatex">\(x\in L\)</span> and at most <span class="arithmatex">\(1/3\)</span> if <span class="arithmatex">\(x\notin L\)</span>.</p>
+<p>The thresholds <span class="arithmatex">\(2/3\)</span> and <span class="arithmatex">\(1/3\)</span> are conventional. Running independent copies and taking a majority vote drives the error down exponentially in the number of repetitions, with only polynomial additional cost. An algorithm with a yes/no output and bounded error is thus different from one that returns an exact proof certificate.</p>
+<p><strong>Theorem.</strong> <span class="arithmatex">\(P\subseteq BQP\)</span>. A reversible quantum circuit can simulate a deterministic polynomial-time classical algorithm with polynomial overhead, preserving its final answer. The proof does not show <span class="arithmatex">\(P\subsetneq BQP\)</span>: that strictness is unresolved.</p>
+<h2 id="section-3-the-factoring-trajectory">Section 3 — The factoring trajectory</h2>
+<p>Given a positive integer <span class="arithmatex">\(N\)</span>, encoded in binary, the <strong>search/function</strong> task is to output its prime factors with multiplicity. This task differs from asking whether an integer has a factor in a specified range, or from a promise problem about a special family of integers.</p>
+<p>Shor's factoring method combines a classical reduction of factoring to order finding with a quantum subroutine implementing period finding. The relevant cyclic behavior is that powers of a number repeat modulo <span class="arithmatex">\(N\)</span>. Quantum interference lets the period-finding circuit produce data from which a classical continued-fraction calculation can often recover the period; repeated randomized choices supply success with high probability.</p>
+<p>This gives a polynomial-time quantum algorithm in the bit length <span class="arithmatex">\(\log N\)</span>, under the usual idealized computational model. It does <strong>not</strong> establish an unconditional exponential quantum-versus-classical separation for factoring, because no theorem rules out an unknown classical polynomial-time factoring algorithm.</p>
+<p>Most importantly, full factorization is a function task, not a decision language to which NP-completeness directly applies. The bounded-divisor decision language of C07 lies in <span class="arithmatex">\(NP\cap coNP\)</span> and is not known to be NP-complete. Its NP-completeness under polynomial many-one reductions would imply <span class="arithmatex">\(NP=coNP\)</span>. Efficient quantum factorization therefore supplies no proof that quantum computers efficiently solve SAT or every other NP-complete problem. This is the distinction between a dramatic algorithm for a particular task and a containment theorem for an entire complexity class.</p>
+<h3 id="from-a-repeating-sequence-to-two-factors">From a repeating sequence to two factors</h3>
+<p>Take <span class="arithmatex">\(N=21\)</span>, a five-bit integer, and choose <span class="arithmatex">\(a=2\)</span>, coprime to <span class="arithmatex">\(N\)</span>. The sequence <span class="arithmatex">\(a^j\bmod N\)</span> begins <span class="arithmatex">\(1,2,4,8,16,11,1\)</span>; its least positive period is six. If an order-finding subroutine supplies <span class="arithmatex">\(r=6\)</span>, then <span class="arithmatex">\(a^{r/2}=8\)</span>. The modular identity</p>
+<div class="arithmatex">\[
+(a^{r/2}-1)(a^{r/2}+1)\equiv0\pmod N
+\]</div>
+<p>becomes <span class="arithmatex">\(7\cdot9=63\equiv0\pmod{21}\)</span>. Computing <span class="arithmatex">\(\gcd(7,21)=7\)</span> and <span class="arithmatex">\(\gcd(9,21)=3\)</span> gives the two factors. Neither gcd was given to the order-finding subroutine.</p>
+<p>The classical postprocessing works whenever the order is even and <span class="arithmatex">\(a^{r/2}\not\equiv -1\pmod N\)</span>. Minimality of the order also excludes <span class="arithmatex">\(a^{r/2}\equiv1\)</span>; the two gcds are then proper nontrivial divisors. Indeed, if either factor of the displayed product were coprime to N, the other would be zero modulo N, contrary to the two exclusions. Neither gcd can be N either. The integer 1 has an empty factor list. For larger inputs remove factors of two, recognize primes and split perfect powers by testing integer roots. For the remaining odd composite with at least two distinct prime divisors, choose <span class="arithmatex">\(1&lt;a&lt;N\)</span>. A nontrivial initial gcd gives a factor immediately. For a coprime base, retry with a new base if the order is odd or the half-power is <span class="arithmatex">\(-1\)</span> modulo <span class="arithmatex">\(N\)</span>. Apply the procedure recursively to the factors. Shor's imported algorithm supplies the polynomial quantum resource and success-probability analysis, not the six distinct residues above. Enumerating powers until they repeat is not a polynomial-time order finder in the binary input length in general.</p>
+<p><img alt="For N=21 and base 2, residues for exponents zero through six are 1,2,4,8,16,11,1. The first repetition gives order six. Its midpoint residue is eight; subtracting and adding one gives seven and nine, whose gcds with 21 give factors seven and three." src="../../figures/generated/FP15.svg" /></p>
+<p><em>Figure FP15.</em> Follow the residues to the first repetition and then the gcd split. <a href="../../figures/FP15_CAPTION/">Caption and scope</a>.</p>
+<p>Return to the factor decision contract in C07. A complete factorization can answer a bounded-divisor query by inspecting its smallest prime factor. Conversely, the exact bounded-divisor decision oracle can recover factors by binary search and repetition. These are algorithmic transfers with an explicit output contract. No reduction from arbitrary SAT to this factoring task has been established here.</p>
+<h2 id="section-4-grovers-search-an-oracle-lesson">Section 4 — Grover's search: an oracle lesson</h2>
+<p>Suppose there are <span class="arithmatex">\(N\)</span> possible candidates and an oracle can test whether a candidate is marked. If the database is unstructured and exactly one entry is marked, classical bounded-error randomized search requires <span class="arithmatex">\(\Theta(N)\)</span> queries. Grover's amplitude-amplification method finds the marked entry using <span class="arithmatex">\(O(\sqrt N)\)</span> oracle queries, and the quadratic improvement is asymptotically optimal in the standard black-box query model.</p>
+<p>Why only a square root? Grover repeatedly performs two reflections, rotating the state toward the marked component. After roughly a constant times <span class="arithmatex">\(\sqrt N\)</span> iterations, the marked state has high measurement probability. Repeating beyond the optimum can rotate <em>away</em> from it.</p>
+<p><strong>Numerical intuition.</strong> For <span class="arithmatex">\(N=10^6\)</span>, linear scaling suggests order <span class="arithmatex">\(10^6\)</span> oracle calls, while square-root scaling suggests order <span class="arithmatex">\(10^3\)</span>. These are asymptotic expressions with suppressed constants—not measured wall-clock times. The physical cost of implementing the quantum oracle may eliminate or reduce a practical advantage. For a formula with <span class="arithmatex">\(m\)</span> distinct variables, the search space contains <span class="arithmatex">\(N=2^m\)</span> assignments. With one marked assignment, unstructured black-box search takes <span class="arithmatex">\(\Theta(2^{m/2})\)</span> queries.</p>
+<p>This is exponential in the variable count. A formula of bit length <span class="arithmatex">\(n\)</span> can repeat one variable many times. The query bound gives no exponential lower bound in <span class="arithmatex">\(n\)</span> for algorithms that inspect the formula.</p>
+<p><img alt="Wolfram vector plot: solid linear classical oracle-query scaling versus dashed square-root Grover quantum oracle-query scaling on logarithmic axes." src="../../figures/generated/F15_1_grover_query_scaling.svg" /></p>
+<p><em>Figure F15.1.</em> Black-box query complexity, <strong>not measured hardware runtime</strong>. The distinct line styles survive grayscale. See <a href="../../figures/F15_1_CAPTION/">caption and scope</a>.</p>
+<h2 id="section-5-what-the-map-can-show">Section 5 — What the map can show</h2>
+<p>Established: <span class="arithmatex">\(P\subseteq BQP\)</span>; factoring and discrete logarithms admit polynomial-time quantum algorithms; black-box unstructured search admits a quadratic quantum query advantage.</p>
+<p>Not established: <span class="arithmatex">\(NP\subseteq BQP\)</span>; <span class="arithmatex">\(BQP\subseteq NP\)</span>; equality or strict separation between <span class="arithmatex">\(NP\)</span> and <span class="arithmatex">\(BQP\)</span>. Nesting would be hypothetical. Disjointness is impossible because both classes contain P.</p>
+<p>We can introduce <strong>QMA</strong> as optional depth: like NP, it has a witness-verifier viewpoint, but the witness and verifier are quantum, with completeness/soundness thresholds. Quantum witnesses cannot simply be copied and inspected like classical strings. Detailed QMA completeness lies beyond this chapter.</p>
+<h2 id="section-6-common-mistakes">Section 6 — Common mistakes</h2>
+<p><strong>“A quantum computer tries all solutions and reads out the best.”</strong> This ignores the measurement bottleneck and the role of interference.</p>
+<p><strong>“Grover makes exponential search polynomial.”</strong> For <span class="arithmatex">\(N=2^n\)</span>, square-root search still uses exponentially many oracle queries in <span class="arithmatex">\(n\)</span>.</p>
+<p><strong>“Shor proves NP-complete problems are easy on quantum machines.”</strong> It proves an algorithmic upper bound for specific number-theoretic problems, not a universal complexity-class containment.</p>
+<p><strong>“BQP describes every task a quantum computer can do.”</strong> BQP is a bounded-error <strong>decision</strong> class; search and function tasks require appropriately stated quantum function/search complexity notions.</p>
+<h2 id="beyond-single-quantum-computers-interactive-verification">Beyond single quantum computers — Interactive verification</h2>
+<p>BQP describes a bounded-error quantum decision machine, not an arbitrary collection of powerful provers. IP instead permits a polynomial-time randomized classical verifier to exchange messages with an unbounded prover; completeness bounds acceptance on yes-inputs and soundness bounds it against every cheating strategy on no-inputs. Shamir proved IP = PSPACE (<a href="https://doi.org/10.1145/146585.146609">primary source</a>). MIP separates multiple provers who cannot communicate during the protocol; MIP = NEXP, where NEXP means nondeterministic exponential time, is a classical theorem (Babai, Fortnow and Lund, <a href="https://doi.org/10.1007/BF01200056">primary source</a>).</p>
+<p>MIP* allows the provers to share arbitrary finite-dimensional entanglement. A nonlocal game has a finite classical description, but its entangled value is a supremum over allowed strategies, with no fixed dimension bound supplied as input. Ji, Natarajan, Vidick, Wright and Yuen proved <a href="https://arxiv.org/abs/2001.04383">MIP* = RE</a>: the bounded-gap entangled interactive proof model characterizes RE, the recognizable languages. A recognizer must accept every member but can run forever on a nonmember (C20). In particular there is a computable construction of games whose entangled values are 1 in the halting case and at most 1/2 in the nonhalting case.</p>
+<p>The verifier does not find the optimal strategy or have an ordinary total algorithm for deciding this value gap. Its polynomial running time concerns verification, not the cost of constructing entanglement or implementing an optimal prover. Thus neither BQP = RE nor a classical SAT lower bound follows. C21 and C22 locate this result on the computability map.</p>
+<h2 id="exercises">Exercises</h2>
+<ol>
+<li>In the computational basis, what probabilities result from measuring <span class="arithmatex">\((|0\rangle+|1\rangle)/\sqrt2\)</span>? Why does one measurement not reveal both basis states?</li>
+<li>Compare <span class="arithmatex">\(N\)</span> and <span class="arithmatex">\(\sqrt N\)</span> for <span class="arithmatex">\(N=10^4,10^6,10^8\)</span>. State exactly which resource the two functions count.</li>
+<li>Substitute <span class="arithmatex">\(N=2^n\)</span> into <span class="arithmatex">\(\sqrt N\)</span>. Is the result polynomial in <span class="arithmatex">\(n\)</span>? Explain why this matters for brute-force SAT search.</li>
+<li>Give a precise decision-language formulation related to factoring, and explain why it is not identical to outputting a complete prime factorization.</li>
+<li>Diagnose the unsupported inference: “Factoring has a fast quantum algorithm, therefore NP-complete SAT has a fast quantum algorithm.”</li>
+<li>Explain why a plot of BQP and NP as two non-overlapping blobs would make an unjustified mathematical claim.</li>
+</ol>
+<h2 id="further-reading">Further reading</h2>
+<p>Ethan Bernstein and Umesh Vazirani, <em>Quantum Complexity Theory</em> (1997), <a href="https://doi.org/10.1137/S0097539796300921">DOI:10.1137/S0097539796300921</a>; Peter W. Shor, <em>Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms on a Quantum Computer</em> (1997), <a href="https://doi.org/10.1137/S0097539795293172">DOI:10.1137/S0097539795293172</a>; Lov K. Grover, <em>A Fast Quantum Mechanical Algorithm for Database Search</em> (1996), <a href="https://doi.org/10.1145/237814.237866">DOI:10.1145/237814.237866</a>; Bennett, Bernstein, Brassard, and Vazirani, <em>Strengths and Weaknesses of Quantum Computing</em> (1997), <a href="https://doi.org/10.1137/S0097539796300933">DOI:10.1137/S0097539796300933</a>. Oracle limitations are not unconditional separations of ordinary complexity classes.</p>
+<h2 id="map-update">Map update</h2>
+<p>The map acquires a <strong>machine-model coordinate</strong> as well as time, space, and answer type. A change of computational model can alter known upper bounds without resolving all relationships between major complexity classes.</p>
+<p>F15.1 shows asymptotic black-box query growth, not hardware benchmarks. It does not establish a class relation between NP and BQP.</p>
+<p><strong>Exit test.</strong> Explain why Grover's improvement remains exponential on a <span class="arithmatex">\(2^n\)</span>-sized search space, why factoring is an important quantum algorithmic success, and why neither result proves efficient quantum solutions to NP-complete problems.</p>
+<h2 id="read-onward">Read onward</h2>
+<p>Quantum interference is a specific computational mechanism, not a universal license to accelerate search. Chapter 16 examines a different source of acceleration: the dependency structure of operations.</p>
+<p><a href="../C16/">Continue to Chapter 16</a></p></div>
+            </div>
+        </div>
+
+        <footer class="col-md-12">
+            <hr>
+            <p>Documentation built with <a href="https://www.mkdocs.org/">MkDocs</a>.</p>
+        </footer>
+        <script src="../../js/bootstrap.bundle.min.js"></script>
+        <script>
+            var base_url = "../..",
+                shortcuts = {"help": 191, "next": 78, "previous": 80, "search": 83};
+        </script>
+        <script src="../../js/base.js"></script>
+        <script src="../../assets/mathjax-3.2.2-tex-mml-svg.js"></script>
+        <script src="../../search/main.js"></script>
+
+        <div class="modal" id="mkdocs_search_modal" tabindex="-1" role="dialog" aria-labelledby="searchModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="searchModalLabel">Search</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p>From here you can search these documents. Enter your search terms below.</p>
+                <form>
+                    <div class="form-group">
+                        <input type="search" class="form-control" placeholder="Search..." id="mkdocs-search-query" title="Type search term here">
+                    </div>
+                </form>
+                <div id="mkdocs-search-results" data-no-results-text="No results found"></div>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div><div class="modal" id="mkdocs_keyboard_modal" tabindex="-1" role="dialog" aria-labelledby="keyboardModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="keyboardModalLabel">Keyboard Shortcuts</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th style="width: 20%;">Keys</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="help shortcut"><kbd>?</kbd></td>
+                    <td>Open this help</td>
+                  </tr>
+                  <tr>
+                    <td class="next shortcut"><kbd>n</kbd></td>
+                    <td>Next page</td>
+                  </tr>
+                  <tr>
+                    <td class="prev shortcut"><kbd>p</kbd></td>
+                    <td>Previous page</td>
+                  </tr>
+                  <tr>
+                    <td class="search shortcut"><kbd>s</kbd></td>
+                    <td>Search</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div>
+
+    </body>
+</html>

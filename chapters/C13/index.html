@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        
+        
+        
+        <link rel="shortcut icon" href="../../img/favicon.ico">
+        <title>C13 — Counting Solutions: #P, the Permanent, and PP - Computational Difficulty Atlas</title>
+        <link href="../../css/bootstrap.min.css" rel="stylesheet">
+        <link href="../../css/fontawesome.min.css" rel="stylesheet">
+        <link href="../../css/brands.min.css" rel="stylesheet">
+        <link href="../../css/solid.min.css" rel="stylesheet">
+        <link href="../../css/v4-font-face.min.css" rel="stylesheet">
+        <link href="../../css/base.css" rel="stylesheet">
+        <link id="hljs-light" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" >
+        <link id="hljs-dark" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github-dark.min.css" disabled>
+        <link href="../../assets/keystone-review.css" rel="stylesheet">
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+        <script>hljs.highlightAll();</script> 
+    </head>
+
+    <body>
+        <div class="navbar fixed-top navbar-expand-lg navbar-dark bg-primary">
+            <div class="container">
+                <a class="navbar-brand" href="../..">Computational Difficulty Atlas</a>
+                <!-- Expander button -->
+                <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar-collapse" aria-controls="navbar-collapse" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- Expanded navigation -->
+                <div id="navbar-collapse" class="navbar-collapse collapse">
+                        <!-- Main navigation -->
+                        <ul class="nav navbar-nav">
+                            <li class="nav-item">
+                                <a href="../.." class="nav-link">A Mathematical Atlas of Computational Difficulty</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../solutions/" class="nav-link">Worked solutions to the transfer workshop</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../workshop/" class="nav-link">The transfer workshop</a>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle active" aria-current="page" role="button" data-bs-toggle="dropdown"  aria-expanded="false">Chapters</a>
+                                <ul class="dropdown-menu">
+                                    
+<li>
+    <a href="../C01/" class="dropdown-item">C01 — What Is a Computational Problem?</a>
+</li>
+                                    
+<li>
+    <a href="../C02/" class="dropdown-item">C02 — Algorithms, Cost Models, and Asymptotics</a>
+</li>
+                                    
+<li>
+    <a href="../C03/" class="dropdown-item">C03 — Efficient Computation and the Class P</a>
+</li>
+                                    
+<li>
+    <a href="../C04/" class="dropdown-item">C04 — Verification, Certificates, and NP</a>
+</li>
+                                    
+<li>
+    <a href="../C05/" class="dropdown-item">C05 — Reductions: Translating Problems, Transporting Difficulty</a>
+</li>
+                                    
+<li>
+    <a href="../C06/" class="dropdown-item">C06 — NP-Completeness: Finding the Hardest Verification Problems</a>
+</li>
+                                    
+<li>
+    <a href="../C07/" class="dropdown-item">C07 — coNP: When a Counterexample Is Easy to Check</a>
+</li>
+                                    
+<li>
+    <a href="../C08/" class="dropdown-item">C08 — P versus NP: The Boundary We Cannot Yet Draw</a>
+</li>
+                                    
+<li>
+    <a href="../C09/" class="dropdown-item">C09 — Quantifiers, Alternation, and the Polynomial Hierarchy</a>
+</li>
+                                    
+<li>
+    <a href="../C10/" class="dropdown-item">C10 — Space: How Much Must a Computation Remember?</a>
+</li>
+                                    
+<li>
+    <a href="../C11/" class="dropdown-item">C11 — Quantified Boolean Games and PSPACE-Completeness</a>
+</li>
+                                    
+<li>
+    <a href="../C12/" class="dropdown-item">C12 — Beyond Polynomial Time: Exponential Resources and Hierarchies</a>
+</li>
+                                    
+<li>
+    <a href="./" class="dropdown-item active" aria-current="page">C13 — Counting Solutions: #P, the Permanent, and PP</a>
+</li>
+                                    
+<li>
+    <a href="../C14/" class="dropdown-item">C14 — Randomness as a Computational Resource</a>
+</li>
+                                    
+<li>
+    <a href="../C15/" class="dropdown-item">C15 — Quantum Computation: What Changes When the Machine Changes?</a>
+</li>
+                                    
+<li>
+    <a href="../C16/" class="dropdown-item">C16 — Parallel Computation: Work, Depth, NC, and P-Completeness</a>
+</li>
+                                    
+<li>
+    <a href="../C17/" class="dropdown-item">C17 — Parameterized Complexity: Which Part of the Input Is Difficult?</a>
+</li>
+                                    
+<li>
+    <a href="../C18/" class="dropdown-item">C18 — Approximation: How Close Is Close Enough?</a>
+</li>
+                                    
+<li>
+    <a href="../C19/" class="dropdown-item">C19 — Average-Case Complexity: Difficulty Under Which Distribution?</a>
+</li>
+                                    
+<li>
+    <a href="../C20/" class="dropdown-item">C20 — Decidability: Where Computation Ends</a>
+</li>
+                                    
+<li>
+    <a href="../C21/" class="dropdown-item">C21 — Reductions Beyond Decidability</a>
+</li>
+                                    
+<li>
+    <a href="../C22/" class="dropdown-item">C22 — The Arithmetical Hierarchy: Layers of Unsolvability</a>
+</li>
+                                    
+<li>
+    <a href="../C23/" class="dropdown-item">C23 — The Atlas: A Multidimensional Map of Computational Difficulty</a>
+</li>
+                                </ul>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown"  aria-expanded="false">Figures</a>
+                                <ul class="dropdown-menu">
+                                    
+<li>
+    <a href="../../figures/F15_1_CAPTION/" class="dropdown-item">Figure F15.1 — Classical and quantum unstructured-search query scaling</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F23_1_CAPTION/" class="dropdown-item">F23.1 — Class containment</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F23_2_CAPTION/" class="dropdown-item">F23.2 — Reduction relations</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F23_3_CAPTION/" class="dropdown-item">F23.3 — Resource coordinates</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F23_4_CAPTION/" class="dropdown-item">F23.4 — Proved separations</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F23_5_CAPTION/" class="dropdown-item">F23.5 — Open relationships</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F23_6_CAPTION/" class="dropdown-item">F23.6 — Practical solvability</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F23_7_CAPTION/" class="dropdown-item">F23.7 — Computability and verification</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F2_1_CAPTION/" class="dropdown-item">F2.1 — A reduction is an executable translation</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F3_1_CAPTION/" class="dropdown-item">Figure F3.1 — One setting, several computational problems</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F3_2_CAPTION/" class="dropdown-item">F3.2 — Certificates and deterministic verification</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F4_3_CAPTION/" class="dropdown-item">F4.3 — A midpoint makes reachability recursive</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F6_2_CAPTION/" class="dropdown-item">F6.2 — Diagonal contradiction for the universal halting decider</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP02_CAPTION/" class="dropdown-item">FP02 — Growth in abstract steps</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP03_CAPTION/" class="dropdown-item">FP03 — Reachability by breadth-first layers</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP06_CAPTION/" class="dropdown-item">FP06 — A clause-occurrence clique witness</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP07_CAPTION/" class="dropdown-item">FP07 — Witnesses for SAT and non-tautology</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP08_CAPTION/" class="dropdown-item">FP08 — A conditional search algorithm</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP09_CAPTION/" class="dropdown-item">FP09 — Quantifier order and dependency</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP10_CAPTION/" class="dropdown-item">FP10 — A midpoint proof for one reachable pair</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP11_CAPTION/" class="dropdown-item">FP11 — Winning responses in a quantified game</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP12_CAPTION/" class="dropdown-item">FP12 — An exponential execution with small space</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP13_CAPTION/" class="dropdown-item">FP13 — Existence, counting and majority</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP14_CAPTION/" class="dropdown-item">FP14 — Randomness and one-sided errors</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP15_CAPTION/" class="dropdown-item">FP15 — Order six exposes factors of 21</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP16_CAPTION/" class="dropdown-item">FP16 — Same parity, different dependency depth</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP17_CAPTION/" class="dropdown-item">FP17 — One edge forces a complete search branch</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP18T_CAPTION/" class="dropdown-item">FP18T — A shortcut needs the triangle inequality</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP18_CAPTION/" class="dropdown-item">FP18 — Same graph, two maximal matchings</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP19_CAPTION/" class="dropdown-item">FP19 — One graph, different probability weights</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP21_CAPTION/" class="dropdown-item">FP21 — Computable translators versus oracle access</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP22_CAPTION/" class="dropdown-item">FP22 — Bounded and unbounded quantifiers</a>
+</li>
+                                </ul>
+                            </li>
+                        </ul>
+
+                    <ul class="nav navbar-nav ms-md-auto">
+                        <li class="nav-item">
+                            <a href="#" class="nav-link" data-bs-toggle="modal" data-bs-target="#mkdocs_search_modal">
+                                <i class="fa fa-search"></i> Search
+                            </a>
+                        </li>
+                            <li class="nav-item">
+                                <a rel="prev" href="../C12/" class="nav-link">
+                                    <i class="fa fa-arrow-left"></i> Previous
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a rel="next" href="../C14/" class="nav-link">
+                                    Next <i class="fa fa-arrow-right"></i>
+                                </a>
+                            </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="row">
+                    <div class="col-md-3"><div class="navbar-expand-md bs-sidebar hidden-print affix" role="complementary">
+    <div class="navbar-header">
+        <button type="button" class="navbar-toggler collapsed" data-bs-toggle="collapse" data-bs-target="#toc-collapse" title="Table of Contents">
+            <span class="fa fa-angle-down"></span>
+        </button>
+    </div>
+
+    
+    <div id="toc-collapse" class="navbar-collapse collapse card bg-body-tertiary">
+        <ul class="nav flex-column">
+            
+            <li class="nav-item" data-bs-level="1"><a href="#c13-counting-solutions-p-the-permanent-and-pp" class="nav-link">C13 — Counting Solutions: #P, the Permanent, and PP</a>
+              <ul class="nav flex-column">
+            <li class="nav-item" data-bs-level="2"><a href="#question-is-it-harder-to-count-answers-than-to-find-out-whether-any-exist" class="nav-link">Question: is it harder to count answers than to find out whether any exist?</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#section-1-count-carefully-which-variables-are-being-assigned" class="nav-link">Section 1 — Count carefully: which variables are being assigned?</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#section-2-definition-of-p" class="nav-link">Section 2 — Definition of #P</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#section-3-why-reduction-types-matter-more-for-counting" class="nav-link">Section 3 — Why reduction types matter more for counting</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#section-4-a-surprising-example-perfect-matchings" class="nav-link">Section 4 — A surprising example: perfect matchings</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#section-5-why-pp-is-a-decision-class" class="nav-link">Section 5 — Why PP is a decision class</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#section-6-np-lies-in-pp-a-constructive-proof" class="nav-link">Section 6 — NP lies in PP: a constructive proof</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#section-7-counting-and-threshold-questions-are-different" class="nav-link">Section 7 — Counting and threshold questions are different</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#section-8-what-counting-complexity-revealsand-what-it-does-not" class="nav-link">Section 8 — What counting complexity reveals—and what it does not</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#section-9-common-errors" class="nav-link">Section 9 — Common errors</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#exercises" class="nav-link">Exercises</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#map-update" class="nav-link">Map update</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#read-onward" class="nav-link">Read onward</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+              </ul>
+            </li>
+        </ul>
+    </div>
+</div></div>
+                    <div class="col-md-9" role="main">
+
+<h1 id="c13-counting-solutions-p-the-permanent-and-pp">C13 — Counting Solutions: #P, the Permanent, and PP</h1>
+<p><strong>Prerequisites:</strong> C01 (decision, search and counting formulations), C03–C06 (P, NP, reductions and SAT), and C10 (polynomial space).\
+<strong>Next:</strong> C14 — randomized computation.</p>
+<h2 id="question-is-it-harder-to-count-answers-than-to-find-out-whether-any-exist">Question: is it harder to count answers than to find out whether any exist?</h2>
+<p>A satisfying assignment is evidence that a Boolean formula is satisfiable. If all we want to know is whether <strong>at least one</strong> assignment exists, one witness is enough. But suppose the task is to determine <strong>exactly how many</strong> assignments satisfy the formula.</p>
+<p>For the formula</p>
+<div class="arithmatex">\[
+\varphi=(a\lor b)
+\]</div>
+<p>over the explicitly specified variables <span class="arithmatex">\(\{a,b\}\)</span>, three assignments satisfy it: <span class="arithmatex">\((0,1)\)</span>, <span class="arithmatex">\((1,0)\)</span> and <span class="arithmatex">\((1,1)\)</span>. The decision answer is one bit, YES; the counting answer is the integer <span class="arithmatex">\(3\)</span>.</p>
+<p>This chapter introduces a complexity class of functions, <strong>#P</strong>, and a related class of decision languages, <strong>PP</strong>. It also shows a striking phenomenon: deciding whether a bipartite graph has a perfect matching is polynomial-time solvable, while counting every perfect matching is #P-complete.</p>
+<p>The two formulations require different output contracts and cannot be conflated.</p>
+<h2 id="section-1-count-carefully-which-variables-are-being-assigned">Section 1 — Count carefully: which variables are being assigned?</h2>
+<p>For a Boolean formula <span class="arithmatex">\(\varphi\)</span> with a declared variable set <span class="arithmatex">\(V\)</span> listed explicitly in the input and containing every variable in the formula, possibly with unused variables, let</p>
+<div class="arithmatex">\[
+\#SAT(\varphi,V)=
+\left|\left\{\alpha:V\to\{0,1\}:\varphi(\alpha)=1\right\}\right|.
+\]</div>
+<p>Every variable's possible value counts, including variables in <span class="arithmatex">\(V\)</span> that do not appear in the formula. If the variable set is defined to be exactly the set of variables appearing in <span class="arithmatex">\(\varphi\)</span>, that becomes part of the input convention.</p>
+<p><strong>Worked example.</strong> Over <span class="arithmatex">\(\{a,b\}\)</span>, <span class="arithmatex">\(\varphi=a\lor b\)</span> has count <span class="arithmatex">\(3\)</span>, but over <span class="arithmatex">\(\{a,b,c\}\)</span> it has count <span class="arithmatex">\(6\)</span>: the unused variable <span class="arithmatex">\(c\)</span> has two choices for each satisfying pair. A reduction that adds unused variables can therefore preserve satisfiability <strong>without</strong> preserving the exact number of solutions.</p>
+<p>For an unsatisfiable formula the count is zero. The decision predicate is simply</p>
+<div class="arithmatex">\[
+SAT(\varphi,V)=\mathrm{YES}
+\quad\Longleftrightarrow\quad
+\#SAT(\varphi,V)&gt;0.
+\]</div>
+<p><strong>Important:</strong> outputting the count in binary may require up to <span class="arithmatex">\(|V|+1\)</span> bits because it is at most <span class="arithmatex">\(2^{|V|}\)</span>. The large <em>value</em> of the answer does not by itself force an exponentially long output. Any lower-bound argument must concern the computation, not the number of printed digits alone.</p>
+<h2 id="section-2-definition-of-p">Section 2 — Definition of #P</h2>
+<p>A nondeterministic polynomial-time machine branches over finitely many binary choices, then accepts or rejects. For a fixed input <span class="arithmatex">\(x\)</span>, let <span class="arithmatex">\(\#\mathrm{acc}_M(x)\)</span> be the number of accepting computation <strong>paths</strong> of <span class="arithmatex">\(M\)</span>.</p>
+<p><strong>Definition.</strong> A function <span class="arithmatex">\(f:\{0,1\}^*\to\mathbb N\)</span> belongs to #P if there is a nondeterministic polynomial-time machine <span class="arithmatex">\(M\)</span> for which</p>
+<div class="arithmatex">\[
+f(x)=\#\mathrm{acc}_M(x)
+\]</div>
+<p>on every input <span class="arithmatex">\(x\)</span>. A malformed encoding can yield zero accepting paths, provided that convention is part of the total function.</p>
+<p>Equivalently, #P consists of functions counting polynomial-length witnesses satisfying a polynomial-time decidable predicate:</p>
+<div class="arithmatex">\[
+f(x)=
+\bigl|\{w\in\{0,1\}^{p(|x|)}:R(x,w)=1\}\bigr|
+\]</div>
+<p>for some fixed polynomial <span class="arithmatex">\(p\)</span> and appropriate efficient predicate <span class="arithmatex">\(R\)</span>. Witness lengths of "at most" polynomial can be represented at one fixed padded length with unambiguous encoding, so we do not inadvertently count the same witness many times.</p>
+<p>Here the <strong>output is a natural number</strong>, not a yes/no response. Therefore <strong>#P is not a subclass of NP</strong> in the ordinary sense: NP is a class of decision languages, whereas #P is a class of numerical functions. Statements comparing them must first specify a conversion, such as a positive-count decision language or an oracle.</p>
+<p>For a formula with <span class="arithmatex">\(m\)</span> variables, guessing one assignment and accepting precisely when it satisfies the formula yields one accepting path per satisfying assignment. Thus #SAT is in #P.</p>
+<h2 id="section-3-why-reduction-types-matter-more-for-counting">Section 3 — Why reduction types matter more for counting</h2>
+<p>C05 introduced polynomial-time many-one reductions preserving yes/no answers. Those are appropriate for NP-completeness but do <strong>not</strong> automatically preserve how many witnesses exist.</p>
+<p>A <strong>parsimonious reduction</strong> from counting problem <span class="arithmatex">\(f\)</span> to counting problem <span class="arithmatex">\(g\)</span> is a polynomial-time input transformation <span class="arithmatex">\(h\)</span> satisfying</p>
+<div class="arithmatex">\[
+f(x)=g(h(x))
+\]</div>
+<p>for every input <span class="arithmatex">\(x\)</span>. No factor is lost, no witnesses are duplicated, and none are silently discarded.</p>
+<p>Other counting reductions permit polynomial-time postprocessing or oracle calls; different #P-completeness statements may use different reduction notions. A published completeness result must say which is used. In this chapter, "parsimonious" will always mean literal preservation of the entire count.</p>
+<p><strong>Toy warning.</strong> Adding an unconstrained Boolean variable to a formula preserves whether it is satisfiable, but doubles the number of satisfying assignments. This is a valid decision reduction and <strong>not</strong> parsimonious for counting.</p>
+<p>A parsimonious Cook–Levin construction first describes each accepting computation by a <em>canonical</em> polynomial-length witness (padding must not duplicate paths). It then expresses a deterministic verifier as a Boolean circuit. Introducing a Boolean variable for each internal gate, and enforcing <strong>both directions</strong> of every gate equivalence, forces a <em>unique</em> value for every auxiliary variable once the original witness bits are fixed. A witness producing acceptance extends to exactly one satisfying assignment; a nonaccepting witness has no satisfying extension. Merely requiring equisatisfiability, or leaving gate variables unconstrained, is insufficient.</p>
+<p><strong>Classical theorem (imported):</strong> #SAT is #P-complete under parsimonious polynomial-time reductions with the declared input-variable and witness conventions above. This is the counting-preserving Cook–Levin construction, not a conclusion from the toy example. <strong>Source:</strong> Valiant, <a href="https://doi.org/10.1016/0304-3975(79)90044-6"><em>The Complexity of Computing the Permanent</em></a> (1979), Lemma 3.2 (a polynomial-time map from an NP machine and input to a 3-CNF formula having exactly as many satisfying assignments as accepting computations); see also the <a href="https://people.seas.harvard.edu/~salil/cs221/fall02/scribenotes/nov20.pdf">Harvard CS221 counting-complexity lecture notes</a>, Theorem 4, for the uniqueness-of-extension explanation. The chapter imports these source theorems; it does not reproduce their complete reductions.</p>
+<h2 id="section-4-a-surprising-example-perfect-matchings">Section 4 — A surprising example: perfect matchings</h2>
+<p>A <em>perfect matching</em> in a bipartite graph is a collection of disjoint edges covering every vertex exactly once. Given a bipartite graph with the two sides of equal size, determining <strong>whether one exists</strong> can be done in polynomial time with matching algorithms.</p>
+<p>But <strong>counting</strong> all perfect matchings has a more difficult classification.</p>
+<p>For a <em>simple</em> bipartite graph with two explicitly ordered parts, each containing <span class="arithmatex">\(m\)</span> vertices, the input is a square <span class="arithmatex">\(m\times m\)</span> matrix <span class="arithmatex">\(A=(a_{ij})\)</span> whose entries are exactly <span class="arithmatex">\(0\)</span> or <span class="arithmatex">\(1\)</span>. Row <span class="arithmatex">\(i\)</span> corresponds to one left vertex and column <span class="arithmatex">\(j\)</span> to one right vertex; entry <span class="arithmatex">\(a_{ij}=1\)</span> exactly when that edge is present. The total-input counting convention used here assigns count <span class="arithmatex">\(0\)</span> to malformed encodings (non-square matrices, entries outside <span class="arithmatex">\(\{0,1\}\)</span>, or inconsistent side sizes), while the permanent formula below applies to valid square matrices only. Each perfect matching then corresponds to a permutation <span class="arithmatex">\(\sigma\)</span> assigning one right-side vertex to every left-side vertex while respecting the edges.</p>
+<p>The number of perfect matchings is the <strong>permanent</strong>:</p>
+<div class="arithmatex">\[
+\operatorname{perm}(A)=
+\sum_{\sigma\in S_m}
+\prod_{i=1}^m a_{i,\sigma(i)}.
+\]</div>
+<p>Unlike the determinant, the permanent has <strong>no alternating permutation signs</strong>. Thus ordinary Gaussian elimination for determinants is not a direct polynomial-time algorithm for computing the permanent.</p>
+<p><strong>Worked matrix.</strong></p>
+<div class="arithmatex">\[
+A=
+\begin{pmatrix}
+1&amp;1&amp;0\\
+1&amp;1&amp;1\\
+0&amp;1&amp;1
+\end{pmatrix}.
+\]</div>
+<p>The permitted perfect matchings, in row-to-column permutation notation, are <span class="arithmatex">\((1,2,3)\)</span>, <span class="arithmatex">\((1,3,2)\)</span>, and <span class="arithmatex">\((2,1,3)\)</span>, for a permanent of <span class="arithmatex">\(3\)</span>. The determinant of this particular matrix is <span class="arithmatex">\(-1\)</span>, illustrating why the two numerical tasks cannot simply be substituted for one another.</p>
+<p><strong>Classical theorem (Valiant, imported).</strong> Computing the permanent of a <em>square</em> <span class="arithmatex">\(0\)</span>–<span class="arithmatex">\(1\)</span> matrix is #P-complete under polynomial-time <strong>Turing (oracle) counting reductions</strong>. In particular, an algorithm computing permanents can be used to recover general #P counts in polynomial time when treated as an oracle; this statement does <strong>not</strong> assert a parsimonious many-one reduction from #SAT to <span class="arithmatex">\(0\)</span>–<span class="arithmatex">\(1\)</span> permanent. It follows that merely finding a perfect matching and counting all perfect matchings have sharply different known classifications, even though neither observation by itself proves an unconditional separation between their polynomial-time solvabilities.</p>
+<p><strong>Source:</strong> Leslie G. Valiant, <em>The Complexity of Computing the Permanent</em>, <em>Theoretical Computer Science</em> 8 (1979), 189–201, <a href="https://doi.org/10.1016/0304-3975(79)90044-6">DOI:10.1016/0304-3975(79)90044-6</a>. Valiant's reduction uses algebraic/arithmetic identities; the three-by-three example proves only a small exact count, <strong>not</strong> #P-hardness of the general input problem.</p>
+<h2 id="section-5-why-pp-is-a-decision-class">Section 5 — Why PP is a decision class</h2>
+<p>A different question asks whether a majority of randomly chosen computation paths accept.</p>
+<p><strong>Definition.</strong> A language belongs to PP if a polynomial-time probabilistic Turing machine with a fixed polynomial number of uniformly random bits accepts each yes-input with probability <strong>strictly greater than</strong> <span class="arithmatex">\(1/2\)</span>, and accepts each no-input with probability <strong>at most</strong> <span class="arithmatex">\(1/2\)</span>.</p>
+<p>Equivalently, some nondeterministic polynomial-time machine's accepting paths form a strict majority of its equally many total computation paths. The strict inequality is essential: an exact tie is a NO outcome under this convention.</p>
+<p>This is a class of <strong>decision languages</strong>, unlike #P. PP's majority threshold is <strong>not</strong> the bounded-error gap defining BPP. A PP yes-instance could have acceptance probability <span class="arithmatex">\(1/2+2^{-p(n)}\)</span>, and a no-instance might be exactly <span class="arithmatex">\(1/2\)</span>. Repeated sampling need not distinguish those cases in polynomial time.</p>
+<p><strong>Tiny example.</strong> A machine using three random bits has eight equally likely paths. Four accepting paths do not make a PP yes-instance; five do.</p>
+<h2 id="section-6-np-lies-in-pp-a-constructive-proof">Section 6 — NP lies in PP: a constructive proof</h2>
+<p><strong>Theorem.</strong> <span class="arithmatex">\(NP\subseteq PP\)</span>.</p>
+<p><strong>Proof.</strong> Let <span class="arithmatex">\(L\)</span> be decided by a nondeterministic polynomial-time machine <span class="arithmatex">\(M\)</span> whose computation branches can be padded to exactly <span class="arithmatex">\(2^{p(n)}\)</span> equally weighted paths for some polynomial <span class="arithmatex">\(p\)</span>. The input belongs to <span class="arithmatex">\(L\)</span> precisely when at least one of these paths accepts.</p>
+<p>Construct a probabilistic polynomial-time machine <span class="arithmatex">\(N\)</span>. It samples one extra fair bit <span class="arithmatex">\(b\)</span>, then samples <span class="arithmatex">\(p(n)\)</span> additional fair bits.</p>
+<ul>
+<li>If <span class="arithmatex">\(b=0\)</span>, it accepts regardless of the remaining bits.</li>
+<li>If <span class="arithmatex">\(b=1\)</span>, it uses the remaining bits to specify one of <span class="arithmatex">\(M\)</span>'s paths and accepts exactly when <span class="arithmatex">\(M\)</span> does.</li>
+</ul>
+<p>There are <span class="arithmatex">\(2^{p(n)+1}\)</span> equally weighted random choices. If <span class="arithmatex">\(a(x)\)</span> of <span class="arithmatex">\(M\)</span>'s original paths accept, then exactly</p>
+<div class="arithmatex">\[
+2^{p(n)}+a(x)
+\]</div>
+<p>paths of <span class="arithmatex">\(N\)</span> accept. Therefore <span class="arithmatex">\(N\)</span> accepts with probability greater than <span class="arithmatex">\(1/2\)</span> exactly when <span class="arithmatex">\(a(x)&gt;0\)</span>, that is, exactly when <span class="arithmatex">\(x\in L\)</span>. All simulations and random-bit generation take polynomial time. <span class="arithmatex">\(\square\)</span></p>
+<p>The construction is a rigorous inclusion proof. It does <strong>not</strong> show that SAT belongs to BPP or that PP can be solved deterministically in polynomial time.</p>
+<h2 id="section-7-counting-and-threshold-questions-are-different">Section 7 — Counting and threshold questions are different</h2>
+<p>For #SAT, we want an exact integer; for SAT, we ask whether that integer is positive; for a majority version, we compare it with an explicitly specified threshold, often half the assignments.</p>
+<p>Given a formula on <span class="arithmatex">\(m\)</span> variables, the majority predicate</p>
+<div class="arithmatex">\[
+\#SAT(\varphi)&gt;2^{m-1}
+\]</div>
+<p>is a representative PP-type decision problem under the appropriate exact encoding and reduction conventions.</p>
+<p>Although counting is conceptually richer than existence, one must not assert an unconditional separation between the <strong>function</strong> class FP (polynomial-time computable numerical functions) and #P without acknowledging its connection to unresolved complexity questions. Proving #SAT outside FP would settle a difficult class separation.</p>
+<p>Likewise, PP and PSPACE are both decision classes. Known upper bounds include</p>
+<div class="arithmatex">\[
+NP\subseteq PP\subseteq PSPACE.
+\]</div>
+<p>The second inclusion follows because polynomially many random bits give at most exponentially many paths; one can enumerate and count their acceptances using polynomial working space and a polynomial-length binary counter, even though it may take exponential time. These containments are not asserted strict.</p>
+<h2 id="section-8-what-counting-complexity-revealsand-what-it-does-not">Section 8 — What counting complexity reveals—and what it does not</h2>
+<p>Counting tasks can be central in reliability, combinatorics, probabilistic inference and statistical mechanics. In those applications, the exact number of configurations matters even when mere existence is easy to determine.</p>
+<p>However, a problem being #P-complete under a standard reduction does not imply every instance is hard, or that no useful approximations or randomized estimators exist. Those are separate algorithmic promises with their own error and distributional requirements.</p>
+<p>The larger Atlas will distinguish exact counting from approximate counting, worst-case hardness from average-case inference, and decision thresholds from numerical output. The mere presence of a probability in a problem statement does not automatically place it in BPP.</p>
+<h2 id="section-9-common-errors">Section 9 — Common errors</h2>
+<ul>
+<li><strong>“#P is NP with a hashtag.”</strong> #P consists of numerical functions; NP consists of languages.</li>
+<li><strong>“One solution implies the answer is 1.”</strong> Existence gives no information about how many other solutions exist.</li>
+<li><strong>“A SAT-preserving reduction preserves #SAT.”</strong> Not without a parsimonious or suitably adjusted counting construction.</li>
+<li><strong>“Counting the permanent is as easy as taking a determinant.”</strong> The signs make them different functions.</li>
+<li><strong>“PP means polynomial probability or bounded-error computation.”</strong> PP uses a strict <em>majority</em> threshold, possibly with an exponentially tiny gap.</li>
+<li><strong>“The complete counting problem is unconditionally outside FP.”</strong> No such separation is established by a completeness theorem alone.</li>
+<li><strong>“NP ⊆ PP ⊆ PSPACE must be strict.”</strong> The containments are known; those particular strictness claims are not.</li>
+</ul>
+<h2 id="exercises">Exercises</h2>
+<ol>
+<li>List the four assignments to <span class="arithmatex">\(a,b\)</span> and confirm <span class="arithmatex">\(\#SAT(a\lor b,\{a,b\})=3\)</span>.</li>
+<li>Add an unused variable <span class="arithmatex">\(c\)</span> and explain why the count doubles without changing the decision answer.</li>
+<li>Enumerate all six permutations of the displayed <span class="arithmatex">\(3\times3\)</span> matrix and verify its permanent is <span class="arithmatex">\(3\)</span> while the determinant is <span class="arithmatex">\(-1\)</span>.</li>
+<li>State precisely how a parsimonious reduction differs from a polynomial-time decision many-one reduction.</li>
+<li>Explain why evaluating a known assignment efficiently proves #SAT lies in #P, but does not alone prove #P-hardness.</li>
+<li>For a PP machine with eight equally likely paths, which accepting counts give a YES outcome?</li>
+<li>Reproduce the proof of <span class="arithmatex">\(NP\subseteq PP\)</span>, including the exact baseline accepting-path count.</li>
+<li>Explain in a few sentences why <span class="arithmatex">\(PP\subseteq PSPACE\)</span> and why the enumeration argument is not polynomial-time.</li>
+<li>Does the existence of a polynomial-time bipartite perfect-matching <em>decision</em> algorithm contradict Valiant's #P-completeness result? Why not?</li>
+</ol>
+<h2 id="map-update">Map update</h2>
+<p>The Atlas acquires a <strong>counting axis</strong>. The class #P measures numbers of accepting witnesses rather than yes/no languages. Exact #SAT and the permanent exemplify hard counting functions; the yes/no SAT or perfect-matching decision contracts are different mathematical objects. PP returns to a decision question by testing a strict majority of accepting paths, and its inclusion <span class="arithmatex">\(NP\subseteq PP\subseteq PSPACE\)</span> is proved without claiming the inclusions are strict.</p>
+<p><img alt="The formula a or b has three satisfying assignments out of four. The chapter's bipartite matrix has exactly three perfect matchings, whereas its determinant is negative one." src="../../figures/generated/FP13.svg" /></p>
+<p><em>Figure FP13.</em> <a href="../../figures/FP13_CAPTION/">Caption and source scope</a>.</p>
+<p><strong>Exit test:</strong> Give the function-valued definition of #P, prove NP⊆PP with the extra fair-bit construction, and explain why a polynomial-time existence algorithm for perfect matchings does not solve their exact counting problem.</p>
+<h2 id="read-onward">Read onward</h2>
+<p>A satisfying assignment was a certificate in Chapter 4. Counting all such assignments changes a decision task into a function task; Chapter 14 returns to decision and studies the probability of a correct answer.</p>
+<p><a href="../C14/">Continue to Chapter 14</a></p></div>
+            </div>
+        </div>
+
+        <footer class="col-md-12">
+            <hr>
+            <p>Documentation built with <a href="https://www.mkdocs.org/">MkDocs</a>.</p>
+        </footer>
+        <script src="../../js/bootstrap.bundle.min.js"></script>
+        <script>
+            var base_url = "../..",
+                shortcuts = {"help": 191, "next": 78, "previous": 80, "search": 83};
+        </script>
+        <script src="../../js/base.js"></script>
+        <script src="../../assets/mathjax-3.2.2-tex-mml-svg.js"></script>
+        <script src="../../search/main.js"></script>
+
+        <div class="modal" id="mkdocs_search_modal" tabindex="-1" role="dialog" aria-labelledby="searchModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="searchModalLabel">Search</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p>From here you can search these documents. Enter your search terms below.</p>
+                <form>
+                    <div class="form-group">
+                        <input type="search" class="form-control" placeholder="Search..." id="mkdocs-search-query" title="Type search term here">
+                    </div>
+                </form>
+                <div id="mkdocs-search-results" data-no-results-text="No results found"></div>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div><div class="modal" id="mkdocs_keyboard_modal" tabindex="-1" role="dialog" aria-labelledby="keyboardModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="keyboardModalLabel">Keyboard Shortcuts</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th style="width: 20%;">Keys</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="help shortcut"><kbd>?</kbd></td>
+                    <td>Open this help</td>
+                  </tr>
+                  <tr>
+                    <td class="next shortcut"><kbd>n</kbd></td>
+                    <td>Next page</td>
+                  </tr>
+                  <tr>
+                    <td class="prev shortcut"><kbd>p</kbd></td>
+                    <td>Previous page</td>
+                  </tr>
+                  <tr>
+                    <td class="search shortcut"><kbd>s</kbd></td>
+                    <td>Search</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div>
+
+    </body>
+</html>

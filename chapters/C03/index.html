@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        
+        
+        
+        <link rel="shortcut icon" href="../../img/favicon.ico">
+        <title>C03 — Efficient Computation and the Class P - Computational Difficulty Atlas</title>
+        <link href="../../css/bootstrap.min.css" rel="stylesheet">
+        <link href="../../css/fontawesome.min.css" rel="stylesheet">
+        <link href="../../css/brands.min.css" rel="stylesheet">
+        <link href="../../css/solid.min.css" rel="stylesheet">
+        <link href="../../css/v4-font-face.min.css" rel="stylesheet">
+        <link href="../../css/base.css" rel="stylesheet">
+        <link id="hljs-light" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" >
+        <link id="hljs-dark" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github-dark.min.css" disabled>
+        <link href="../../assets/keystone-review.css" rel="stylesheet">
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+        <script>hljs.highlightAll();</script> 
+    </head>
+
+    <body>
+        <div class="navbar fixed-top navbar-expand-lg navbar-dark bg-primary">
+            <div class="container">
+                <a class="navbar-brand" href="../..">Computational Difficulty Atlas</a>
+                <!-- Expander button -->
+                <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar-collapse" aria-controls="navbar-collapse" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- Expanded navigation -->
+                <div id="navbar-collapse" class="navbar-collapse collapse">
+                        <!-- Main navigation -->
+                        <ul class="nav navbar-nav">
+                            <li class="nav-item">
+                                <a href="../.." class="nav-link">A Mathematical Atlas of Computational Difficulty</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../solutions/" class="nav-link">Worked solutions to the transfer workshop</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../workshop/" class="nav-link">The transfer workshop</a>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle active" aria-current="page" role="button" data-bs-toggle="dropdown"  aria-expanded="false">Chapters</a>
+                                <ul class="dropdown-menu">
+                                    
+<li>
+    <a href="../C01/" class="dropdown-item">C01 — What Is a Computational Problem?</a>
+</li>
+                                    
+<li>
+    <a href="../C02/" class="dropdown-item">C02 — Algorithms, Cost Models, and Asymptotics</a>
+</li>
+                                    
+<li>
+    <a href="./" class="dropdown-item active" aria-current="page">C03 — Efficient Computation and the Class P</a>
+</li>
+                                    
+<li>
+    <a href="../C04/" class="dropdown-item">C04 — Verification, Certificates, and NP</a>
+</li>
+                                    
+<li>
+    <a href="../C05/" class="dropdown-item">C05 — Reductions: Translating Problems, Transporting Difficulty</a>
+</li>
+                                    
+<li>
+    <a href="../C06/" class="dropdown-item">C06 — NP-Completeness: Finding the Hardest Verification Problems</a>
+</li>
+                                    
+<li>
+    <a href="../C07/" class="dropdown-item">C07 — coNP: When a Counterexample Is Easy to Check</a>
+</li>
+                                    
+<li>
+    <a href="../C08/" class="dropdown-item">C08 — P versus NP: The Boundary We Cannot Yet Draw</a>
+</li>
+                                    
+<li>
+    <a href="../C09/" class="dropdown-item">C09 — Quantifiers, Alternation, and the Polynomial Hierarchy</a>
+</li>
+                                    
+<li>
+    <a href="../C10/" class="dropdown-item">C10 — Space: How Much Must a Computation Remember?</a>
+</li>
+                                    
+<li>
+    <a href="../C11/" class="dropdown-item">C11 — Quantified Boolean Games and PSPACE-Completeness</a>
+</li>
+                                    
+<li>
+    <a href="../C12/" class="dropdown-item">C12 — Beyond Polynomial Time: Exponential Resources and Hierarchies</a>
+</li>
+                                    
+<li>
+    <a href="../C13/" class="dropdown-item">C13 — Counting Solutions: #P, the Permanent, and PP</a>
+</li>
+                                    
+<li>
+    <a href="../C14/" class="dropdown-item">C14 — Randomness as a Computational Resource</a>
+</li>
+                                    
+<li>
+    <a href="../C15/" class="dropdown-item">C15 — Quantum Computation: What Changes When the Machine Changes?</a>
+</li>
+                                    
+<li>
+    <a href="../C16/" class="dropdown-item">C16 — Parallel Computation: Work, Depth, NC, and P-Completeness</a>
+</li>
+                                    
+<li>
+    <a href="../C17/" class="dropdown-item">C17 — Parameterized Complexity: Which Part of the Input Is Difficult?</a>
+</li>
+                                    
+<li>
+    <a href="../C18/" class="dropdown-item">C18 — Approximation: How Close Is Close Enough?</a>
+</li>
+                                    
+<li>
+    <a href="../C19/" class="dropdown-item">C19 — Average-Case Complexity: Difficulty Under Which Distribution?</a>
+</li>
+                                    
+<li>
+    <a href="../C20/" class="dropdown-item">C20 — Decidability: Where Computation Ends</a>
+</li>
+                                    
+<li>
+    <a href="../C21/" class="dropdown-item">C21 — Reductions Beyond Decidability</a>
+</li>
+                                    
+<li>
+    <a href="../C22/" class="dropdown-item">C22 — The Arithmetical Hierarchy: Layers of Unsolvability</a>
+</li>
+                                    
+<li>
+    <a href="../C23/" class="dropdown-item">C23 — The Atlas: A Multidimensional Map of Computational Difficulty</a>
+</li>
+                                </ul>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown"  aria-expanded="false">Figures</a>
+                                <ul class="dropdown-menu">
+                                    
+<li>
+    <a href="../../figures/F15_1_CAPTION/" class="dropdown-item">Figure F15.1 — Classical and quantum unstructured-search query scaling</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F23_1_CAPTION/" class="dropdown-item">F23.1 — Class containment</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F23_2_CAPTION/" class="dropdown-item">F23.2 — Reduction relations</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F23_3_CAPTION/" class="dropdown-item">F23.3 — Resource coordinates</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F23_4_CAPTION/" class="dropdown-item">F23.4 — Proved separations</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F23_5_CAPTION/" class="dropdown-item">F23.5 — Open relationships</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F23_6_CAPTION/" class="dropdown-item">F23.6 — Practical solvability</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F23_7_CAPTION/" class="dropdown-item">F23.7 — Computability and verification</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F2_1_CAPTION/" class="dropdown-item">F2.1 — A reduction is an executable translation</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F3_1_CAPTION/" class="dropdown-item">Figure F3.1 — One setting, several computational problems</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F3_2_CAPTION/" class="dropdown-item">F3.2 — Certificates and deterministic verification</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F4_3_CAPTION/" class="dropdown-item">F4.3 — A midpoint makes reachability recursive</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F6_2_CAPTION/" class="dropdown-item">F6.2 — Diagonal contradiction for the universal halting decider</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP02_CAPTION/" class="dropdown-item">FP02 — Growth in abstract steps</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP03_CAPTION/" class="dropdown-item">FP03 — Reachability by breadth-first layers</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP06_CAPTION/" class="dropdown-item">FP06 — A clause-occurrence clique witness</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP07_CAPTION/" class="dropdown-item">FP07 — Witnesses for SAT and non-tautology</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP08_CAPTION/" class="dropdown-item">FP08 — A conditional search algorithm</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP09_CAPTION/" class="dropdown-item">FP09 — Quantifier order and dependency</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP10_CAPTION/" class="dropdown-item">FP10 — A midpoint proof for one reachable pair</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP11_CAPTION/" class="dropdown-item">FP11 — Winning responses in a quantified game</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP12_CAPTION/" class="dropdown-item">FP12 — An exponential execution with small space</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP13_CAPTION/" class="dropdown-item">FP13 — Existence, counting and majority</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP14_CAPTION/" class="dropdown-item">FP14 — Randomness and one-sided errors</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP15_CAPTION/" class="dropdown-item">FP15 — Order six exposes factors of 21</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP16_CAPTION/" class="dropdown-item">FP16 — Same parity, different dependency depth</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP17_CAPTION/" class="dropdown-item">FP17 — One edge forces a complete search branch</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP18T_CAPTION/" class="dropdown-item">FP18T — A shortcut needs the triangle inequality</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP18_CAPTION/" class="dropdown-item">FP18 — Same graph, two maximal matchings</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP19_CAPTION/" class="dropdown-item">FP19 — One graph, different probability weights</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP21_CAPTION/" class="dropdown-item">FP21 — Computable translators versus oracle access</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP22_CAPTION/" class="dropdown-item">FP22 — Bounded and unbounded quantifiers</a>
+</li>
+                                </ul>
+                            </li>
+                        </ul>
+
+                    <ul class="nav navbar-nav ms-md-auto">
+                        <li class="nav-item">
+                            <a href="#" class="nav-link" data-bs-toggle="modal" data-bs-target="#mkdocs_search_modal">
+                                <i class="fa fa-search"></i> Search
+                            </a>
+                        </li>
+                            <li class="nav-item">
+                                <a rel="prev" href="../C02/" class="nav-link">
+                                    <i class="fa fa-arrow-left"></i> Previous
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a rel="next" href="../C04/" class="nav-link">
+                                    Next <i class="fa fa-arrow-right"></i>
+                                </a>
+                            </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="row">
+                    <div class="col-md-3"><div class="navbar-expand-md bs-sidebar hidden-print affix" role="complementary">
+    <div class="navbar-header">
+        <button type="button" class="navbar-toggler collapsed" data-bs-toggle="collapse" data-bs-target="#toc-collapse" title="Table of Contents">
+            <span class="fa fa-angle-down"></span>
+        </button>
+    </div>
+
+    
+    <div id="toc-collapse" class="navbar-collapse collapse card bg-body-tertiary">
+        <ul class="nav flex-column">
+            
+            <li class="nav-item" data-bs-level="1"><a href="#c03-efficient-computation-and-the-class-p" class="nav-link">C03 — Efficient Computation and the Class P</a>
+              <ul class="nav flex-column">
+            <li class="nav-item" data-bs-level="2"><a href="#question-when-can-a-machine-reliably-answer-every-instance" class="nav-link">Question: when can a machine reliably answer every instance?</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#section-1-p-is-a-class-of-decision-languages" class="nav-link">Section 1 — P is a class of decision languages</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#section-2-directed-graph-reachability" class="nav-link">Section 2 — Directed graph reachability</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#section-3-a-small-instance-with-both-outcomes" class="nav-link">Section 3 — A small instance with both outcomes</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#section-4-polynomial-growth-comes-from-the-encoded-input" class="nav-link">Section 4 — Polynomial growth comes from the encoded input</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#section-5-closure-of-p-under-useful-operations" class="nav-link">Section 5 — Closure of P under useful operations</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#section-6-why-brute-force-enumeration-is-sometimes-costly" class="nav-link">Section 6 — Why brute-force enumeration is sometimes costly</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#section-7-algorithms-are-not-complexity-lower-bounds" class="nav-link">Section 7 — Algorithms are not complexity lower bounds</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#section-8-common-mistakes" class="nav-link">Section 8 — Common mistakes</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#exercises" class="nav-link">Exercises</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#further-reading" class="nav-link">Further reading</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#map-update" class="nav-link">Map update</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#read-onward" class="nav-link">Read onward</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+              </ul>
+            </li>
+        </ul>
+    </div>
+</div></div>
+                    <div class="col-md-9" role="main">
+
+<h1 id="c03-efficient-computation-and-the-class-p">C03 — Efficient Computation and the Class P</h1>
+<p><strong>Prerequisites:</strong> C01 — decision languages; C02 — input length, cost models and asymptotic notation.<br />
+<strong>Next:</strong> C04 — verification, certificates, and NP.</p>
+<h2 id="question-when-can-a-machine-reliably-answer-every-instance">Question: when can a machine reliably answer every instance?</h2>
+<p>Suppose you have a map of intersections and one-way roads and want to know whether you can drive from a starting intersection to a destination. A route might be long and finding one by guessing could be frustrating. Nevertheless, a systematic search can check the reachable region without enumerating every imaginable route.</p>
+<p>We use this example to introduce <strong>P</strong>, the class of decision problems solvable in deterministic polynomial time. The significance is not that every problem in P is fast on a particular computer, but that a single fixed algorithm answers <em>all</em> instances correctly with a specified worst-case scaling guarantee.</p>
+<h2 id="section-1-p-is-a-class-of-decision-languages">Section 1 — P is a class of decision languages</h2>
+<p>Recall that a decision problem is a language <span class="arithmatex">\(L\subseteq\{0,1\}^*\)</span>. A deterministic algorithm <strong>decides</strong> <span class="arithmatex">\(L\)</span> if it halts on every binary string and answers yes exactly for members of <span class="arithmatex">\(L\)</span>.</p>
+<p><strong>Definition.</strong> <span class="arithmatex">\(L\)</span> is in <span class="arithmatex">\(P\)</span> if there is a deterministic Turing machine <span class="arithmatex">\(M\)</span> deciding <span class="arithmatex">\(L\)</span> and constants <span class="arithmatex">\(c,k&gt;0\)</span> such that, for every input <span class="arithmatex">\(x\)</span> of length <span class="arithmatex">\(n\)</span>,</p>
+<div class="arithmatex">\[
+T_M(x)\le c(n+1)^k.
+\]</div>
+<p>Equivalently, the worst-case time is <span class="arithmatex">\(O(n^k)\)</span> for some fixed <span class="arithmatex">\(k\)</span>. An algorithm that is sometimes correct, one that occasionally runs forever, or one whose claimed exponent depends on <span class="arithmatex">\(n\)</span> does <strong>not</strong> by itself establish membership in P.</p>
+<p>An input encoding is part of the problem contract. If a string does not encode a valid graph, formula or number under the chosen convention, a decider must still have a specified, terminating response (commonly reject). This matters when turning a mathematically defined task into a total language over all binary strings.</p>
+<p>P is a class of <strong>decision</strong> languages. We may informally call a function or search task "polynomial-time computable," but that is not literally membership of a function in P unless a corresponding decision language is specified.</p>
+<h2 id="section-2-directed-graph-reachability">Section 2 — Directed graph reachability</h2>
+<p>A directed graph <span class="arithmatex">\(G=(V,E)\)</span> consists of finitely many vertices and directed edges. A <em>directed path</em> from <span class="arithmatex">\(s\)</span> to <span class="arithmatex">\(t\)</span> follows the orientation of each edge. Define the decision problem</p>
+<div class="arithmatex">\[
+\mathrm{REACH}=\{\langle G,s,t\rangle:\text{a directed path from }s\text{ to }t\text{ exists in }G\}.
+\]</div>
+<p>Use a conventional explicit encoding, such as an adjacency list with numbered vertices and named endpoints. This representation has length at least proportional to the number of explicitly listed vertices and edges (up to encoding conventions). We can parse and validate it in polynomial time.</p>
+<p><strong>Breadth-first search (BFS)</strong> finds all vertices reachable from <span class="arithmatex">\(s\)</span> by repeatedly following outgoing edges of already discovered vertices.</p>
+<p>Pseudocode:</p>
+<pre><code class="language-text">REACH(G, s, t):
+    if encoding is invalid: return NO
+    discovered = {s}
+    queue = [s]
+    while queue is not empty:
+        u = remove_front(queue)
+        if u == t: return YES
+        for each outgoing edge (u, v):
+            if v is not in discovered:
+                add v to discovered
+                append v to queue
+    return NO
+</code></pre>
+<p>The "discovered" test can be implemented by an indexed Boolean array; the queue can be stored with a head pointer. A vertex is inserted into the queue at most once. On removal, the algorithm either accepts immediately or scans that vertex’s outgoing edges once. With an explicit <strong>indexed</strong> adjacency-list representation, the graph-search stage takes <span class="arithmatex">\(O(|V|+|E|)\)</span> elementary list/queue operations after input decoding and validity checking. This is a bound for the graph-search core, not a claim that arbitrary bit-level parsing and vertex-identifier decoding also take exactly that many machine steps. Those preparatory operations remain polynomial in the explicit encoded input length.</p>
+<p><strong>Correctness, soundness.</strong> Initially <span class="arithmatex">\(s\)</span> is discovered and has a path of length zero from itself. Every newly discovered vertex <span class="arithmatex">\(v\)</span> is reached by an edge from a previously discovered <span class="arithmatex">\(u\)</span>. By induction, each discovered vertex is reachable from <span class="arithmatex">\(s\)</span>. If the algorithm returns YES at <span class="arithmatex">\(t\)</span>, such a path therefore exists.</p>
+<p><strong>Correctness, completeness.</strong> Suppose a path <span class="arithmatex">\(s=v_0,v_1,\ldots,v_r=t\)</span> exists. The start vertex is discovered. Whenever <span class="arithmatex">\(v_i\)</span> is processed, the outgoing edge to <span class="arithmatex">\(v_{i+1}\)</span> causes <span class="arithmatex">\(v_{i+1}\)</span> to be discovered if it has not been discovered already. If the algorithm never accepts, the queue eventually processes every enqueued vertex. Then induction along the path shows that <span class="arithmatex">\(t\)</span> is discovered and eventually processed. Processing the target returns YES, a contradiction.</p>
+<p><strong>Termination.</strong> At most <span class="arithmatex">\(|V|\)</span> vertices enter the queue, and each finite outgoing-edge list is scanned at most once. The loop must stop.</p>
+<p>Combined with polynomial parsing and bounded-size arrays, this is a deterministic polynomial-time <em>decider</em> for directed reachability. Thus <span class="arithmatex">\(\mathrm{REACH}\in P\)</span>.</p>
+<h2 id="section-3-a-small-instance-with-both-outcomes">Section 3 — A small instance with both outcomes</h2>
+<p>Let the vertices be <span class="arithmatex">\(\{a,b,c,d,e\}\)</span> and the directed edges</p>
+<div class="arithmatex">\[
+E=\{(a,b),(b,c),(c,d),(a,e)\}.
+\]</div>
+<p>Starting from <span class="arithmatex">\(a\)</span>, BFS can discover <span class="arithmatex">\(b,e\)</span>, then <span class="arithmatex">\(c\)</span>, then <span class="arithmatex">\(d\)</span>, so the query <span class="arithmatex">\((a,d)\)</span> is YES. Starting from <span class="arithmatex">\(e\)</span>, no outgoing edges are available, so the query <span class="arithmatex">\((e,a)\)</span> is NO. Changing the direction of the desired journey changes the answer even though the set of vertices is unchanged.</p>
+<p>The algorithm does not need to guess all <span class="arithmatex">\(5!\)</span> possible vertex orderings. It stores a small set of discovered vertices and systematically processes relevant outgoing edges. If a path rather than a yes/no answer is desired, BFS can store each newly discovered vertex's predecessor; following these predecessors backward from <span class="arithmatex">\(t\)</span> and reversing the sequence reconstructs a valid path in polynomial time. That is a search-algorithm statement, not an assertion that the search task itself is a decision language in P.</p>
+<p><strong>Special case.</strong> When <span class="arithmatex">\(s=t\)</span>, the path of length zero establishes YES immediately. This is not an exception to the definition of directed reachability; it is its simplest case.</p>
+<p>A second anchor is C01's traveling salesperson problem: checking whether one <em>supplied</em> tour has length at most <span class="arithmatex">\(B\)</span> is efficient, but an efficient test for an arbitrary input <strong>without a supplied tour</strong> is not established by that observation. This gap motivates C04.</p>
+<h2 id="section-4-polynomial-growth-comes-from-the-encoded-input">Section 4 — Polynomial growth comes from the encoded input</h2>
+<p>The BFS complexity statement <span class="arithmatex">\(O(|V|+|E|)\)</span> refers to explicit graph data. Because the encoding length <span class="arithmatex">\(n\)</span> includes the listed vertices, edges and their endpoints, <span class="arithmatex">\(|V|+|E|\)</span> is polynomially bounded in <span class="arithmatex">\(n\)</span> under the standard representation. Its endpoint numbers contain only polynomially many bits, and arrays indexed by vertex identifiers are representable within polynomial resources.</p>
+<p>If a graph were represented <strong>succinctly</strong> by a small circuit that describes exponentially many edges, the same BFS complexity as a function of the <em>expanded graph</em> would not imply polynomial time in the shorter circuit encoding. This is another reason C02's representation principle matters.</p>
+<p>Similarly, an algorithm taking <span class="arithmatex">\(O(N)\)</span> steps on the value of a binary integer <span class="arithmatex">\(N\)</span> may be exponential in the bit length. Always state what <span class="arithmatex">\(n\)</span> counts.</p>
+<h2 id="section-5-closure-of-p-under-useful-operations">Section 5 — Closure of P under useful operations</h2>
+<p><strong>Theorem (complement).</strong> If <span class="arithmatex">\(L\in P\)</span>, then <span class="arithmatex">\(\overline L\in P\)</span>.</p>
+<p><strong>Proof.</strong> Run the deterministic polynomial-time decider for <span class="arithmatex">\(L\)</span> and invert its output. The new machine still halts on all inputs and takes polynomial time. <span class="arithmatex">\(\square\)</span></p>
+<p><strong>Theorem (union and intersection).</strong> If <span class="arithmatex">\(A,B\in P\)</span>, then <span class="arithmatex">\(A\cup B\)</span> and <span class="arithmatex">\(A\cap B\)</span> lie in P.</p>
+<p><strong>Proof.</strong> On input <span class="arithmatex">\(x\)</span>, run the two deciders. Accept if at least one accepts (union) or if both accept (intersection). If their times are <span class="arithmatex">\(O(n^a)\)</span> and <span class="arithmatex">\(O(n^b)\)</span>, the combined time is at most their sum, which is polynomial. <span class="arithmatex">\(\square\)</span></p>
+<p><strong>Theorem (algorithm transport, preview).</strong> If a polynomial-time procedure transforms every instance of a decision problem <span class="arithmatex">\(A\)</span> into an instance of <span class="arithmatex">\(B\)</span> while preserving yes/no answers, and <span class="arithmatex">\(B\in P\)</span>, then <span class="arithmatex">\(A\in P\)</span>.</p>
+<p><strong>Argument.</strong> First translate, then run the <span class="arithmatex">\(B\)</span> decider. The translated instance has polynomial length because the translator needs time to write it. Both stages therefore have polynomial total cost. C05 will give the full formal definition of polynomial-time many-one reduction and its proof.</p>
+<p>These facts help explain P's robustness: polynomial-time transformations and straightforward combinations of polynomial-time deciders do not take us outside P.</p>
+<h2 id="section-6-why-brute-force-enumeration-is-sometimes-costly">Section 6 — Why brute-force enumeration is sometimes costly</h2>
+<p>Let a Boolean formula have <span class="arithmatex">\(m\)</span> variables. There are <span class="arithmatex">\(2^m\)</span> distinct assignments. Evaluating any <strong>given</strong> assignment can be done in polynomial time in the formula's written length. Enumerating <strong>all</strong> assignments and evaluating them is a total decision procedure for SAT, but its straightforward worst-case running time is exponential in <span class="arithmatex">\(m\)</span>.</p>
+<p>This demonstrates <strong>decidability</strong>, not membership in P. We cannot conclude that SAT is outside P merely because one obvious algorithm enumerates <span class="arithmatex">\(2^m\)</span> candidates. There could exist a radically different polynomial-time decider; the famous P-versus-NP question remains unresolved.</p>
+<p>At the same time, an exponential-time algorithm need not be worthless on a modest input. The central theorem-level distinction concerns worst-case scaling, not a single benchmark.</p>
+<h2 id="section-7-algorithms-are-not-complexity-lower-bounds">Section 7 — Algorithms are not complexity lower bounds</h2>
+<p>To prove <span class="arithmatex">\(L\in P\)</span>, it suffices to exhibit one correct polynomial-time decider for <span class="arithmatex">\(L\)</span>. In contrast, to prove <span class="arithmatex">\(L\notin P\)</span>, one must rule out <strong>every</strong> possible deterministic polynomial-time decider for <span class="arithmatex">\(L\)</span> (under the chosen model). Showing that a certain search tree is enormous or that a particular heuristic fails does not establish such a lower bound.</p>
+<p>This asymmetry between constructing an algorithm and proving none can be efficient is central to complexity theory. We can often prove upper bounds directly while class separations remain open.</p>
+<p>The phrase "tractable" is commonly associated with polynomial time, but it is a modeling convention, not an engineering guarantee. A procedure with bound <span class="arithmatex">\(n^{100}\)</span> is in the class even though it would usually be unusable. A fixed-parameter or approximate algorithm may be very effective without solving the exact worst-case decision problem within the stated class.</p>
+<h2 id="section-8-common-mistakes">Section 8 — Common mistakes</h2>
+<p><strong>“The class P contains only easy-looking problems.”</strong> Membership is a theorem about algorithms, not visual impressions.</p>
+<p><strong>“BFS is polynomial because it is fast on my map.”</strong> The proof requires a finite all-input algorithm and a bound in encoded input length.</p>
+<p><strong>“A fast verifier is the same as a fast decider.”</strong> A verifier receives a claimed witness. A decider must answer without assuming a useful witness is supplied.</p>
+<p><strong>“SAT uses exponential search, therefore SAT is not in P.”</strong> The conclusion does not follow from one algorithm's cost.</p>
+<p><strong>“A graph with <span class="arithmatex">\(2^n\)</span> vertices can always be searched in polynomial time.”</strong> Only if the graph's explicit encoding has at least comparable size; succinct representations change the resource calculation.</p>
+<p><strong>“P denotes polynomial-time optimization problems.”</strong> P is a class of decision languages. Optimization and function formulations require their own precise complexity claims.</p>
+<h2 id="exercises">Exercises</h2>
+<ol>
+<li>On the five-vertex graph above, list the BFS discovery order from <span class="arithmatex">\(a\)</span> when neighbors are scanned alphabetically. Does <span class="arithmatex">\(e\)</span> reach <span class="arithmatex">\(d\)</span>?</li>
+<li>Prove that each vertex enters the BFS queue at most once and that every explicit edge is scanned at most once.</li>
+<li>Prove directly that P is closed under complement.</li>
+<li>Modify BFS to output a directed path when <span class="arithmatex">\(t\)</span> is reachable. What extra information should be stored? Explain why the added work remains polynomial.</li>
+<li>Explain why the statement "SAT has an exponential-time brute-force decider" does not imply that SAT is outside P.</li>
+<li>If a translator takes <span class="arithmatex">\(O(n^3)\)</span> time and the target problem has an <span class="arithmatex">\(O(m^2)\)</span>-time decider on length-<span class="arithmatex">\(m\)</span> inputs, provide a valid polynomial bound on the resulting decider for the source problem.</li>
+<li>Why is BFS on a graph given by a small circuit describing its edges a different complexity statement from BFS on an explicit adjacency list?</li>
+</ol>
+<h2 id="further-reading">Further reading</h2>
+<p>Thomas H. Cormen, Charles E. Leiserson, Ronald L. Rivest, and Clifford Stein, <em>Introduction to Algorithms</em>, 4th ed. (MIT Press, 2022), chapter on elementary graph algorithms, presents breadth-first search and its predecessor forest. Sanjeev Arora and Boaz Barak, <em>Computational Complexity: A Modern Approach</em> (Cambridge University Press, 2009), Chapters 1–2, develops polynomial-time decision languages and invariance under standard machine models.</p>
+<h2 id="map-update">Map update</h2>
+<p>The Atlas now contains its first major <strong>algorithm-defined complexity class</strong>, P: all decision languages for which a deterministic polynomial-time decider exists. The proved examples include explicit directed reachability, and the class is closed under complements, finite unions, and finite intersections.</p>
+<p>C04 introduces the companion question: if finding a yes answer is difficult, can a <strong>short supplied witness</strong> nevertheless be checked in polynomial time? It will prove the containment <span class="arithmatex">\(P\subseteq NP\)</span> without assuming that the inclusion is strict.</p>
+<p><img alt="The directed graph a to b to c to d and a to e. BFS layers from a are {a}, {b,e}, {c}, {d}; from e only e is reached." src="../../figures/generated/FP03.svg" /></p>
+<p><em>Figure FP03.</em> <a href="../../figures/FP03_CAPTION/">Caption and source scope</a>.</p>
+<p><strong>Exit test:</strong> State P's definition using the binary input length, prove BFS terminates and answers correctly, and explain why an expensive known algorithm does not prove a problem lies outside P.</p>
+<h2 id="read-onward">Read onward</h2>
+<p>Reachability illustrates an efficient decider. Chapter 4 asks what changes when we require only an efficient checker of a supplied certificate. Chapter 10 will revisit reachability with memory, rather than time, as the central resource.</p>
+<p><a href="../C04/">Continue to Chapter 4</a></p></div>
+            </div>
+        </div>
+
+        <footer class="col-md-12">
+            <hr>
+            <p>Documentation built with <a href="https://www.mkdocs.org/">MkDocs</a>.</p>
+        </footer>
+        <script src="../../js/bootstrap.bundle.min.js"></script>
+        <script>
+            var base_url = "../..",
+                shortcuts = {"help": 191, "next": 78, "previous": 80, "search": 83};
+        </script>
+        <script src="../../js/base.js"></script>
+        <script src="../../assets/mathjax-3.2.2-tex-mml-svg.js"></script>
+        <script src="../../search/main.js"></script>
+
+        <div class="modal" id="mkdocs_search_modal" tabindex="-1" role="dialog" aria-labelledby="searchModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="searchModalLabel">Search</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p>From here you can search these documents. Enter your search terms below.</p>
+                <form>
+                    <div class="form-group">
+                        <input type="search" class="form-control" placeholder="Search..." id="mkdocs-search-query" title="Type search term here">
+                    </div>
+                </form>
+                <div id="mkdocs-search-results" data-no-results-text="No results found"></div>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div><div class="modal" id="mkdocs_keyboard_modal" tabindex="-1" role="dialog" aria-labelledby="keyboardModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="keyboardModalLabel">Keyboard Shortcuts</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th style="width: 20%;">Keys</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="help shortcut"><kbd>?</kbd></td>
+                    <td>Open this help</td>
+                  </tr>
+                  <tr>
+                    <td class="next shortcut"><kbd>n</kbd></td>
+                    <td>Next page</td>
+                  </tr>
+                  <tr>
+                    <td class="prev shortcut"><kbd>p</kbd></td>
+                    <td>Previous page</td>
+                  </tr>
+                  <tr>
+                    <td class="search shortcut"><kbd>s</kbd></td>
+                    <td>Search</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div>
+
+    </body>
+</html>

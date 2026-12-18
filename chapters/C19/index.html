@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        
+        
+        
+        <link rel="shortcut icon" href="../../img/favicon.ico">
+        <title>C19 — Average-Case Complexity: Difficulty Under Which Distribution? - Computational Difficulty Atlas</title>
+        <link href="../../css/bootstrap.min.css" rel="stylesheet">
+        <link href="../../css/fontawesome.min.css" rel="stylesheet">
+        <link href="../../css/brands.min.css" rel="stylesheet">
+        <link href="../../css/solid.min.css" rel="stylesheet">
+        <link href="../../css/v4-font-face.min.css" rel="stylesheet">
+        <link href="../../css/base.css" rel="stylesheet">
+        <link id="hljs-light" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" >
+        <link id="hljs-dark" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github-dark.min.css" disabled>
+        <link href="../../assets/keystone-review.css" rel="stylesheet">
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+        <script>hljs.highlightAll();</script> 
+    </head>
+
+    <body>
+        <div class="navbar fixed-top navbar-expand-lg navbar-dark bg-primary">
+            <div class="container">
+                <a class="navbar-brand" href="../..">Computational Difficulty Atlas</a>
+                <!-- Expander button -->
+                <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar-collapse" aria-controls="navbar-collapse" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- Expanded navigation -->
+                <div id="navbar-collapse" class="navbar-collapse collapse">
+                        <!-- Main navigation -->
+                        <ul class="nav navbar-nav">
+                            <li class="nav-item">
+                                <a href="../.." class="nav-link">A Mathematical Atlas of Computational Difficulty</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../solutions/" class="nav-link">Worked solutions to the transfer workshop</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../workshop/" class="nav-link">The transfer workshop</a>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle active" aria-current="page" role="button" data-bs-toggle="dropdown"  aria-expanded="false">Chapters</a>
+                                <ul class="dropdown-menu">
+                                    
+<li>
+    <a href="../C01/" class="dropdown-item">C01 — What Is a Computational Problem?</a>
+</li>
+                                    
+<li>
+    <a href="../C02/" class="dropdown-item">C02 — Algorithms, Cost Models, and Asymptotics</a>
+</li>
+                                    
+<li>
+    <a href="../C03/" class="dropdown-item">C03 — Efficient Computation and the Class P</a>
+</li>
+                                    
+<li>
+    <a href="../C04/" class="dropdown-item">C04 — Verification, Certificates, and NP</a>
+</li>
+                                    
+<li>
+    <a href="../C05/" class="dropdown-item">C05 — Reductions: Translating Problems, Transporting Difficulty</a>
+</li>
+                                    
+<li>
+    <a href="../C06/" class="dropdown-item">C06 — NP-Completeness: Finding the Hardest Verification Problems</a>
+</li>
+                                    
+<li>
+    <a href="../C07/" class="dropdown-item">C07 — coNP: When a Counterexample Is Easy to Check</a>
+</li>
+                                    
+<li>
+    <a href="../C08/" class="dropdown-item">C08 — P versus NP: The Boundary We Cannot Yet Draw</a>
+</li>
+                                    
+<li>
+    <a href="../C09/" class="dropdown-item">C09 — Quantifiers, Alternation, and the Polynomial Hierarchy</a>
+</li>
+                                    
+<li>
+    <a href="../C10/" class="dropdown-item">C10 — Space: How Much Must a Computation Remember?</a>
+</li>
+                                    
+<li>
+    <a href="../C11/" class="dropdown-item">C11 — Quantified Boolean Games and PSPACE-Completeness</a>
+</li>
+                                    
+<li>
+    <a href="../C12/" class="dropdown-item">C12 — Beyond Polynomial Time: Exponential Resources and Hierarchies</a>
+</li>
+                                    
+<li>
+    <a href="../C13/" class="dropdown-item">C13 — Counting Solutions: #P, the Permanent, and PP</a>
+</li>
+                                    
+<li>
+    <a href="../C14/" class="dropdown-item">C14 — Randomness as a Computational Resource</a>
+</li>
+                                    
+<li>
+    <a href="../C15/" class="dropdown-item">C15 — Quantum Computation: What Changes When the Machine Changes?</a>
+</li>
+                                    
+<li>
+    <a href="../C16/" class="dropdown-item">C16 — Parallel Computation: Work, Depth, NC, and P-Completeness</a>
+</li>
+                                    
+<li>
+    <a href="../C17/" class="dropdown-item">C17 — Parameterized Complexity: Which Part of the Input Is Difficult?</a>
+</li>
+                                    
+<li>
+    <a href="../C18/" class="dropdown-item">C18 — Approximation: How Close Is Close Enough?</a>
+</li>
+                                    
+<li>
+    <a href="./" class="dropdown-item active" aria-current="page">C19 — Average-Case Complexity: Difficulty Under Which Distribution?</a>
+</li>
+                                    
+<li>
+    <a href="../C20/" class="dropdown-item">C20 — Decidability: Where Computation Ends</a>
+</li>
+                                    
+<li>
+    <a href="../C21/" class="dropdown-item">C21 — Reductions Beyond Decidability</a>
+</li>
+                                    
+<li>
+    <a href="../C22/" class="dropdown-item">C22 — The Arithmetical Hierarchy: Layers of Unsolvability</a>
+</li>
+                                    
+<li>
+    <a href="../C23/" class="dropdown-item">C23 — The Atlas: A Multidimensional Map of Computational Difficulty</a>
+</li>
+                                </ul>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown"  aria-expanded="false">Figures</a>
+                                <ul class="dropdown-menu">
+                                    
+<li>
+    <a href="../../figures/F15_1_CAPTION/" class="dropdown-item">Figure F15.1 — Classical and quantum unstructured-search query scaling</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F23_1_CAPTION/" class="dropdown-item">F23.1 — Class containment</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F23_2_CAPTION/" class="dropdown-item">F23.2 — Reduction relations</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F23_3_CAPTION/" class="dropdown-item">F23.3 — Resource coordinates</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F23_4_CAPTION/" class="dropdown-item">F23.4 — Proved separations</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F23_5_CAPTION/" class="dropdown-item">F23.5 — Open relationships</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F23_6_CAPTION/" class="dropdown-item">F23.6 — Practical solvability</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F23_7_CAPTION/" class="dropdown-item">F23.7 — Computability and verification</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F2_1_CAPTION/" class="dropdown-item">F2.1 — A reduction is an executable translation</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F3_1_CAPTION/" class="dropdown-item">Figure F3.1 — One setting, several computational problems</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F3_2_CAPTION/" class="dropdown-item">F3.2 — Certificates and deterministic verification</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F4_3_CAPTION/" class="dropdown-item">F4.3 — A midpoint makes reachability recursive</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F6_2_CAPTION/" class="dropdown-item">F6.2 — Diagonal contradiction for the universal halting decider</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP02_CAPTION/" class="dropdown-item">FP02 — Growth in abstract steps</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP03_CAPTION/" class="dropdown-item">FP03 — Reachability by breadth-first layers</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP06_CAPTION/" class="dropdown-item">FP06 — A clause-occurrence clique witness</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP07_CAPTION/" class="dropdown-item">FP07 — Witnesses for SAT and non-tautology</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP08_CAPTION/" class="dropdown-item">FP08 — A conditional search algorithm</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP09_CAPTION/" class="dropdown-item">FP09 — Quantifier order and dependency</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP10_CAPTION/" class="dropdown-item">FP10 — A midpoint proof for one reachable pair</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP11_CAPTION/" class="dropdown-item">FP11 — Winning responses in a quantified game</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP12_CAPTION/" class="dropdown-item">FP12 — An exponential execution with small space</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP13_CAPTION/" class="dropdown-item">FP13 — Existence, counting and majority</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP14_CAPTION/" class="dropdown-item">FP14 — Randomness and one-sided errors</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP15_CAPTION/" class="dropdown-item">FP15 — Order six exposes factors of 21</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP16_CAPTION/" class="dropdown-item">FP16 — Same parity, different dependency depth</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP17_CAPTION/" class="dropdown-item">FP17 — One edge forces a complete search branch</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP18T_CAPTION/" class="dropdown-item">FP18T — A shortcut needs the triangle inequality</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP18_CAPTION/" class="dropdown-item">FP18 — Same graph, two maximal matchings</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP19_CAPTION/" class="dropdown-item">FP19 — One graph, different probability weights</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP21_CAPTION/" class="dropdown-item">FP21 — Computable translators versus oracle access</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP22_CAPTION/" class="dropdown-item">FP22 — Bounded and unbounded quantifiers</a>
+</li>
+                                </ul>
+                            </li>
+                        </ul>
+
+                    <ul class="nav navbar-nav ms-md-auto">
+                        <li class="nav-item">
+                            <a href="#" class="nav-link" data-bs-toggle="modal" data-bs-target="#mkdocs_search_modal">
+                                <i class="fa fa-search"></i> Search
+                            </a>
+                        </li>
+                            <li class="nav-item">
+                                <a rel="prev" href="../C18/" class="nav-link">
+                                    <i class="fa fa-arrow-left"></i> Previous
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a rel="next" href="../C20/" class="nav-link">
+                                    Next <i class="fa fa-arrow-right"></i>
+                                </a>
+                            </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="row">
+                    <div class="col-md-3"><div class="navbar-expand-md bs-sidebar hidden-print affix" role="complementary">
+    <div class="navbar-header">
+        <button type="button" class="navbar-toggler collapsed" data-bs-toggle="collapse" data-bs-target="#toc-collapse" title="Table of Contents">
+            <span class="fa fa-angle-down"></span>
+        </button>
+    </div>
+
+    
+    <div id="toc-collapse" class="navbar-collapse collapse card bg-body-tertiary">
+        <ul class="nav flex-column">
+            
+            <li class="nav-item" data-bs-level="1"><a href="#c19-average-case-complexity-difficulty-under-which-distribution" class="nav-link">C19 — Average-Case Complexity: Difficulty Under Which Distribution?</a>
+              <ul class="nav flex-column">
+            <li class="nav-item" data-bs-level="2"><a href="#question-why-can-a-worst-case-difficult-problem-be-routine-in-practice" class="nav-link">Question: why can a worst-case difficult problem be routine in practice?</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#section-1-distributional-problems" class="nav-link">Section 1 — Distributional problems</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#section-2-a-rare-expensive-input" class="nav-link">Section 2 — A rare expensive input</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#section-3-tail-bounds-and-robust-average-time" class="nav-link">Section 3 — Tail bounds and robust average time</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#section-4-distribution-preserving-transfer" class="nav-link">Section 4 — Distribution-preserving transfer</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#section-5-cryptography-and-experiments" class="nav-link">Section 5 — Cryptography and experiments</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#common-mistake" class="nav-link">Common mistake</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#exercises" class="nav-link">Exercises</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#primary-sources-and-boundaries" class="nav-link">Primary sources and boundaries</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#map-update" class="nav-link">Map update</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#read-onward" class="nav-link">Read onward</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+              </ul>
+            </li>
+        </ul>
+    </div>
+</div></div>
+                    <div class="col-md-9" role="main">
+
+<h1 id="c19-average-case-complexity-difficulty-under-which-distribution">C19 — Average-Case Complexity: Difficulty Under Which Distribution?</h1>
+<p><strong>Prerequisites:</strong> C02, C06, C14.</p>
+<h2 id="question-why-can-a-worst-case-difficult-problem-be-routine-in-practice">Question: why can a worst-case difficult problem be routine in practice?</h2>
+<p>A solver may process thousands of structured instances quickly yet fail on a crafted input. Worst-case and typical performance quantify over different things.</p>
+<h2 id="section-1-distributional-problems">Section 1 — Distributional problems</h2>
+<p>A distributional decision problem is <span class="arithmatex">\((L,\mathcal D)\)</span> with <span class="arithmatex">\(D_n\)</span> a distribution on length-<span class="arithmatex">\(n\)</span> inputs. For algorithm <span class="arithmatex">\(A\)</span>,</p>
+<div class="arithmatex">\[
+\mathbb E_{x\sim D_n} T_A(x)=\sum_{x\in\{0,1\}^n}D_n(x)T_A(x).
+\]</div>
+<p>A polynomial worst-case bound implies a polynomial expectation under every distribution; the converse fails for a fixed distribution.</p>
+<h2 id="section-2-a-rare-expensive-input">Section 2 — A rare expensive input</h2>
+<p>A deliberately inefficient correct decider for the all-zero language first reads its input, then waits <span class="arithmatex">\(2^n\)</span> steps on the all-zero string before accepting; otherwise it rejects. Under uniform bits the slow input has probability <span class="arithmatex">\(2^{-n}\)</span> and contributes exactly one expected extra waiting step in the abstract cost model. Expected running time is linear in input length in this abstract model (the expected additional delay is one), while worst-case time is exponential. Concentrate the distribution on that input and expectation becomes exponential. This distinguishes measures of an algorithm, not intrinsic hardness of the language.</p>
+<h3 id="a-recurring-graph-averages-depend-on-what-is-sampled">A recurring graph: averages depend on what is sampled</h3>
+<p>Use the four-vertex path of Chapters 17–18 and fix the greedy matching algorithm that scans a supplied edge order. Its output cost is two when edge 23 comes first, and four otherwise. Under a uniform distribution on the six permutations of the three edges, the middle edge is first in two permutations. The expected cover cost is therefore</p>
+<div class="arithmatex">\[
+\frac13\cdot2+\frac23\cdot4=\frac{10}{3}.
+\]</div>
+<p>Since optimum is two, the expected approximation ratio on this ensemble is <span class="arithmatex">\(5/3\)</span>. A point mass on the order <span class="arithmatex">\((23,12,34)\)</span> gives ratio one. A point mass on <span class="arithmatex">\((12,23,34)\)</span> gives ratio two. The worst case over all six orders remains two. This is an expectation of objective quality, not runtime. The experiment samples orderings of one graph, not a representative distribution of all graphs. If the order is chosen internally by random coins rather than included in the input, it is an algorithm-randomness experiment of the kind discussed in Chapter 14.</p>
+<p>This comparison shows why one must specify the random variable and the distribution together. A mean without those two pieces of information is not a complexity result.</p>
+<p><img alt="For the three edges of the four-vertex path, two of six orderings start with edge 23 and return cover cost two, while four orderings start with an outer edge and return cost four. Each square represents one ordering; lengths encode counts. The mean cost is ten thirds, mean ratio five thirds, and worst-case ratio two. This is objective quality under a finite ordering ensemble, not a runtime experiment." src="../../figures/generated/FP19.svg" /></p>
+<p><em>Figure FP19.</em> <a href="../../figures/FP19_CAPTION/">Caption and source scope</a>.</p>
+<h2 id="section-3-tail-bounds-and-robust-average-time">Section 3 — Tail bounds and robust average time</h2>
+<p>Markov's inequality gives <span class="arithmatex">\(\Pr(T&gt;t)\le \mathbb E[T]/t\)</span> for nonnegative <span class="arithmatex">\(T\)</span> and <span class="arithmatex">\(t&gt;0\)</span>. On the event <span class="arithmatex">\(T&gt;t\)</span>, the contribution to expectation is at least <span class="arithmatex">\(t\)</span> times its probability. A Levin-style polynomial-on-average condition instead requires <span class="arithmatex">\(\mathbb E[T^\epsilon]\le C(n+1)^c\)</span> for constants <span class="arithmatex">\(\epsilon&gt;0,C,c\)</span>, for a total correct algorithm and the specified distributions. A smaller positive moment can absorb a polynomial simulation overhead: if <span class="arithmatex">\(T'\le a(n+T+1)^d\)</span> for constants <span class="arithmatex">\(a,d\ge1\)</span>, take <span class="arithmatex">\(\eta=\min(1,\epsilon)/d\)</span>. Then <span class="arithmatex">\((T')^\eta\le a^\eta(n+T+1)^{d\eta}\)</span>, whose expectation is polynomial because <span class="arithmatex">\(d\eta\le1\)</span> and <span class="arithmatex">\(d\eta\le\epsilon\)</span>. In particular <span class="arithmatex">\(T^{d\eta}\le 1+T^\epsilon\)</span>. This is not identical to a polynomial first moment.</p>
+<p>For a concrete distinction, let the all-zero input have probability <span class="arithmatex">\(2^{-\lfloor n/2\rfloor}\)</span> for <span class="arithmatex">\(n\ge1\)</span>, with the remaining probability on a fixed nonzero string. The expected extra delay is <span class="arithmatex">\(2^{n-\lfloor n/2\rfloor}\)</span>, exponential. But the expected square root of that delay is <span class="arithmatex">\(2^{n/2-\lfloor n/2\rfloor}\le\sqrt2\)</span>. Including the linear reading cost still gives a polynomial half-moment. Thus this very algorithm satisfies a positive-moment bound while failing the first-moment bound under this distribution. This illustrates a per-length Levin-style condition; other definitions of distributional complexity use explicitly specified distribution encodings and normalizations.</p>
+<h2 id="section-4-distribution-preserving-transfer">Section 4 — Distribution-preserving transfer</h2>
+<p>A worst-case reduction can send typical inputs to rare target inputs. For a polynomial-time length-preserving membership reduction <span class="arithmatex">\(f\)</span> to a target problem with distributions <span class="arithmatex">\(E_n\)</span>, a sufficient domination condition is</p>
+<div class="arithmatex">\[
+\Pr_{x\sim D_n}[f(x)=y]\le p(n)E_n(y)
+\]</div>
+<p>for every target <span class="arithmatex">\(y\)</span> and polynomial <span class="arithmatex">\(p\)</span>. Multiply by any nonnegative target cost and sum: expectation under the pushforward is at most <span class="arithmatex">\(p(n)\)</span> times target expectation. Positive moments follow likewise. The source algorithm also pays the polynomial translation cost. More general reductions account for length changes and the efficiency of the distribution representation. Ordinary NP-completeness alone does not establish distributional completeness.</p>
+<h3 id="why-a-reduction-needs-a-distribution-contract">Why a reduction needs a distribution contract</h3>
+<p>Suppose four equally likely source encodings map to two target encodings, <span class="arithmatex">\(u,v\)</span>, with three mapping to <span class="arithmatex">\(u\)</span>. Let the target distribution assign probabilities <span class="arithmatex">\(1/4,3/4\)</span> respectively. The source pushforward assigns <span class="arithmatex">\(3/4,1/4\)</span>; domination holds with factor three. For target costs <span class="arithmatex">\(C(u)=100,C(v)=1\)</span>, the target mean is <span class="arithmatex">\(103/4\)</span>, while the pushforward mean is <span class="arithmatex">\(301/4\)</span>. The latter is greater, but at most three times the former. If instead the target assigns zero probability to <span class="arithmatex">\(u\)</span>, no finite domination factor exists.</p>
+<p>This arithmetic example concerns the distribution part of a reduction; by itself it says nothing about whether membership is preserved. Both the computational and probabilistic obligations are necessary. Return to SAT from Chapter 6: a translator may preserve satisfiability perfectly and still send a common source instance to an unusual formula on which a particular solver performs poorly.</p>
+<h2 id="section-5-cryptography-and-experiments">Section 5 — Cryptography and experiments</h2>
+<p>One-way functions ask for efficient forward evaluation and difficulty of inversion on generated inputs against specified adversaries. Worst-case NP-hardness alone does not establish their existence. Benchmarks must disclose instance generator, size, solver, timeout and censoring; empirical averages do not prove all-input complexity.</p>
+<h2 id="common-mistake">Common mistake</h2>
+<p>Do not discard timed-out runs from a reported average without saying so. The mean of the completed runs is a conditional statistic, not the expectation under the original instance generator.</p>
+<h2 id="exercises">Exercises</h2>
+<ol>
+<li>Give the slow input probability <span class="arithmatex">\(2^{-\lfloor n/3\rfloor}\)</span> and compute its expected extra delay and a bounded positive moment.</li>
+<li>Explain how a point mass can expose a worst-case input.</li>
+<li>Why does domination fail when a reduction sends positive mass to a target of zero probability?</li>
+<li>Design a comparison between structured and random SAT without generalizing to all SAT.</li>
+</ol>
+<h2 id="primary-sources-and-boundaries">Primary sources and boundaries</h2>
+<p>Levin, <em>Average Case Complete Problems</em>, <a href="https://doi.org/10.1137/0215020">DOI</a>; Bogdanov and Trevisan, <a href="https://arxiv.org/abs/cs/0606037">Average-Case Complexity</a>. The expectation and domination arguments are elementary; no average-case SAT lower bound is claimed.</p>
+<h2 id="map-update">Map update</h2>
+<p>Add the distribution and tail behavior.</p>
+<h2 id="read-onward">Read onward</h2>
+<p>Changing the input distribution may alter typical running time, but it cannot turn the absence of a total decider into a resource bound. Chapter 20 makes that distinction explicit.</p>
+<p><a href="../C20/">Continue to Chapter 20</a></p>
+<p><strong>Part reflection.</strong> Can you compare two complexity claims without silently changing their output, model, resource, accuracy, parameter or distribution?</p>
+<p><strong>Transfer workshop.</strong> Attempt <a href="../../workshop/#w05">W05</a> and <a href="../../workshop/#w06">W06</a> before reading the worked solutions.</p></div>
+            </div>
+        </div>
+
+        <footer class="col-md-12">
+            <hr>
+            <p>Documentation built with <a href="https://www.mkdocs.org/">MkDocs</a>.</p>
+        </footer>
+        <script src="../../js/bootstrap.bundle.min.js"></script>
+        <script>
+            var base_url = "../..",
+                shortcuts = {"help": 191, "next": 78, "previous": 80, "search": 83};
+        </script>
+        <script src="../../js/base.js"></script>
+        <script src="../../assets/mathjax-3.2.2-tex-mml-svg.js"></script>
+        <script src="../../search/main.js"></script>
+
+        <div class="modal" id="mkdocs_search_modal" tabindex="-1" role="dialog" aria-labelledby="searchModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="searchModalLabel">Search</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p>From here you can search these documents. Enter your search terms below.</p>
+                <form>
+                    <div class="form-group">
+                        <input type="search" class="form-control" placeholder="Search..." id="mkdocs-search-query" title="Type search term here">
+                    </div>
+                </form>
+                <div id="mkdocs-search-results" data-no-results-text="No results found"></div>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div><div class="modal" id="mkdocs_keyboard_modal" tabindex="-1" role="dialog" aria-labelledby="keyboardModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="keyboardModalLabel">Keyboard Shortcuts</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th style="width: 20%;">Keys</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="help shortcut"><kbd>?</kbd></td>
+                    <td>Open this help</td>
+                  </tr>
+                  <tr>
+                    <td class="next shortcut"><kbd>n</kbd></td>
+                    <td>Next page</td>
+                  </tr>
+                  <tr>
+                    <td class="prev shortcut"><kbd>p</kbd></td>
+                    <td>Previous page</td>
+                  </tr>
+                  <tr>
+                    <td class="search shortcut"><kbd>s</kbd></td>
+                    <td>Search</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div>
+
+    </body>
+</html>

@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        
+        
+        
+        <link rel="shortcut icon" href="../../img/favicon.ico">
+        <title>C10 — Space: How Much Must a Computation Remember? - Computational Difficulty Atlas</title>
+        <link href="../../css/bootstrap.min.css" rel="stylesheet">
+        <link href="../../css/fontawesome.min.css" rel="stylesheet">
+        <link href="../../css/brands.min.css" rel="stylesheet">
+        <link href="../../css/solid.min.css" rel="stylesheet">
+        <link href="../../css/v4-font-face.min.css" rel="stylesheet">
+        <link href="../../css/base.css" rel="stylesheet">
+        <link id="hljs-light" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" >
+        <link id="hljs-dark" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github-dark.min.css" disabled>
+        <link href="../../assets/keystone-review.css" rel="stylesheet">
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+        <script>hljs.highlightAll();</script> 
+    </head>
+
+    <body>
+        <div class="navbar fixed-top navbar-expand-lg navbar-dark bg-primary">
+            <div class="container">
+                <a class="navbar-brand" href="../..">Computational Difficulty Atlas</a>
+                <!-- Expander button -->
+                <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar-collapse" aria-controls="navbar-collapse" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- Expanded navigation -->
+                <div id="navbar-collapse" class="navbar-collapse collapse">
+                        <!-- Main navigation -->
+                        <ul class="nav navbar-nav">
+                            <li class="nav-item">
+                                <a href="../.." class="nav-link">A Mathematical Atlas of Computational Difficulty</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../solutions/" class="nav-link">Worked solutions to the transfer workshop</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../workshop/" class="nav-link">The transfer workshop</a>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle active" aria-current="page" role="button" data-bs-toggle="dropdown"  aria-expanded="false">Chapters</a>
+                                <ul class="dropdown-menu">
+                                    
+<li>
+    <a href="../C01/" class="dropdown-item">C01 — What Is a Computational Problem?</a>
+</li>
+                                    
+<li>
+    <a href="../C02/" class="dropdown-item">C02 — Algorithms, Cost Models, and Asymptotics</a>
+</li>
+                                    
+<li>
+    <a href="../C03/" class="dropdown-item">C03 — Efficient Computation and the Class P</a>
+</li>
+                                    
+<li>
+    <a href="../C04/" class="dropdown-item">C04 — Verification, Certificates, and NP</a>
+</li>
+                                    
+<li>
+    <a href="../C05/" class="dropdown-item">C05 — Reductions: Translating Problems, Transporting Difficulty</a>
+</li>
+                                    
+<li>
+    <a href="../C06/" class="dropdown-item">C06 — NP-Completeness: Finding the Hardest Verification Problems</a>
+</li>
+                                    
+<li>
+    <a href="../C07/" class="dropdown-item">C07 — coNP: When a Counterexample Is Easy to Check</a>
+</li>
+                                    
+<li>
+    <a href="../C08/" class="dropdown-item">C08 — P versus NP: The Boundary We Cannot Yet Draw</a>
+</li>
+                                    
+<li>
+    <a href="../C09/" class="dropdown-item">C09 — Quantifiers, Alternation, and the Polynomial Hierarchy</a>
+</li>
+                                    
+<li>
+    <a href="./" class="dropdown-item active" aria-current="page">C10 — Space: How Much Must a Computation Remember?</a>
+</li>
+                                    
+<li>
+    <a href="../C11/" class="dropdown-item">C11 — Quantified Boolean Games and PSPACE-Completeness</a>
+</li>
+                                    
+<li>
+    <a href="../C12/" class="dropdown-item">C12 — Beyond Polynomial Time: Exponential Resources and Hierarchies</a>
+</li>
+                                    
+<li>
+    <a href="../C13/" class="dropdown-item">C13 — Counting Solutions: #P, the Permanent, and PP</a>
+</li>
+                                    
+<li>
+    <a href="../C14/" class="dropdown-item">C14 — Randomness as a Computational Resource</a>
+</li>
+                                    
+<li>
+    <a href="../C15/" class="dropdown-item">C15 — Quantum Computation: What Changes When the Machine Changes?</a>
+</li>
+                                    
+<li>
+    <a href="../C16/" class="dropdown-item">C16 — Parallel Computation: Work, Depth, NC, and P-Completeness</a>
+</li>
+                                    
+<li>
+    <a href="../C17/" class="dropdown-item">C17 — Parameterized Complexity: Which Part of the Input Is Difficult?</a>
+</li>
+                                    
+<li>
+    <a href="../C18/" class="dropdown-item">C18 — Approximation: How Close Is Close Enough?</a>
+</li>
+                                    
+<li>
+    <a href="../C19/" class="dropdown-item">C19 — Average-Case Complexity: Difficulty Under Which Distribution?</a>
+</li>
+                                    
+<li>
+    <a href="../C20/" class="dropdown-item">C20 — Decidability: Where Computation Ends</a>
+</li>
+                                    
+<li>
+    <a href="../C21/" class="dropdown-item">C21 — Reductions Beyond Decidability</a>
+</li>
+                                    
+<li>
+    <a href="../C22/" class="dropdown-item">C22 — The Arithmetical Hierarchy: Layers of Unsolvability</a>
+</li>
+                                    
+<li>
+    <a href="../C23/" class="dropdown-item">C23 — The Atlas: A Multidimensional Map of Computational Difficulty</a>
+</li>
+                                </ul>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown"  aria-expanded="false">Figures</a>
+                                <ul class="dropdown-menu">
+                                    
+<li>
+    <a href="../../figures/F15_1_CAPTION/" class="dropdown-item">Figure F15.1 — Classical and quantum unstructured-search query scaling</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F23_1_CAPTION/" class="dropdown-item">F23.1 — Class containment</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F23_2_CAPTION/" class="dropdown-item">F23.2 — Reduction relations</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F23_3_CAPTION/" class="dropdown-item">F23.3 — Resource coordinates</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F23_4_CAPTION/" class="dropdown-item">F23.4 — Proved separations</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F23_5_CAPTION/" class="dropdown-item">F23.5 — Open relationships</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F23_6_CAPTION/" class="dropdown-item">F23.6 — Practical solvability</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F23_7_CAPTION/" class="dropdown-item">F23.7 — Computability and verification</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F2_1_CAPTION/" class="dropdown-item">F2.1 — A reduction is an executable translation</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F3_1_CAPTION/" class="dropdown-item">Figure F3.1 — One setting, several computational problems</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F3_2_CAPTION/" class="dropdown-item">F3.2 — Certificates and deterministic verification</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F4_3_CAPTION/" class="dropdown-item">F4.3 — A midpoint makes reachability recursive</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F6_2_CAPTION/" class="dropdown-item">F6.2 — Diagonal contradiction for the universal halting decider</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP02_CAPTION/" class="dropdown-item">FP02 — Growth in abstract steps</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP03_CAPTION/" class="dropdown-item">FP03 — Reachability by breadth-first layers</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP06_CAPTION/" class="dropdown-item">FP06 — A clause-occurrence clique witness</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP07_CAPTION/" class="dropdown-item">FP07 — Witnesses for SAT and non-tautology</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP08_CAPTION/" class="dropdown-item">FP08 — A conditional search algorithm</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP09_CAPTION/" class="dropdown-item">FP09 — Quantifier order and dependency</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP10_CAPTION/" class="dropdown-item">FP10 — A midpoint proof for one reachable pair</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP11_CAPTION/" class="dropdown-item">FP11 — Winning responses in a quantified game</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP12_CAPTION/" class="dropdown-item">FP12 — An exponential execution with small space</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP13_CAPTION/" class="dropdown-item">FP13 — Existence, counting and majority</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP14_CAPTION/" class="dropdown-item">FP14 — Randomness and one-sided errors</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP15_CAPTION/" class="dropdown-item">FP15 — Order six exposes factors of 21</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP16_CAPTION/" class="dropdown-item">FP16 — Same parity, different dependency depth</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP17_CAPTION/" class="dropdown-item">FP17 — One edge forces a complete search branch</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP18T_CAPTION/" class="dropdown-item">FP18T — A shortcut needs the triangle inequality</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP18_CAPTION/" class="dropdown-item">FP18 — Same graph, two maximal matchings</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP19_CAPTION/" class="dropdown-item">FP19 — One graph, different probability weights</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP21_CAPTION/" class="dropdown-item">FP21 — Computable translators versus oracle access</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP22_CAPTION/" class="dropdown-item">FP22 — Bounded and unbounded quantifiers</a>
+</li>
+                                </ul>
+                            </li>
+                        </ul>
+
+                    <ul class="nav navbar-nav ms-md-auto">
+                        <li class="nav-item">
+                            <a href="#" class="nav-link" data-bs-toggle="modal" data-bs-target="#mkdocs_search_modal">
+                                <i class="fa fa-search"></i> Search
+                            </a>
+                        </li>
+                            <li class="nav-item">
+                                <a rel="prev" href="../C09/" class="nav-link">
+                                    <i class="fa fa-arrow-left"></i> Previous
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a rel="next" href="../C11/" class="nav-link">
+                                    Next <i class="fa fa-arrow-right"></i>
+                                </a>
+                            </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="row">
+                    <div class="col-md-3"><div class="navbar-expand-md bs-sidebar hidden-print affix" role="complementary">
+    <div class="navbar-header">
+        <button type="button" class="navbar-toggler collapsed" data-bs-toggle="collapse" data-bs-target="#toc-collapse" title="Table of Contents">
+            <span class="fa fa-angle-down"></span>
+        </button>
+    </div>
+
+    
+    <div id="toc-collapse" class="navbar-collapse collapse card bg-body-tertiary">
+        <ul class="nav flex-column">
+            
+            <li class="nav-item" data-bs-level="1"><a href="#c10-space-how-much-must-a-computation-remember" class="nav-link">C10 — Space: How Much Must a Computation Remember?</a>
+              <ul class="nav flex-column">
+            <li class="nav-item" data-bs-level="2"><a href="#question-what-if-we-limit-memory-rather-than-time" class="nav-link">Question: what if we limit memory rather than time?</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#section-1-a-precise-space-measure" class="nav-link">Section 1 — A precise space measure</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#section-2-a-counter-that-runs-a-very-long-time" class="nav-link">Section 2 — A counter that runs a very long time</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#section-3-proven-containments" class="nav-link">Section 3 — Proven containments</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#section-4-configuration-graphs" class="nav-link">Section 4 — Configuration graphs</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#section-5-savitchs-theorem-with-the-recurrence-visible" class="nav-link">Section 5 — Savitch's theorem, with the recurrence visible</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#section-6-reachability-and-reuse" class="nav-link">Section 6 — Reachability and reuse</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#section-7-common-mistakes" class="nav-link">Section 7 — Common mistakes</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#exercises" class="nav-link">Exercises</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#further-reading" class="nav-link">Further reading</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#map-update" class="nav-link">Map update</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#read-onward" class="nav-link">Read onward</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+              </ul>
+            </li>
+        </ul>
+    </div>
+</div></div>
+                    <div class="col-md-9" role="main">
+
+<h1 id="c10-space-how-much-must-a-computation-remember">C10 — Space: How Much Must a Computation Remember?</h1>
+<p><strong>Prerequisites:</strong> C01–C05, with C04's verifier interpretation of NP.</p>
+<h2 id="question-what-if-we-limit-memory-rather-than-time">Question: what if we limit memory rather than time?</h2>
+<p>Imagine a traveler crossing a maze who can make millions of moves while keeping only a small notebook. The number of moves is a <strong>time</strong> cost; the maximum amount written in the notebook at any moment is a <strong>space</strong> cost. Erasing and reusing pages can keep space small without making the route short.</p>
+<p>For a computer, space is not the size of every transient intermediate value summed over all steps. It is how much working information is simultaneously available. This makes it a distinct resource, with its own classes and proof techniques.</p>
+<h2 id="section-1-a-precise-space-measure">Section 1 — A precise space measure</h2>
+<p>Use a deterministic Turing machine with a read-only input tape and one or more read-write work tapes. On an input <span class="arithmatex">\(x\)</span> of length <span class="arithmatex">\(n\)</span>, its <em>work space</em> is the number of distinct work-tape cells visited. An <span class="arithmatex">\(s(n)\)</span>-space machine uses at most <span class="arithmatex">\(O(s(n))\)</span> such cells on every length-<span class="arithmatex">\(n\)</span> input. Input symbols themselves are not charged, but positions, control state and scratch memory follow the model's specified accounting conventions.</p>
+<p>Let <span class="arithmatex">\(DSPACE(s(n))\)</span> denote languages decided using deterministic <span class="arithmatex">\(O(s(n))\)</span> space. Define</p>
+<div class="arithmatex">\[
+PSPACE=\bigcup_{k\ge1} DSPACE(n^k).
+\]</div>
+<p>Likewise <span class="arithmatex">\(NSPACE(s(n))\)</span> allows nondeterministic branching while retaining the same space accounting on every computation path, and <span class="arithmatex">\(NPSPACE\)</span> is the union of nondeterministic polynomial-space classes. We assume standard constructibility conditions whenever theorems require them.</p>
+<h2 id="section-2-a-counter-that-runs-a-very-long-time">Section 2 — A counter that runs a very long time</h2>
+<p>Take a binary integer <span class="arithmatex">\(N=2^k\)</span>, represented in <span class="arithmatex">\(k+1\)</span> bits. Starting from zero, execute exactly <span class="arithmatex">\(N=2^k\)</span> loop iterations, incrementing a <span class="arithmatex">\(k\)</span>-bit counter modulo <span class="arithmatex">\(N\)</span> once in each iteration. This performs <span class="arithmatex">\(2^k\)</span> increments while reusing <span class="arithmatex">\(O(k)\)</span> work bits; the final value wraps to zero. In contrast, incrementing from 0 and <strong>stopping upon first reaching <span class="arithmatex">\(N-1\)</span></strong> would take only <span class="arithmatex">\(N-1\)</span> increments. It is a concrete example that <strong>exponential time can coexist with linear space</strong>.</p>
+<p>Do not interpret this as a lower bound: someone asked to compute the final value might devise a more direct algorithm. The point is about resource usage <em>of this particular computation</em>, not intrinsic task difficulty.</p>
+<h2 id="section-3-proven-containments">Section 3 — Proven containments</h2>
+<p><strong>Theorem. <span class="arithmatex">\(P\subseteq PSPACE\)</span>.</strong></p>
+<p><strong>Proof.</strong> On every execution step, a Turing machine can visit at most a constant number of previously unvisited work-tape cells. Thus a deterministic algorithm that takes <span class="arithmatex">\(O(n^c)\)</span> time visits <span class="arithmatex">\(O(n^c)\)</span> cells. Polynomial-time decision languages therefore belong to PSPACE. <span class="arithmatex">\(\square\)</span></p>
+<p><strong>Proposition. <span class="arithmatex">\(NP\subseteq NPSPACE\)</span>.</strong> Each accepting or rejecting branch of a polynomial-time nondeterministic machine can touch only polynomially many work cells. This observation is independent of whether that machine has exponentially many possible branches.</p>
+<p>The more surprising bridge from nondeterministic to deterministic space is Savitch's theorem.</p>
+<h2 id="section-4-configuration-graphs">Section 4 — Configuration graphs</h2>
+<p>A <strong>configuration</strong> records enough information to resume a machine: current control state, work-tape contents within the space bound, work-tape head positions, and the location on the read-only input. With <span class="arithmatex">\(s(n)\ge\log n\)</span>, these configurations can be encoded in <span class="arithmatex">\(O(s(n))\)</span> bits for a fixed finite-tape machine, yielding at most</p>
+<div class="arithmatex">\[
+K=2^{O(s(n))}
+\]</div>
+<p>different configurations.</p>
+<p>Nondeterministic acceptance of an input is therefore equivalent to reachability in a finite directed graph whose vertices are machine configurations and whose edges are legal one-step transitions. A graph may have exponentially many vertices without any single configuration being exponentially long.</p>
+<p><strong>Finite path observation.</strong> If there is a path from start configuration to an accepting configuration, there is a simple path of fewer than <span class="arithmatex">\(K\)</span> edges. Removing cycles from a walk preserves the endpoints. Thus we need to test reachability only up to an exponentially large bound, not simulate all paths forever.</p>
+<h2 id="section-5-savitchs-theorem-with-the-recurrence-visible">Section 5 — Savitch's theorem, with the recurrence visible</h2>
+<p><strong>Theorem (Savitch).</strong> If <span class="arithmatex">\(s(n)\ge\log n\)</span> is space-constructible, then</p>
+<div class="arithmatex">\[
+NSPACE(s(n))\subseteq DSPACE(s(n)^2).
+\]</div>
+<p><strong>Proof sketch with resource accounting.</strong> Define <span class="arithmatex">\(R(u,v,j)\)</span> to mean that a configuration <span class="arithmatex">\(v\)</span> is reachable from configuration <span class="arithmatex">\(u\)</span> in <strong>at most <span class="arithmatex">\(2^j\)</span> steps</strong>. For <span class="arithmatex">\(j=0\)</span>, check whether <span class="arithmatex">\(u=v\)</span> or whether one legal transition connects <span class="arithmatex">\(u\)</span> to <span class="arithmatex">\(v\)</span>. For <span class="arithmatex">\(j&gt;0\)</span>, search through all possible midpoint configurations <span class="arithmatex">\(m\)</span>, accepting if</p>
+<div class="arithmatex">\[
+R(u,m,j-1)\ \land\ R(m,v,j-1).
+\]</div>
+<p>A path of at most <span class="arithmatex">\(2^j\)</span> edges can be broken into two pieces of at most <span class="arithmatex">\(2^{j-1}\)</span> edges each; a shorter path can use its endpoint as a midpoint where needed. Conversely, concatenating two such subpaths produces a path of at most <span class="arithmatex">\(2^j\)</span> edges. That proves the recurrence's correctness.</p>
+<p>Enumerate accepting configurations <span class="arithmatex">\(v\)</span> one at a time and test <span class="arithmatex">\(R\)</span> from the start to each <span class="arithmatex">\(v\)</span>. With <span class="arithmatex">\(K=2^{O(s(n))}\)</span> configurations, choose <span class="arithmatex">\(j\)</span> so that <span class="arithmatex">\(2^j\)</span> covers the configuration bound. This takes <span class="arithmatex">\(j=O(s(n))\)</span>. The recursive depth is <span class="arithmatex">\(O(s(n))\)</span>. At each level, keep a constant number of <span class="arithmatex">\(O(s(n))\)</span>-bit configurations and counters while reusing space after a recursive call. Total work space is therefore <span class="arithmatex">\(O(s(n)^2)\)</span>. The algorithm may re-examine many midpoints and use enormous time; Savitch's theorem claims <strong>space</strong>, not time, efficiency.</p>
+<p>The proof can be made fully formal by encoding configurations, midpoint enumeration, and the base-case transition test. This chapter provides the structural core; a technical appendix may supply the full machine model.</p>
+<p><strong>Corollary.</strong> <span class="arithmatex">\(NPSPACE=PSPACE\)</span>. Indeed, the theorem turns nondeterministic polynomial space into deterministic polynomial space, while every deterministic computation is also nondeterministic. Consequently</p>
+<div class="arithmatex">\[
+P\subseteq NP\subseteq PSPACE.
+\]</div>
+<p><strong>Epistemic caution:</strong> None of these inclusions is known to be strict. Do not interpret a nested diagram as evidence for <span class="arithmatex">\(P\ne NP\)</span> or <span class="arithmatex">\(NP\ne PSPACE\)</span>.</p>
+<h2 id="section-6-reachability-and-reuse">Section 6 — Reachability and reuse</h2>
+<p>Consider directed reachability: from a given vertex <span class="arithmatex">\(s\)</span>, is there a path to <span class="arithmatex">\(t\)</span>? Standard graph search can mark reached vertices and uses polynomial space relative to the input graph. A different algorithm can explore possible paths in a depth-first manner and overwrite its working representation when backtracking. Either way, space counts <strong>maximum concurrent state</strong>, not the number of states explored over the full run.</p>
+<p>Savitch's algorithm generalizes this idea: instead of saving an entire witness path, it asks recursively whether <em>some midpoint</em> divides a shorter reachability question into two. C11 will use quantified Boolean formulas to give a canonical PSPACE-complete setting; we are not assuming that completeness result here.</p>
+<h3 id="return-to-the-five-vertex-graph">Return to the five-vertex graph</h3>
+<p>Use the graph of C03, with arcs <span class="arithmatex">\(a\to b\)</span>, <span class="arithmatex">\(b\to c\)</span>, <span class="arithmatex">\(c\to d\)</span>, <span class="arithmatex">\(a\to e\)</span>. Breadth-first search stores a discovered set and a queue. A nondeterministic algorithm instead keeps a current vertex and a counter, guesses an outgoing edge and accepts on reaching the target. A simple path has at most <span class="arithmatex">\(m-1\)</span> edges on an <span class="arithmatex">\(m\)</span>-vertex graph, so every branch stops after that many guesses. Vertex indices and the counter need <span class="arithmatex">\(O(\log m)\)</span> bits; adjacency can be checked by scanning the read-only explicit encoding. For this classification take the standard explicit numbered adjacency matrix encoding (whose format can also be validated in logarithmic space by repeated scans and counters); reject malformed inputs. The machine accepts immediately if source equals target. Thus directed reachability belongs to NL, nondeterministic logarithmic space in the encoded input length.</p>
+<p>For this graph, <span class="arithmatex">\(R(a,d,2)\)</span> is true: use midpoint <span class="arithmatex">\(c\)</span>. The subquery <span class="arithmatex">\(R(a,c,1)\)</span> uses <span class="arithmatex">\(b\)</span>; <span class="arithmatex">\(R(c,d,1)\)</span> can use <span class="arithmatex">\(d\)</span>, since a zero-length second path is allowed. In contrast <span class="arithmatex">\(R(e,a,2)\)</span> is false. The only vertex reachable from <span class="arithmatex">\(e\)</span> is <span class="arithmatex">\(e\)</span> itself, and <span class="arithmatex">\(R(e,a,1)\)</span> is false. The recurrence enumerates midpoints and needs only one active recursive subquery at a time, not a stored tree of all witnesses.</p>
+<p>This is the same decision task as C03, with three different ways of accounting for memory. The configuration-graph argument also transports any logarithmic-space nondeterministic computation into directed reachability: enumerate its polynomially many configurations and legal edges, add an accepting sink, and name the start and sink. A logarithmic-space translator can enumerate configuration pairs and test local transitions using logarithmic-size records; it need not store the output graph on its work tape. Consequently directed reachability is NL-complete under logspace many-one reductions for the standard explicit model. This completeness result is sharper than the earlier membership in P. It does not assert that L and NL differ.</p>
+<p><img alt="The a to d query with a four-edge allowance splits at c into a to c with allowance two and c to d with allowance two. Those split at b and d respectively, giving the base cases a to b, b to c, c to d and d to d. The last is a zero-length path." src="../../figures/generated/FP10.svg" /></p>
+<p><em>Figure FP10.</em> The same small graph exposes the midpoint recursion. <a href="../../figures/FP10_CAPTION/">Caption and scope</a>.</p>
+<h2 id="section-7-common-mistakes">Section 7 — Common mistakes</h2>
+<p><strong>“Long computations need large memories.”</strong> Not when memory can be overwritten. A fixed-size binary counter may be updated very many times.</p>
+<p><strong>“PSPACE is strictly harder than NP.”</strong> The proved result is containment <span class="arithmatex">\(NP\subseteq PSPACE\)</span>, not separation.</p>
+<p><strong>“The configuration graph is exponentially large, so Savitch needs exponential space.”</strong> Its vertices are considered one at a time; recursion depth and per-frame storage control the space.</p>
+<p><strong>“Polynomial space implies practical solvability.”</strong> An algorithm consuming an astronomical number of steps can satisfy a polynomial-space bound.</p>
+<h2 id="exercises">Exercises</h2>
+<ol>
+<li>Give a counting program that takes <span class="arithmatex">\(2^{100}\)</span> increments but keeps <span class="arithmatex">\(O(100)\)</span> bits of counter space. Specify what is counted as input and work memory.</li>
+<li>Prove <span class="arithmatex">\(P\subseteq PSPACE\)</span> directly from the number of machine steps.</li>
+<li>Explain why the number of configurations is exponential in <span class="arithmatex">\(s(n)\)</span> even though each configuration has <span class="arithmatex">\(O(s(n))\)</span> bits.</li>
+<li>Expand <span class="arithmatex">\(R(u,v,2)\)</span> using the midpoint recurrence. Explain the base case and why using <em>at most</em> <span class="arithmatex">\(2^j\)</span> steps matters.</li>
+<li>Estimate the recursion depth when the configuration graph has <span class="arithmatex">\(2^{100}\)</span> nodes, and compare it to the number of nodes.</li>
+<li>Identify the unjustified assertion in “Savitch proves <span class="arithmatex">\(NP\)</span> is strictly contained in <span class="arithmatex">\(PSPACE\)</span>.”</li>
+</ol>
+<p><img alt="Wolfram vector schematic showing bounded reachability split through a midpoint configuration, with two shorter path bounds and reusable workspace." src="../../figures/generated/F4_3_savitch_midpoint.svg" /></p>
+<p><em>Figure F4.3.</em> The midpoint search trades time for memory; see <a href="../../figures/F4_3_CAPTION/">mathematical caption and assumptions</a>.</p>
+<h2 id="further-reading">Further reading</h2>
+<p>Walter J. Savitch, <em>Relationships between Nondeterministic and Deterministic Tape Complexities</em> (1970), <a href="https://doi.org/10.1016/S0022-0000(70)80006-X">DOI:10.1016/S0022-0000(70)80006-X</a>, for the classical space-simulation theorem and its conditions.</p>
+<h2 id="map-update">Map update</h2>
+<p>The Atlas now distinguishes <strong>elapsed computation</strong> from <strong>simultaneously stored information</strong>. The same problem may look very different under time and space limits; proved inclusions do not settle whether classes coincide.</p>
+<p>F4.3 shows midpoint recursion and reuse of workspace, not a polynomial-time algorithm.</p>
+<p><strong>Exit test:</strong> Explain precisely how a polynomial-space algorithm could explore exponentially many configurations without remembering them all at once.</p>
+<h2 id="read-onward">Read onward</h2>
+<p>Configuration graphs let us reason about a computation without retaining its entire execution history. Chapter 11 uses that kind of reuse in the recursive evaluation of quantified games.</p>
+<p><a href="../C11/">Continue to Chapter 11</a></p></div>
+            </div>
+        </div>
+
+        <footer class="col-md-12">
+            <hr>
+            <p>Documentation built with <a href="https://www.mkdocs.org/">MkDocs</a>.</p>
+        </footer>
+        <script src="../../js/bootstrap.bundle.min.js"></script>
+        <script>
+            var base_url = "../..",
+                shortcuts = {"help": 191, "next": 78, "previous": 80, "search": 83};
+        </script>
+        <script src="../../js/base.js"></script>
+        <script src="../../assets/mathjax-3.2.2-tex-mml-svg.js"></script>
+        <script src="../../search/main.js"></script>
+
+        <div class="modal" id="mkdocs_search_modal" tabindex="-1" role="dialog" aria-labelledby="searchModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="searchModalLabel">Search</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p>From here you can search these documents. Enter your search terms below.</p>
+                <form>
+                    <div class="form-group">
+                        <input type="search" class="form-control" placeholder="Search..." id="mkdocs-search-query" title="Type search term here">
+                    </div>
+                </form>
+                <div id="mkdocs-search-results" data-no-results-text="No results found"></div>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div><div class="modal" id="mkdocs_keyboard_modal" tabindex="-1" role="dialog" aria-labelledby="keyboardModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="keyboardModalLabel">Keyboard Shortcuts</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th style="width: 20%;">Keys</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="help shortcut"><kbd>?</kbd></td>
+                    <td>Open this help</td>
+                  </tr>
+                  <tr>
+                    <td class="next shortcut"><kbd>n</kbd></td>
+                    <td>Next page</td>
+                  </tr>
+                  <tr>
+                    <td class="prev shortcut"><kbd>p</kbd></td>
+                    <td>Previous page</td>
+                  </tr>
+                  <tr>
+                    <td class="search shortcut"><kbd>s</kbd></td>
+                    <td>Search</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div>
+
+    </body>
+</html>

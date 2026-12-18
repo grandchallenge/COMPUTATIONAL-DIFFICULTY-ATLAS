@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        
+        
+        
+        <link rel="shortcut icon" href="../../img/favicon.ico">
+        <title>C17 — Parameterized Complexity: Which Part of the Input Is Difficult? - Computational Difficulty Atlas</title>
+        <link href="../../css/bootstrap.min.css" rel="stylesheet">
+        <link href="../../css/fontawesome.min.css" rel="stylesheet">
+        <link href="../../css/brands.min.css" rel="stylesheet">
+        <link href="../../css/solid.min.css" rel="stylesheet">
+        <link href="../../css/v4-font-face.min.css" rel="stylesheet">
+        <link href="../../css/base.css" rel="stylesheet">
+        <link id="hljs-light" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" >
+        <link id="hljs-dark" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github-dark.min.css" disabled>
+        <link href="../../assets/keystone-review.css" rel="stylesheet">
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+        <script>hljs.highlightAll();</script> 
+    </head>
+
+    <body>
+        <div class="navbar fixed-top navbar-expand-lg navbar-dark bg-primary">
+            <div class="container">
+                <a class="navbar-brand" href="../..">Computational Difficulty Atlas</a>
+                <!-- Expander button -->
+                <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar-collapse" aria-controls="navbar-collapse" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- Expanded navigation -->
+                <div id="navbar-collapse" class="navbar-collapse collapse">
+                        <!-- Main navigation -->
+                        <ul class="nav navbar-nav">
+                            <li class="nav-item">
+                                <a href="../.." class="nav-link">A Mathematical Atlas of Computational Difficulty</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../solutions/" class="nav-link">Worked solutions to the transfer workshop</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../workshop/" class="nav-link">The transfer workshop</a>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle active" aria-current="page" role="button" data-bs-toggle="dropdown"  aria-expanded="false">Chapters</a>
+                                <ul class="dropdown-menu">
+                                    
+<li>
+    <a href="../C01/" class="dropdown-item">C01 — What Is a Computational Problem?</a>
+</li>
+                                    
+<li>
+    <a href="../C02/" class="dropdown-item">C02 — Algorithms, Cost Models, and Asymptotics</a>
+</li>
+                                    
+<li>
+    <a href="../C03/" class="dropdown-item">C03 — Efficient Computation and the Class P</a>
+</li>
+                                    
+<li>
+    <a href="../C04/" class="dropdown-item">C04 — Verification, Certificates, and NP</a>
+</li>
+                                    
+<li>
+    <a href="../C05/" class="dropdown-item">C05 — Reductions: Translating Problems, Transporting Difficulty</a>
+</li>
+                                    
+<li>
+    <a href="../C06/" class="dropdown-item">C06 — NP-Completeness: Finding the Hardest Verification Problems</a>
+</li>
+                                    
+<li>
+    <a href="../C07/" class="dropdown-item">C07 — coNP: When a Counterexample Is Easy to Check</a>
+</li>
+                                    
+<li>
+    <a href="../C08/" class="dropdown-item">C08 — P versus NP: The Boundary We Cannot Yet Draw</a>
+</li>
+                                    
+<li>
+    <a href="../C09/" class="dropdown-item">C09 — Quantifiers, Alternation, and the Polynomial Hierarchy</a>
+</li>
+                                    
+<li>
+    <a href="../C10/" class="dropdown-item">C10 — Space: How Much Must a Computation Remember?</a>
+</li>
+                                    
+<li>
+    <a href="../C11/" class="dropdown-item">C11 — Quantified Boolean Games and PSPACE-Completeness</a>
+</li>
+                                    
+<li>
+    <a href="../C12/" class="dropdown-item">C12 — Beyond Polynomial Time: Exponential Resources and Hierarchies</a>
+</li>
+                                    
+<li>
+    <a href="../C13/" class="dropdown-item">C13 — Counting Solutions: #P, the Permanent, and PP</a>
+</li>
+                                    
+<li>
+    <a href="../C14/" class="dropdown-item">C14 — Randomness as a Computational Resource</a>
+</li>
+                                    
+<li>
+    <a href="../C15/" class="dropdown-item">C15 — Quantum Computation: What Changes When the Machine Changes?</a>
+</li>
+                                    
+<li>
+    <a href="../C16/" class="dropdown-item">C16 — Parallel Computation: Work, Depth, NC, and P-Completeness</a>
+</li>
+                                    
+<li>
+    <a href="./" class="dropdown-item active" aria-current="page">C17 — Parameterized Complexity: Which Part of the Input Is Difficult?</a>
+</li>
+                                    
+<li>
+    <a href="../C18/" class="dropdown-item">C18 — Approximation: How Close Is Close Enough?</a>
+</li>
+                                    
+<li>
+    <a href="../C19/" class="dropdown-item">C19 — Average-Case Complexity: Difficulty Under Which Distribution?</a>
+</li>
+                                    
+<li>
+    <a href="../C20/" class="dropdown-item">C20 — Decidability: Where Computation Ends</a>
+</li>
+                                    
+<li>
+    <a href="../C21/" class="dropdown-item">C21 — Reductions Beyond Decidability</a>
+</li>
+                                    
+<li>
+    <a href="../C22/" class="dropdown-item">C22 — The Arithmetical Hierarchy: Layers of Unsolvability</a>
+</li>
+                                    
+<li>
+    <a href="../C23/" class="dropdown-item">C23 — The Atlas: A Multidimensional Map of Computational Difficulty</a>
+</li>
+                                </ul>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown"  aria-expanded="false">Figures</a>
+                                <ul class="dropdown-menu">
+                                    
+<li>
+    <a href="../../figures/F15_1_CAPTION/" class="dropdown-item">Figure F15.1 — Classical and quantum unstructured-search query scaling</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F23_1_CAPTION/" class="dropdown-item">F23.1 — Class containment</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F23_2_CAPTION/" class="dropdown-item">F23.2 — Reduction relations</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F23_3_CAPTION/" class="dropdown-item">F23.3 — Resource coordinates</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F23_4_CAPTION/" class="dropdown-item">F23.4 — Proved separations</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F23_5_CAPTION/" class="dropdown-item">F23.5 — Open relationships</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F23_6_CAPTION/" class="dropdown-item">F23.6 — Practical solvability</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F23_7_CAPTION/" class="dropdown-item">F23.7 — Computability and verification</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F2_1_CAPTION/" class="dropdown-item">F2.1 — A reduction is an executable translation</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F3_1_CAPTION/" class="dropdown-item">Figure F3.1 — One setting, several computational problems</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F3_2_CAPTION/" class="dropdown-item">F3.2 — Certificates and deterministic verification</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F4_3_CAPTION/" class="dropdown-item">F4.3 — A midpoint makes reachability recursive</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F6_2_CAPTION/" class="dropdown-item">F6.2 — Diagonal contradiction for the universal halting decider</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP02_CAPTION/" class="dropdown-item">FP02 — Growth in abstract steps</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP03_CAPTION/" class="dropdown-item">FP03 — Reachability by breadth-first layers</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP06_CAPTION/" class="dropdown-item">FP06 — A clause-occurrence clique witness</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP07_CAPTION/" class="dropdown-item">FP07 — Witnesses for SAT and non-tautology</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP08_CAPTION/" class="dropdown-item">FP08 — A conditional search algorithm</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP09_CAPTION/" class="dropdown-item">FP09 — Quantifier order and dependency</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP10_CAPTION/" class="dropdown-item">FP10 — A midpoint proof for one reachable pair</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP11_CAPTION/" class="dropdown-item">FP11 — Winning responses in a quantified game</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP12_CAPTION/" class="dropdown-item">FP12 — An exponential execution with small space</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP13_CAPTION/" class="dropdown-item">FP13 — Existence, counting and majority</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP14_CAPTION/" class="dropdown-item">FP14 — Randomness and one-sided errors</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP15_CAPTION/" class="dropdown-item">FP15 — Order six exposes factors of 21</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP16_CAPTION/" class="dropdown-item">FP16 — Same parity, different dependency depth</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP17_CAPTION/" class="dropdown-item">FP17 — One edge forces a complete search branch</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP18T_CAPTION/" class="dropdown-item">FP18T — A shortcut needs the triangle inequality</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP18_CAPTION/" class="dropdown-item">FP18 — Same graph, two maximal matchings</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP19_CAPTION/" class="dropdown-item">FP19 — One graph, different probability weights</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP21_CAPTION/" class="dropdown-item">FP21 — Computable translators versus oracle access</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP22_CAPTION/" class="dropdown-item">FP22 — Bounded and unbounded quantifiers</a>
+</li>
+                                </ul>
+                            </li>
+                        </ul>
+
+                    <ul class="nav navbar-nav ms-md-auto">
+                        <li class="nav-item">
+                            <a href="#" class="nav-link" data-bs-toggle="modal" data-bs-target="#mkdocs_search_modal">
+                                <i class="fa fa-search"></i> Search
+                            </a>
+                        </li>
+                            <li class="nav-item">
+                                <a rel="prev" href="../C16/" class="nav-link">
+                                    <i class="fa fa-arrow-left"></i> Previous
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a rel="next" href="../C18/" class="nav-link">
+                                    Next <i class="fa fa-arrow-right"></i>
+                                </a>
+                            </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="row">
+                    <div class="col-md-3"><div class="navbar-expand-md bs-sidebar hidden-print affix" role="complementary">
+    <div class="navbar-header">
+        <button type="button" class="navbar-toggler collapsed" data-bs-toggle="collapse" data-bs-target="#toc-collapse" title="Table of Contents">
+            <span class="fa fa-angle-down"></span>
+        </button>
+    </div>
+
+    
+    <div id="toc-collapse" class="navbar-collapse collapse card bg-body-tertiary">
+        <ul class="nav flex-column">
+            
+            <li class="nav-item" data-bs-level="1"><a href="#c17-parameterized-complexity-which-part-of-the-input-is-difficult" class="nav-link">C17 — Parameterized Complexity: Which Part of the Input Is Difficult?</a>
+              <ul class="nav flex-column">
+            <li class="nav-item" data-bs-level="2"><a href="#question-what-if-the-difficult-part-of-an-enormous-input-is-small" class="nav-link">Question: what if the difficult part of an enormous input is small?</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#section-1-two-size-measures" class="nav-link">Section 1 — Two size measures</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#section-2-vertex-cover-a-branching-proof" class="nav-link">Section 2 — Vertex cover: a branching proof</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#section-3-parameter-preserving-reductions" class="nav-link">Section 3 — Parameter-preserving reductions</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#section-4-the-w-hierarchy" class="nav-link">Section 4 — The W hierarchy</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#common-mistake" class="nav-link">Common mistake</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#exercises" class="nav-link">Exercises</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#primary-sources-and-boundaries" class="nav-link">Primary sources and boundaries</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#map-update" class="nav-link">Map update</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#read-onward" class="nav-link">Read onward</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+              </ul>
+            </li>
+        </ul>
+    </div>
+</div></div>
+                    <div class="col-md-9" role="main">
+
+<h1 id="c17-parameterized-complexity-which-part-of-the-input-is-difficult">C17 — Parameterized Complexity: Which Part of the Input Is Difficult?</h1>
+<p><strong>Prerequisites:</strong> C02, C03, C05, C06.</p>
+<h2 id="question-what-if-the-difficult-part-of-an-enormous-input-is-small">Question: what if the difficult part of an enormous input is small?</h2>
+<p>A network has a million vertices but we seek at most five vertices touching every edge. Enumerating five-element subsets may be prohibitive. Can we make the exponential cost depend only on five?</p>
+<h2 id="section-1-two-size-measures">Section 1 — Two size measures</h2>
+<p>A parameterized decision problem is a language of pairs <span class="arithmatex">\((x,k)\)</span>, with nonnegative integer parameter <span class="arithmatex">\(k\)</span>. Use an explicit effective binary encoding of the pair and let <span class="arithmatex">\(n\)</span> denote its total length, including the encoding of <span class="arithmatex">\(k\)</span>. FPT allows time <span class="arithmatex">\(f(k)(n+1)^c\)</span> for computable <span class="arithmatex">\(f\)</span> and constant <span class="arithmatex">\(c\)</span> independent of <span class="arithmatex">\(k\)</span>. XP allows <span class="arithmatex">\(f(k)(n+1)^{g(k)}\)</span> for computable <span class="arithmatex">\(f,g\)</span>. FPT is contained in XP. A bound <span class="arithmatex">\(n^k\)</span> is XP, not an FPT guarantee. Polynomial time on each fixed slice does not alone give uniform FPT.</p>
+<p>For the bound <span class="arithmatex">\((n+1)^k\)</span> itself, no computable prefactor <span class="arithmatex">\(f(k)\)</span> can turn it into <span class="arithmatex">\(f(k)(n+1)^c\)</span> for one constant <span class="arithmatex">\(c\)</span>: fix an integer <span class="arithmatex">\(k&gt;c\)</span>, divide by <span class="arithmatex">\((n+1)^c\)</span>, and let <span class="arithmatex">\(n\)</span> grow. The ratio <span class="arithmatex">\((n+1)^{k-c}\)</span> eventually exceeds the fixed number <span class="arithmatex">\(f(k)\)</span>. This proves a fact about the displayed bound, not a lower bound on algorithms for the problem. An entirely different algorithm may avoid enumeration.</p>
+<h2 id="section-2-vertex-cover-a-branching-proof">Section 2 — Vertex cover: a branching proof</h2>
+<p>For an explicit undirected simple graph <span class="arithmatex">\(G\)</span>, ask if a set of at most <span class="arithmatex">\(k\)</span> vertices meets every edge. Reject negative budget; accept an edgeless graph; reject budget zero with an edge. Otherwise choose edge <span class="arithmatex">\(uv\)</span>. Every cover contains <span class="arithmatex">\(u\)</span> or <span class="arithmatex">\(v\)</span>. Recurse on <span class="arithmatex">\((G-u,k-1)\)</span> and <span class="arithmatex">\((G-v,k-1)\)</span>, accepting if either accepts.</p>
+<p>Induction proves correctness: every cover supplies one branch; every reduced cover extends by the chosen endpoint. For a nonnegative initial budget, depth is at most <span class="arithmatex">\(k\)</span>, so there are at most <span class="arithmatex">\(2^{k+1}-1\)</span> recursive nodes. Each node costs polynomial time in the original pair encoding; deletion never enlarges the graph. Reject malformed encodings in the total decision language. Thus VERTEX COVER is FPT despite ordinary NP-completeness.</p>
+<p>For path <span class="arithmatex">\(1-2-3-4\)</span>, choose vertex 2 from edge 12, then vertex 3 from edge 34. Budget two succeeds. Budget one fails because edges 12 and 34 are disjoint.</p>
+<h3 id="a-complete-decision-trace">A complete decision trace</h3>
+<p>Keep the four-vertex path <span class="arithmatex">\(1-2-3-4\)</span> as a running example. Choose the leftmost remaining edge at each node and try its smaller endpoint first.</p>
+<ul>
+<li>Budget one: choosing 1 leaves edges 23 and 34; choosing 2 leaves edge 34. Both residual budgets are zero, so both branches reject.</li>
+<li>Budget two: choosing 1 leaves the path 2–3–4. Choosing 2 next leaves edge 34 and fails; choosing 3 next covers both residual edges and succeeds. Thus <span class="arithmatex">\(\{1,3\}\)</span> is a witness. A different branch finds <span class="arithmatex">\(\{2,3\}\)</span>.</li>
+</ul>
+<p>Why is the first result a proof of impossibility rather than a failed search? Every cover of the first edge contains at least one endpoint; the two branches exhaust the possibilities. Why does the second result not require examining every subset? One successful branch suffices for an existential decision. Recording the selected endpoints reconstructs a cover.</p>
+<p>The disjoint edges 12 and 34 require two distinct covering vertices, so the optimum is at least two. Together with the exhibited cover this proves that the optimum is exactly two. Chapter 18 uses this same lower-bound mechanism without exhaustive branching.</p>
+<p><img alt="On the path 1–2–3–4, budget two. Choosing vertex 1 leaves edges 23 and 34; selecting vertex 2 leaves edge 34 with zero budget (NO), while selecting vertex 3 covers both (YES). Choosing vertex 2 first leaves edge 34, for which either endpoint suffices. Every cover must choose an endpoint of the selected edge. The tree represents exact logical alternatives, not measured running time." src="../../figures/generated/FP17.svg" /></p>
+<p><em>Figure FP17.</em> <a href="../../figures/FP17_CAPTION/">Caption and source scope</a>.</p>
+<h2 id="section-3-parameter-preserving-reductions">Section 3 — Parameter-preserving reductions</h2>
+<p>An FPT reduction preserves membership, runs in FPT time, and bounds the output parameter by a computable function of the input parameter. Composition preserves FPT: output length is bounded by construction time and the target parameter factor can be bounded by a computable maximum over the allowed values.</p>
+<h3 id="returning-to-completeness">Returning to completeness</h3>
+<p>The graph reductions of Chapter 6 also illuminate the new resource contract. For a graph <span class="arithmatex">\(G\)</span> on <span class="arithmatex">\(m\)</span> vertices, a set is a vertex cover exactly when its complement is independent. An independent set in <span class="arithmatex">\(G\)</span> is a clique in the complement graph <span class="arithmatex">\(\overline G\)</span>. Hence, for <span class="arithmatex">\(0\le k\le m\)</span>, a clique of size at least <span class="arithmatex">\(k\)</span> in <span class="arithmatex">\(G\)</span> exists exactly when <span class="arithmatex">\(\overline G\)</span> has a cover of size at most <span class="arithmatex">\(m-k\)</span>. This is a polynomial many-one reduction (map malformed instances or thresholds greater than <span class="arithmatex">\(m\)</span> to a single edge with budget zero, and valid zero thresholds to an edgeless graph with budget zero). Since a proposed cover is efficiently checked, the completeness of CLIQUE from Chapter 6 proves ordinary NP-completeness of VERTEX COVER.</p>
+<p>But <span class="arithmatex">\(m-k\)</span> need not be bounded by any function of <span class="arithmatex">\(k\)</span> alone. This particular translation therefore does not establish an FPT reduction from size-parameterized CLIQUE to budget-parameterized VERTEX COVER. The same translation that carries ordinary hardness may fail to preserve the coordinate that makes an algorithm useful.</p>
+<h2 id="section-4-the-w-hierarchy">Section 4 — The W hierarchy</h2>
+<p>Weighted Boolean circuit satisfiability asks for exactly <span class="arithmatex">\(k\)</span> true input bits. Use AND and OR gates and unary NOT gates. Call a gate large if its fan-in exceeds two. Weft is the maximum number of large gates on any input-to-output path. For each fixed <span class="arithmatex">\(t\)</span>, W[<span class="arithmatex">\(t\)</span>] consists of parameterized problems FPT-reducible to weighted satisfiability of circuits with weft at most <span class="arithmatex">\(t\)</span> and a constant depth bound independent of the input and parameter (the bound may depend on the reduction). Weighted satisfiability is parameterized by the requested number of true input bits. Imported results give FPT <span class="arithmatex">\(\subseteq\)</span> W[1] <span class="arithmatex">\(\subseteq\)</span> W[2] <span class="arithmatex">\(\subseteq\)</span> XP; CLIQUE parameterized by size is W[1]-complete, DOMINATING SET by size is W[2]-complete. FPT = W[1] is open. No adjacent strictness is asserted. Enumerating <span class="arithmatex">\(k\)</span> vertices gives CLIQUE an XP upper bound, not a lower bound.</p>
+<h2 id="common-mistake">Common mistake</h2>
+<p>A parameter is useful only in conjunction with its actual size and the chosen encoding. The exponential factor in an FPT bound may still be enormous; and changing from an input-size parameter to a structural parameter changes the problem being analyzed.</p>
+<h2 id="exercises">Exercises</h2>
+<ol>
+<li>Run the branching algorithm on a triangle at budgets one and two.</li>
+<li>Prove deletion of isolated vertices preserves the answer.</li>
+<li>Explain why <span class="arithmatex">\(n^k\)</span> is not an FPT bound as written.</li>
+<li>Why does FPT CLIQUE collapse FPT and W[1], but not immediately prove P = NP?</li>
+</ol>
+<h2 id="primary-sources-and-boundaries">Primary sources and boundaries</h2>
+<p>Downey and Fellows, <em>Fixed-Parameter Tractability and Completeness II: On Completeness for W[1]</em>, <a href="https://homepages.ecs.vuw.ac.nz/~downey/publications/">author archive</a>; <em>Fundamentals of Parameterized Complexity</em>, <a href="https://doi.org/10.1007/978-1-4471-5559-1">DOI</a>. Branching is proved here; hierarchy theorems are imported.</p>
+<h2 id="map-update">Map update</h2>
+<p>Add parameter dependence. SAT is FPT in its distinct variable count by enumeration; this does not give polynomial time when that count grows.</p>
+<h2 id="read-onward">Read onward</h2>
+<p>The branching algorithm for vertex cover is exact and parameterized by the budget. Chapter 18 returns to the very same graph problem, now asking for a feasible solution with a guaranteed ratio instead of an exact decision.</p>
+<p><a href="../C18/">Continue to Chapter 18</a></p></div>
+            </div>
+        </div>
+
+        <footer class="col-md-12">
+            <hr>
+            <p>Documentation built with <a href="https://www.mkdocs.org/">MkDocs</a>.</p>
+        </footer>
+        <script src="../../js/bootstrap.bundle.min.js"></script>
+        <script>
+            var base_url = "../..",
+                shortcuts = {"help": 191, "next": 78, "previous": 80, "search": 83};
+        </script>
+        <script src="../../js/base.js"></script>
+        <script src="../../assets/mathjax-3.2.2-tex-mml-svg.js"></script>
+        <script src="../../search/main.js"></script>
+
+        <div class="modal" id="mkdocs_search_modal" tabindex="-1" role="dialog" aria-labelledby="searchModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="searchModalLabel">Search</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p>From here you can search these documents. Enter your search terms below.</p>
+                <form>
+                    <div class="form-group">
+                        <input type="search" class="form-control" placeholder="Search..." id="mkdocs-search-query" title="Type search term here">
+                    </div>
+                </form>
+                <div id="mkdocs-search-results" data-no-results-text="No results found"></div>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div><div class="modal" id="mkdocs_keyboard_modal" tabindex="-1" role="dialog" aria-labelledby="keyboardModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="keyboardModalLabel">Keyboard Shortcuts</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th style="width: 20%;">Keys</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="help shortcut"><kbd>?</kbd></td>
+                    <td>Open this help</td>
+                  </tr>
+                  <tr>
+                    <td class="next shortcut"><kbd>n</kbd></td>
+                    <td>Next page</td>
+                  </tr>
+                  <tr>
+                    <td class="prev shortcut"><kbd>p</kbd></td>
+                    <td>Previous page</td>
+                  </tr>
+                  <tr>
+                    <td class="search shortcut"><kbd>s</kbd></td>
+                    <td>Search</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div>
+
+    </body>
+</html>

@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        
+        
+        
+        <link rel="shortcut icon" href="../../img/favicon.ico">
+        <title>C07 — coNP: When a Counterexample Is Easy to Check - Computational Difficulty Atlas</title>
+        <link href="../../css/bootstrap.min.css" rel="stylesheet">
+        <link href="../../css/fontawesome.min.css" rel="stylesheet">
+        <link href="../../css/brands.min.css" rel="stylesheet">
+        <link href="../../css/solid.min.css" rel="stylesheet">
+        <link href="../../css/v4-font-face.min.css" rel="stylesheet">
+        <link href="../../css/base.css" rel="stylesheet">
+        <link id="hljs-light" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" >
+        <link id="hljs-dark" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github-dark.min.css" disabled>
+        <link href="../../assets/keystone-review.css" rel="stylesheet">
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+        <script>hljs.highlightAll();</script> 
+    </head>
+
+    <body>
+        <div class="navbar fixed-top navbar-expand-lg navbar-dark bg-primary">
+            <div class="container">
+                <a class="navbar-brand" href="../..">Computational Difficulty Atlas</a>
+                <!-- Expander button -->
+                <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar-collapse" aria-controls="navbar-collapse" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- Expanded navigation -->
+                <div id="navbar-collapse" class="navbar-collapse collapse">
+                        <!-- Main navigation -->
+                        <ul class="nav navbar-nav">
+                            <li class="nav-item">
+                                <a href="../.." class="nav-link">A Mathematical Atlas of Computational Difficulty</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../solutions/" class="nav-link">Worked solutions to the transfer workshop</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../workshop/" class="nav-link">The transfer workshop</a>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle active" aria-current="page" role="button" data-bs-toggle="dropdown"  aria-expanded="false">Chapters</a>
+                                <ul class="dropdown-menu">
+                                    
+<li>
+    <a href="../C01/" class="dropdown-item">C01 — What Is a Computational Problem?</a>
+</li>
+                                    
+<li>
+    <a href="../C02/" class="dropdown-item">C02 — Algorithms, Cost Models, and Asymptotics</a>
+</li>
+                                    
+<li>
+    <a href="../C03/" class="dropdown-item">C03 — Efficient Computation and the Class P</a>
+</li>
+                                    
+<li>
+    <a href="../C04/" class="dropdown-item">C04 — Verification, Certificates, and NP</a>
+</li>
+                                    
+<li>
+    <a href="../C05/" class="dropdown-item">C05 — Reductions: Translating Problems, Transporting Difficulty</a>
+</li>
+                                    
+<li>
+    <a href="../C06/" class="dropdown-item">C06 — NP-Completeness: Finding the Hardest Verification Problems</a>
+</li>
+                                    
+<li>
+    <a href="./" class="dropdown-item active" aria-current="page">C07 — coNP: When a Counterexample Is Easy to Check</a>
+</li>
+                                    
+<li>
+    <a href="../C08/" class="dropdown-item">C08 — P versus NP: The Boundary We Cannot Yet Draw</a>
+</li>
+                                    
+<li>
+    <a href="../C09/" class="dropdown-item">C09 — Quantifiers, Alternation, and the Polynomial Hierarchy</a>
+</li>
+                                    
+<li>
+    <a href="../C10/" class="dropdown-item">C10 — Space: How Much Must a Computation Remember?</a>
+</li>
+                                    
+<li>
+    <a href="../C11/" class="dropdown-item">C11 — Quantified Boolean Games and PSPACE-Completeness</a>
+</li>
+                                    
+<li>
+    <a href="../C12/" class="dropdown-item">C12 — Beyond Polynomial Time: Exponential Resources and Hierarchies</a>
+</li>
+                                    
+<li>
+    <a href="../C13/" class="dropdown-item">C13 — Counting Solutions: #P, the Permanent, and PP</a>
+</li>
+                                    
+<li>
+    <a href="../C14/" class="dropdown-item">C14 — Randomness as a Computational Resource</a>
+</li>
+                                    
+<li>
+    <a href="../C15/" class="dropdown-item">C15 — Quantum Computation: What Changes When the Machine Changes?</a>
+</li>
+                                    
+<li>
+    <a href="../C16/" class="dropdown-item">C16 — Parallel Computation: Work, Depth, NC, and P-Completeness</a>
+</li>
+                                    
+<li>
+    <a href="../C17/" class="dropdown-item">C17 — Parameterized Complexity: Which Part of the Input Is Difficult?</a>
+</li>
+                                    
+<li>
+    <a href="../C18/" class="dropdown-item">C18 — Approximation: How Close Is Close Enough?</a>
+</li>
+                                    
+<li>
+    <a href="../C19/" class="dropdown-item">C19 — Average-Case Complexity: Difficulty Under Which Distribution?</a>
+</li>
+                                    
+<li>
+    <a href="../C20/" class="dropdown-item">C20 — Decidability: Where Computation Ends</a>
+</li>
+                                    
+<li>
+    <a href="../C21/" class="dropdown-item">C21 — Reductions Beyond Decidability</a>
+</li>
+                                    
+<li>
+    <a href="../C22/" class="dropdown-item">C22 — The Arithmetical Hierarchy: Layers of Unsolvability</a>
+</li>
+                                    
+<li>
+    <a href="../C23/" class="dropdown-item">C23 — The Atlas: A Multidimensional Map of Computational Difficulty</a>
+</li>
+                                </ul>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown"  aria-expanded="false">Figures</a>
+                                <ul class="dropdown-menu">
+                                    
+<li>
+    <a href="../../figures/F15_1_CAPTION/" class="dropdown-item">Figure F15.1 — Classical and quantum unstructured-search query scaling</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F23_1_CAPTION/" class="dropdown-item">F23.1 — Class containment</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F23_2_CAPTION/" class="dropdown-item">F23.2 — Reduction relations</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F23_3_CAPTION/" class="dropdown-item">F23.3 — Resource coordinates</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F23_4_CAPTION/" class="dropdown-item">F23.4 — Proved separations</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F23_5_CAPTION/" class="dropdown-item">F23.5 — Open relationships</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F23_6_CAPTION/" class="dropdown-item">F23.6 — Practical solvability</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F23_7_CAPTION/" class="dropdown-item">F23.7 — Computability and verification</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F2_1_CAPTION/" class="dropdown-item">F2.1 — A reduction is an executable translation</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F3_1_CAPTION/" class="dropdown-item">Figure F3.1 — One setting, several computational problems</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F3_2_CAPTION/" class="dropdown-item">F3.2 — Certificates and deterministic verification</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F4_3_CAPTION/" class="dropdown-item">F4.3 — A midpoint makes reachability recursive</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F6_2_CAPTION/" class="dropdown-item">F6.2 — Diagonal contradiction for the universal halting decider</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP02_CAPTION/" class="dropdown-item">FP02 — Growth in abstract steps</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP03_CAPTION/" class="dropdown-item">FP03 — Reachability by breadth-first layers</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP06_CAPTION/" class="dropdown-item">FP06 — A clause-occurrence clique witness</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP07_CAPTION/" class="dropdown-item">FP07 — Witnesses for SAT and non-tautology</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP08_CAPTION/" class="dropdown-item">FP08 — A conditional search algorithm</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP09_CAPTION/" class="dropdown-item">FP09 — Quantifier order and dependency</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP10_CAPTION/" class="dropdown-item">FP10 — A midpoint proof for one reachable pair</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP11_CAPTION/" class="dropdown-item">FP11 — Winning responses in a quantified game</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP12_CAPTION/" class="dropdown-item">FP12 — An exponential execution with small space</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP13_CAPTION/" class="dropdown-item">FP13 — Existence, counting and majority</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP14_CAPTION/" class="dropdown-item">FP14 — Randomness and one-sided errors</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP15_CAPTION/" class="dropdown-item">FP15 — Order six exposes factors of 21</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP16_CAPTION/" class="dropdown-item">FP16 — Same parity, different dependency depth</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP17_CAPTION/" class="dropdown-item">FP17 — One edge forces a complete search branch</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP18T_CAPTION/" class="dropdown-item">FP18T — A shortcut needs the triangle inequality</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP18_CAPTION/" class="dropdown-item">FP18 — Same graph, two maximal matchings</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP19_CAPTION/" class="dropdown-item">FP19 — One graph, different probability weights</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP21_CAPTION/" class="dropdown-item">FP21 — Computable translators versus oracle access</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP22_CAPTION/" class="dropdown-item">FP22 — Bounded and unbounded quantifiers</a>
+</li>
+                                </ul>
+                            </li>
+                        </ul>
+
+                    <ul class="nav navbar-nav ms-md-auto">
+                        <li class="nav-item">
+                            <a href="#" class="nav-link" data-bs-toggle="modal" data-bs-target="#mkdocs_search_modal">
+                                <i class="fa fa-search"></i> Search
+                            </a>
+                        </li>
+                            <li class="nav-item">
+                                <a rel="prev" href="../C06/" class="nav-link">
+                                    <i class="fa fa-arrow-left"></i> Previous
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a rel="next" href="../C08/" class="nav-link">
+                                    Next <i class="fa fa-arrow-right"></i>
+                                </a>
+                            </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="row">
+                    <div class="col-md-3"><div class="navbar-expand-md bs-sidebar hidden-print affix" role="complementary">
+    <div class="navbar-header">
+        <button type="button" class="navbar-toggler collapsed" data-bs-toggle="collapse" data-bs-target="#toc-collapse" title="Table of Contents">
+            <span class="fa fa-angle-down"></span>
+        </button>
+    </div>
+
+    
+    <div id="toc-collapse" class="navbar-collapse collapse card bg-body-tertiary">
+        <ul class="nav flex-column">
+            
+            <li class="nav-item" data-bs-level="1"><a href="#c07-conp-when-a-counterexample-is-easy-to-check" class="nav-link">C07 — coNP: When a Counterexample Is Easy to Check</a>
+              <ul class="nav flex-column">
+            <li class="nav-item" data-bs-level="2"><a href="#question-what-if-it-is-easy-to-disprove-a-claim" class="nav-link">Question: what if it is easy to disprove a claim?</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#section-1-complement-means-reversing-membership-on-all-strings" class="nav-link">Section 1 — Complement means reversing membership on all strings</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#section-2-tautology-satisfiability-and-one-falsifying-assignment" class="nav-link">Section 2 — Tautology, satisfiability, and one falsifying assignment</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#section-3-why-sat-and-taut-have-different-certificates" class="nav-link">Section 3 — Why SAT and TAUT have different certificates</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#section-4-basic-containment-facts" class="nav-link">Section 4 — Basic containment facts</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#section-5-completeness-transfers-to-complements" class="nav-link">Section 5 — Completeness transfers to complements</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#section-6-taut-is-conp-complete" class="nav-link">Section 6 — TAUT is coNP-complete</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#section-7-a-tempting-but-invalid-inference" class="nav-link">Section 7 — A tempting but invalid inference</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#section-8-beyond-formula-examples" class="nav-link">Section 8 — Beyond formula examples</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#exercises" class="nav-link">Exercises</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#further-reading" class="nav-link">Further reading</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#map-update" class="nav-link">Map update</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#read-onward" class="nav-link">Read onward</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+              </ul>
+            </li>
+        </ul>
+    </div>
+</div></div>
+                    <div class="col-md-9" role="main">
+
+<h1 id="c07-conp-when-a-counterexample-is-easy-to-check">C07 — coNP: When a Counterexample Is Easy to Check</h1>
+<p><strong>Prerequisites:</strong> C01–C05, especially C04 (NP verification) and C05 (reductions). C06 motivates completeness.<br />
+<strong>Next:</strong> C08 (what P versus NP does and does not ask).</p>
+<h2 id="question-what-if-it-is-easy-to-disprove-a-claim">Question: what if it is easy to disprove a claim?</h2>
+<p>A Boolean formula is a tautology when it is true under <strong>every</strong> assignment. To refute a claim of tautology, one need only exhibit <strong>one</strong> assignment making the formula false. The witness may be easy to check even if no efficient algorithm is known for deciding tautology in general.</p>
+<p>This is the central insight of the class <strong>coNP</strong>. NP formalizes decision problems with short, efficiently checkable <em>yes</em>-witnesses. coNP formalizes decision problems whose <em>no</em>-instances admit such witnesses, because the <strong>complement</strong> language is in NP.</p>
+<p>The word "co" means complement, not cooperation, co-computation, or a different physical computational resource.</p>
+<h2 id="section-1-complement-means-reversing-membership-on-all-strings">Section 1 — Complement means reversing membership on all strings</h2>
+<p>A decision language is a set <span class="arithmatex">\(L\subseteq\{0,1\}^*\)</span>. Its complement is</p>
+<div class="arithmatex">\[
+\overline L=\{0,1\}^*\setminus L.
+\]</div>
+<p>Thus for <strong>every binary string</strong>, including malformed encodings, exactly one of <span class="arithmatex">\(L\)</span> or <span class="arithmatex">\(\overline L\)</span> contains it.</p>
+<p><strong>Definition.</strong> The class coNP consists of all decision languages <span class="arithmatex">\(L\)</span> whose complements belong to NP:</p>
+<div class="arithmatex">\[
+coNP=\{L\subseteq\{0,1\}^*:\overline L\in NP\}.
+\]</div>
+<p>Equivalently, for <span class="arithmatex">\(L\in coNP\)</span> there are a polynomial <span class="arithmatex">\(p\)</span> and a deterministic polynomial-time verifier <span class="arithmatex">\(V\)</span> such that</p>
+<div class="arithmatex">\[
+x\notin L
+\quad\Longleftrightarrow\quad
+\exists w,\ |w|\le p(|x|)\ \text{and}\ V(x,w)=1.
+\]</div>
+<p>A coNP verifier in this formulation is a witness checker for <strong>nonmembership</strong>. It is not a polynomial-time algorithm that necessarily decides the original language.</p>
+<p>There is a small encoding subtlety. If SAT is defined to reject malformed strings, then its exact complement contains both valid unsatisfiable formulas and malformed strings. Some textbooks call the <em>valid-unsatisfiable-formula language</em> UNSAT; it excludes malformed inputs. Those variants differ only by a polynomial-time detectable validity case, and both belong to coNP and are coNP-complete under the standard conventions. One must nevertheless avoid writing that they are literally the same set of binary strings without specifying the malformed-input convention.</p>
+<h2 id="section-2-tautology-satisfiability-and-one-falsifying-assignment">Section 2 — Tautology, satisfiability, and one falsifying assignment</h2>
+<p>For an ordinary Boolean formula <span class="arithmatex">\(\varphi\)</span>:</p>
+<ul>
+<li><span class="arithmatex">\(\varphi\)</span> is <strong>satisfiable</strong> if at least one assignment makes it true;</li>
+<li><span class="arithmatex">\(\varphi\)</span> is <strong>unsatisfiable</strong> if no assignment makes it true;</li>
+<li><span class="arithmatex">\(\varphi\)</span> is a <strong>tautology</strong> if every assignment makes it true.</li>
+</ul>
+<p>The logical identities are</p>
+<div class="arithmatex">\[
+\varphi\text{ unsatisfiable}
+\quad\Longleftrightarrow\quad
+\neg\varphi\text{ tautological}
+\]</div>
+<p>and</p>
+<div class="arithmatex">\[
+\varphi\text{ not tautological}
+\quad\Longleftrightarrow\quad
+\neg\varphi\text{ satisfiable}.
+\]</div>
+<p>A falsifying assignment is a short witness that a valid formula is <strong>not</strong> a tautology. Each assignment has at most one truth bit per variable, and evaluating it requires polynomial time in the formula's encoded length. Consequently TAUT is in coNP.</p>
+<p>As a small example,</p>
+<div class="arithmatex">\[
+\psi=(a\lor\neg a)\land(b\lor\neg b)
+\]</div>
+<p>is a tautology. In contrast,</p>
+<div class="arithmatex">\[
+\theta=(a\lor b)\land(\neg a\lor b)
+\]</div>
+<p>is satisfiable (take <span class="arithmatex">\(b=1\)</span>), but <strong>not</strong> a tautology (take <span class="arithmatex">\(a=0,b=0\)</span>). That single falsifying assignment efficiently refutes the universal claim.</p>
+<p>Finally, <span class="arithmatex">\(\chi=a\land\neg a\)</span> is unsatisfiable. Its negation, <span class="arithmatex">\(\neg\chi\)</span>, is a tautology. These examples distinguish the three logical properties without relying on complexity assumptions.</p>
+<h2 id="section-3-why-sat-and-taut-have-different-certificates">Section 3 — Why SAT and TAUT have different certificates</h2>
+<p>To demonstrate that a formula is satisfiable, supply one assignment that makes it true. This is a yes-witness for SAT.</p>
+<p>To demonstrate that a formula is <em>not</em> a tautology, supply one assignment that makes it false. This is a yes-witness for the complement of TAUT.</p>
+<p>To demonstrate that a formula <strong>is</strong> a tautology, checking one or a few assignments does not suffice: the claim is universal. Likewise, showing that a formula is unsatisfiable requires ruling out every possible satisfying assignment, even though some instances admit very short formal refutations.</p>
+<p>Proof complexity makes this distinction precise. A <strong>Cook–Reckhow proof system</strong> is a polynomial-time computable function from binary strings onto the set of propositional tautologies. A string proves the formula to which the function maps it. The existence of <em>some polynomially bounded</em> such system (every tautology has a proof of length polynomial in its own length) is equivalent to <span class="arithmatex">\(NP=coNP\)</span>; this equivalence does <strong>not</strong> establish that either class equality holds. Particular restricted proof systems can have proven superpolynomial lower bounds. For TAUT, a short falsifying assignment certifies a valid formula’s failure. Malformed strings can be rejected by parsing alone. Cook and Reckhow, <em>The Relative Efficiency of Propositional Proof Systems</em> (1979), <a href="https://doi.org/10.2307/2273702">DOI:10.2307/2273702</a>, is the foundational reference.</p>
+<p>This is a distinction between the <em>logical direction</em> of a witness and a universal algorithmic lower bound. We have not proved that tautology checking requires exponential time.</p>
+<h2 id="section-4-basic-containment-facts">Section 4 — Basic containment facts</h2>
+<p><strong>Theorem.</strong> <span class="arithmatex">\(P\subseteq NP\cap coNP\)</span>.</p>
+<p><strong>Proof.</strong> If <span class="arithmatex">\(L\in P\)</span>, then C04's empty-witness verifier construction shows <span class="arithmatex">\(L\in NP\)</span>. C03 proved that P is closed under complement, so <span class="arithmatex">\(\overline L\in P\subseteq NP\)</span>. By the definition of coNP, <span class="arithmatex">\(L\in coNP\)</span> as well. Hence <span class="arithmatex">\(L\)</span> lies in both classes. <span class="arithmatex">\(\square\)</span></p>
+<p>Also, complementation exchanges NP and coNP by definition:</p>
+<div class="arithmatex">\[
+L\in NP\quad\Longleftrightarrow\quad\overline L\in coNP.
+\]</div>
+<p><strong>Unknown boundaries.</strong> It is not known whether <span class="arithmatex">\(P=NP\)</span>; it is also not known whether <span class="arithmatex">\(NP=coNP\)</span>. In particular, the diagrams must <strong>not</strong> show NP and coNP as disjoint, or place either strictly above the other.</p>
+<p>If <span class="arithmatex">\(P=NP\)</span>, then coNP also equals P, because P is closed under complement. That is an implication from a hypothetical equality, not a proved strict separation.</p>
+<h2 id="section-5-completeness-transfers-to-complements">Section 5 — Completeness transfers to complements</h2>
+<p>The correct counterpart of NP-hardness uses the same polynomial-time many-one reductions.</p>
+<p><strong>Definition.</strong> A language <span class="arithmatex">\(H\)</span> is coNP-hard if every <span class="arithmatex">\(L\in coNP\)</span> satisfies <span class="arithmatex">\(L\le_m^P H\)</span>. It is coNP-complete if it is both coNP-hard and in coNP.</p>
+<p><strong>Theorem.</strong> Suppose <span class="arithmatex">\(A\)</span> is NP-complete. Then its exact complement <span class="arithmatex">\(\overline A\)</span> is coNP-complete.</p>
+<p><strong>Proof.</strong> As <span class="arithmatex">\(A\in NP\)</span>, the definition immediately gives <span class="arithmatex">\(\overline A\in coNP\)</span>.</p>
+<p>Now fix any <span class="arithmatex">\(L\in coNP\)</span>. Its complement <span class="arithmatex">\(\overline L\)</span> belongs to NP. Because <span class="arithmatex">\(A\)</span> is NP-hard, choose a polynomial-time reduction <span class="arithmatex">\(f\)</span> satisfying</p>
+<div class="arithmatex">\[
+x\in\overline L
+\quad\Longleftrightarrow\quad
+f(x)\in A.
+\]</div>
+<p>Negate both membership statements:</p>
+<div class="arithmatex">\[
+x\in L
+\quad\Longleftrightarrow\quad
+f(x)\in\overline A.
+\]</div>
+<p>The <strong>same</strong> polynomial-time translator <span class="arithmatex">\(f\)</span> is therefore a reduction from <span class="arithmatex">\(L\)</span> to <span class="arithmatex">\(\overline A\)</span>. This holds for every coNP language, proving coNP-hardness. <span class="arithmatex">\(\square\)</span></p>
+<p>By Cook–Levin (cited in C06), SAT is NP-complete, so its exact complement is coNP-complete. The conventional language of valid unsatisfiable formulas is also coNP-complete once the encoding-validity convention is handled explicitly.</p>
+<h2 id="section-6-taut-is-conp-complete">Section 6 — TAUT is coNP-complete</h2>
+<p>For a valid Boolean formula <span class="arithmatex">\(\varphi\)</span>, construct the formula <span class="arithmatex">\(\neg\varphi\)</span> by adding one negation node. This increases the description length by only a constant number of symbols under an ordinary parse-tree encoding.</p>
+<p>Then</p>
+<div class="arithmatex">\[
+\varphi\text{ unsatisfiable}
+\quad\Longleftrightarrow\quad
+\neg\varphi\text{ tautological}.
+\]</div>
+<p>This is a polynomial-time answer-preserving reduction from UNSAT to TAUT on valid formulas. If the source language uses the <strong>exact complement</strong> of SAT, first test whether its input is a valid formula. For an invalid input, output a fixed tautology, because invalid strings are yes-instances of that exact complement. For a valid input, output <span class="arithmatex">\(\neg\varphi\)</span>.</p>
+<p>Together with the coNP-completeness of the SAT complement, this makes TAUT coNP-hard. We already showed TAUT is in coNP, so it is <strong>coNP-complete</strong>.</p>
+<p>The proof does not infer coNP-completeness merely from "tautologies seem difficult." It provides a source complete problem, a polynomial translator, both membership implications, and the certificate characterization.</p>
+<h2 id="section-7-a-tempting-but-invalid-inference">Section 7 — A tempting but invalid inference</h2>
+<p>A common argument says: "SAT is NP-complete and its complement is coNP-complete, therefore NP and coNP are different." The conclusion does not follow. Naming two descriptions of a complementary pair of languages does not prove that either entire class is distinct.</p>
+<p>Another tempting inference says that <strong>if</strong> NP equals coNP, then a polynomial-time algorithm for SAT must exist. The equality alone would provide symmetric forms of short verifiable certificates, but no known argument turns those certificates into a deterministic polynomial-time solver. The implication to <span class="arithmatex">\(P=NP\)</span> is not established by the basic definitions.</p>
+<p>The state of knowledge is more limited: we know <span class="arithmatex">\(P\subseteq NP\cap coNP\)</span>, know that SAT and TAUT are complete for their respective classes, and do <strong>not</strong> know the class equalities.</p>
+<h2 id="section-8-beyond-formula-examples">Section 8 — Beyond formula examples</h2>
+<p>Some problems are known to lie in <span class="arithmatex">\(NP\cap coNP\)</span> without being known to lie in P. Such intersections can be important evidence about certificate structures, but the precise status of familiar examples can change as better algorithms are discovered.</p>
+<p><strong>Integer factoring illustrates the formulation caution.</strong> Finding the prime factors of an integer is a search/function task. It is not literally a member of NP, coNP, or P without an associated decision formulation. Certain decision questions connected to factoring have certificates for yes and no answers; their precise class status must be stated for the actual encoded language, not inferred from the word "factoring."</p>
+<p>A precise example is the language of valid binary pairs <span class="arithmatex">\((N,B)\)</span> with <span class="arithmatex">\(N&gt;1\)</span>, <span class="arithmatex">\(2\le B&lt;N\)</span>, for which some divisor <span class="arithmatex">\(d\)</span> satisfies <span class="arithmatex">\(2\le d\le B\)</span>. Invalid encodings are rejected. The yes-certificate is <span class="arithmatex">\(d\)</span>; divisibility and the range are efficiently checked. A no-certificate for a valid pair consists of the prime factors of <span class="arithmatex">\(N\)</span>, with multiplicities, all exceeding <span class="arithmatex">\(B\)</span>. Their product must equal <span class="arithmatex">\(N\)</span>, and each factor must pass a primality test. The polynomial-time primality theorem of Agrawal, Kayal and Saxena is imported here (see <a href="https://doi.org/10.4007/annals.2004.160.781">PRIMES is in P</a>). The list has at most <span class="arithmatex">\(\log_2 N\)</span> entries, each with at most the input's integer bit length. Thus both certificates have polynomial length and polynomial checking cost. Invalid pairs in the complement are accepted after validation. This proves membership of this particular language in <span class="arithmatex">\(NP\cap coNP\)</span>, not membership of a function task in a decision class.</p>
+<p>For <span class="arithmatex">\(N=21\)</span>, budget 2 gives NO, certified by <span class="arithmatex">\(3\cdot7=21\)</span> with both factors prime and above the budget. Budget 3 gives YES, witnessed by 3. For a general <span class="arithmatex">\(N&gt;2\)</span>, an exact bounded-divisor oracle first tests <span class="arithmatex">\(B=N-1\)</span>; NO means prime, and YES permits binary search for the least feasible bound, which is the smallest prime divisor. Divide it out and repeat; handle 2 directly. There are at most <span class="arithmatex">\(\log_2 N\)</span> divisions and polynomially many oracle queries in the bit length. This establishes a polynomial-time oracle transfer to full factorization, not a polynomial-time implementation of the oracle. C15 will return to the same integer with a different computational mechanism.</p>
+<p>We therefore keep the intersection story distinct from the hardness story, and we resist treating classes as a universal ranking of practical difficulty.</p>
+<h2 id="exercises">Exercises</h2>
+<ol>
+<li>Exhibit a satisfying assignment and a falsifying assignment for <span class="arithmatex">\(\theta=(a\lor b)\land(\neg a\lor b)\)</span>.</li>
+<li>Prove that <span class="arithmatex">\(\psi=(a\lor\neg a)\land(b\lor\neg b)\)</span> is a tautology without listing all four assignments.</li>
+<li>Give the definition of coNP using the complement language and a polynomially bounded falsifying certificate.</li>
+<li>Starting from <span class="arithmatex">\(L\in P\)</span>, prove <span class="arithmatex">\(L\in NP\cap coNP\)</span>.</li>
+<li>Let <span class="arithmatex">\(A\)</span> be NP-complete. Reproduce the argument that <span class="arithmatex">\(\overline A\)</span> is coNP-complete, carefully retaining the direction of every reduction arrow.</li>
+<li>Explain the invalid-string encoding subtlety in the claim "UNSAT is the exact complement of SAT."</li>
+<li>State a polynomial-time reduction from UNSAT to TAUT and justify its behavior on both satisfiable and unsatisfiable input formulas.</li>
+<li>Explain why checking a single falsifying assignment refutes tautology but checking a single satisfying assignment cannot establish tautology.</li>
+</ol>
+<h2 id="further-reading">Further reading</h2>
+<p>Stephen A. Cook and Robert A. Reckhow, <em>The Relative Efficiency of Propositional Proof Systems</em>, <em>Journal of Symbolic Logic</em> 44 (1979), 36–50, <a href="https://doi.org/10.2307/2273702">DOI:10.2307/2273702</a>. Stephen A. Cook, <em>The Complexity of Theorem-Proving Procedures</em> (1971), <a href="https://doi.org/10.1145/800157.805047">DOI:10.1145/800157.805047</a>, supplies the NP-completeness premise underlying the reduction-based coNP classification.</p>
+<h2 id="map-update">Map update</h2>
+<p>The Atlas now has <strong>two verification directions</strong>. NP means an efficiently checkable yes-witness exists whenever the answer is yes. coNP means an efficiently checkable <strong>no-witness</strong> exists whenever the answer is no. We know <span class="arithmatex">\(P\subseteq NP\cap coNP\)</span>, but do not know whether NP equals coNP or whether either equality collapses to P.</p>
+<p>A correct class figure must depict the proved containment while marking the boundaries between NP and coNP as unknown. It must not imply that coNP is outside NP or that their intersection equals P.</p>
+<p><img alt="The same formula is true when b is one and false when both bits are zero. One witness proves SAT membership; another refutes TAUT membership. No separation is claimed." src="../../figures/generated/FP07.svg" /></p>
+<p><em>Figure FP07.</em> <a href="../../figures/FP07_CAPTION/">Caption and source scope</a>.</p>
+<p><strong>Exit test:</strong> Tell the difference between a counterexample to tautology and a proof of tautology; derive coNP-completeness of the complement of an NP-complete language by reversing both membership statements, not by reversing a reduction arrow.</p>
+<h2 id="read-onward">Read onward</h2>
+<p>Having separated certificates for yes and no answers, we can ask whether all NP languages have efficient deciders at all. Chapter 8 develops the exact consequences of that open question.</p>
+<p><a href="../C08/">Continue to Chapter 8</a></p></div>
+            </div>
+        </div>
+
+        <footer class="col-md-12">
+            <hr>
+            <p>Documentation built with <a href="https://www.mkdocs.org/">MkDocs</a>.</p>
+        </footer>
+        <script src="../../js/bootstrap.bundle.min.js"></script>
+        <script>
+            var base_url = "../..",
+                shortcuts = {"help": 191, "next": 78, "previous": 80, "search": 83};
+        </script>
+        <script src="../../js/base.js"></script>
+        <script src="../../assets/mathjax-3.2.2-tex-mml-svg.js"></script>
+        <script src="../../search/main.js"></script>
+
+        <div class="modal" id="mkdocs_search_modal" tabindex="-1" role="dialog" aria-labelledby="searchModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="searchModalLabel">Search</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p>From here you can search these documents. Enter your search terms below.</p>
+                <form>
+                    <div class="form-group">
+                        <input type="search" class="form-control" placeholder="Search..." id="mkdocs-search-query" title="Type search term here">
+                    </div>
+                </form>
+                <div id="mkdocs-search-results" data-no-results-text="No results found"></div>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div><div class="modal" id="mkdocs_keyboard_modal" tabindex="-1" role="dialog" aria-labelledby="keyboardModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="keyboardModalLabel">Keyboard Shortcuts</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th style="width: 20%;">Keys</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="help shortcut"><kbd>?</kbd></td>
+                    <td>Open this help</td>
+                  </tr>
+                  <tr>
+                    <td class="next shortcut"><kbd>n</kbd></td>
+                    <td>Next page</td>
+                  </tr>
+                  <tr>
+                    <td class="prev shortcut"><kbd>p</kbd></td>
+                    <td>Previous page</td>
+                  </tr>
+                  <tr>
+                    <td class="search shortcut"><kbd>s</kbd></td>
+                    <td>Search</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div>
+
+    </body>
+</html>

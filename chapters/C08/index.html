@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        
+        
+        
+        <link rel="shortcut icon" href="../../img/favicon.ico">
+        <title>C08 — P versus NP: The Boundary We Cannot Yet Draw - Computational Difficulty Atlas</title>
+        <link href="../../css/bootstrap.min.css" rel="stylesheet">
+        <link href="../../css/fontawesome.min.css" rel="stylesheet">
+        <link href="../../css/brands.min.css" rel="stylesheet">
+        <link href="../../css/solid.min.css" rel="stylesheet">
+        <link href="../../css/v4-font-face.min.css" rel="stylesheet">
+        <link href="../../css/base.css" rel="stylesheet">
+        <link id="hljs-light" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" >
+        <link id="hljs-dark" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github-dark.min.css" disabled>
+        <link href="../../assets/keystone-review.css" rel="stylesheet">
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+        <script>hljs.highlightAll();</script> 
+    </head>
+
+    <body>
+        <div class="navbar fixed-top navbar-expand-lg navbar-dark bg-primary">
+            <div class="container">
+                <a class="navbar-brand" href="../..">Computational Difficulty Atlas</a>
+                <!-- Expander button -->
+                <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar-collapse" aria-controls="navbar-collapse" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- Expanded navigation -->
+                <div id="navbar-collapse" class="navbar-collapse collapse">
+                        <!-- Main navigation -->
+                        <ul class="nav navbar-nav">
+                            <li class="nav-item">
+                                <a href="../.." class="nav-link">A Mathematical Atlas of Computational Difficulty</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../solutions/" class="nav-link">Worked solutions to the transfer workshop</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../workshop/" class="nav-link">The transfer workshop</a>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle active" aria-current="page" role="button" data-bs-toggle="dropdown"  aria-expanded="false">Chapters</a>
+                                <ul class="dropdown-menu">
+                                    
+<li>
+    <a href="../C01/" class="dropdown-item">C01 — What Is a Computational Problem?</a>
+</li>
+                                    
+<li>
+    <a href="../C02/" class="dropdown-item">C02 — Algorithms, Cost Models, and Asymptotics</a>
+</li>
+                                    
+<li>
+    <a href="../C03/" class="dropdown-item">C03 — Efficient Computation and the Class P</a>
+</li>
+                                    
+<li>
+    <a href="../C04/" class="dropdown-item">C04 — Verification, Certificates, and NP</a>
+</li>
+                                    
+<li>
+    <a href="../C05/" class="dropdown-item">C05 — Reductions: Translating Problems, Transporting Difficulty</a>
+</li>
+                                    
+<li>
+    <a href="../C06/" class="dropdown-item">C06 — NP-Completeness: Finding the Hardest Verification Problems</a>
+</li>
+                                    
+<li>
+    <a href="../C07/" class="dropdown-item">C07 — coNP: When a Counterexample Is Easy to Check</a>
+</li>
+                                    
+<li>
+    <a href="./" class="dropdown-item active" aria-current="page">C08 — P versus NP: The Boundary We Cannot Yet Draw</a>
+</li>
+                                    
+<li>
+    <a href="../C09/" class="dropdown-item">C09 — Quantifiers, Alternation, and the Polynomial Hierarchy</a>
+</li>
+                                    
+<li>
+    <a href="../C10/" class="dropdown-item">C10 — Space: How Much Must a Computation Remember?</a>
+</li>
+                                    
+<li>
+    <a href="../C11/" class="dropdown-item">C11 — Quantified Boolean Games and PSPACE-Completeness</a>
+</li>
+                                    
+<li>
+    <a href="../C12/" class="dropdown-item">C12 — Beyond Polynomial Time: Exponential Resources and Hierarchies</a>
+</li>
+                                    
+<li>
+    <a href="../C13/" class="dropdown-item">C13 — Counting Solutions: #P, the Permanent, and PP</a>
+</li>
+                                    
+<li>
+    <a href="../C14/" class="dropdown-item">C14 — Randomness as a Computational Resource</a>
+</li>
+                                    
+<li>
+    <a href="../C15/" class="dropdown-item">C15 — Quantum Computation: What Changes When the Machine Changes?</a>
+</li>
+                                    
+<li>
+    <a href="../C16/" class="dropdown-item">C16 — Parallel Computation: Work, Depth, NC, and P-Completeness</a>
+</li>
+                                    
+<li>
+    <a href="../C17/" class="dropdown-item">C17 — Parameterized Complexity: Which Part of the Input Is Difficult?</a>
+</li>
+                                    
+<li>
+    <a href="../C18/" class="dropdown-item">C18 — Approximation: How Close Is Close Enough?</a>
+</li>
+                                    
+<li>
+    <a href="../C19/" class="dropdown-item">C19 — Average-Case Complexity: Difficulty Under Which Distribution?</a>
+</li>
+                                    
+<li>
+    <a href="../C20/" class="dropdown-item">C20 — Decidability: Where Computation Ends</a>
+</li>
+                                    
+<li>
+    <a href="../C21/" class="dropdown-item">C21 — Reductions Beyond Decidability</a>
+</li>
+                                    
+<li>
+    <a href="../C22/" class="dropdown-item">C22 — The Arithmetical Hierarchy: Layers of Unsolvability</a>
+</li>
+                                    
+<li>
+    <a href="../C23/" class="dropdown-item">C23 — The Atlas: A Multidimensional Map of Computational Difficulty</a>
+</li>
+                                </ul>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown"  aria-expanded="false">Figures</a>
+                                <ul class="dropdown-menu">
+                                    
+<li>
+    <a href="../../figures/F15_1_CAPTION/" class="dropdown-item">Figure F15.1 — Classical and quantum unstructured-search query scaling</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F23_1_CAPTION/" class="dropdown-item">F23.1 — Class containment</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F23_2_CAPTION/" class="dropdown-item">F23.2 — Reduction relations</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F23_3_CAPTION/" class="dropdown-item">F23.3 — Resource coordinates</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F23_4_CAPTION/" class="dropdown-item">F23.4 — Proved separations</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F23_5_CAPTION/" class="dropdown-item">F23.5 — Open relationships</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F23_6_CAPTION/" class="dropdown-item">F23.6 — Practical solvability</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F23_7_CAPTION/" class="dropdown-item">F23.7 — Computability and verification</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F2_1_CAPTION/" class="dropdown-item">F2.1 — A reduction is an executable translation</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F3_1_CAPTION/" class="dropdown-item">Figure F3.1 — One setting, several computational problems</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F3_2_CAPTION/" class="dropdown-item">F3.2 — Certificates and deterministic verification</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F4_3_CAPTION/" class="dropdown-item">F4.3 — A midpoint makes reachability recursive</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F6_2_CAPTION/" class="dropdown-item">F6.2 — Diagonal contradiction for the universal halting decider</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP02_CAPTION/" class="dropdown-item">FP02 — Growth in abstract steps</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP03_CAPTION/" class="dropdown-item">FP03 — Reachability by breadth-first layers</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP06_CAPTION/" class="dropdown-item">FP06 — A clause-occurrence clique witness</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP07_CAPTION/" class="dropdown-item">FP07 — Witnesses for SAT and non-tautology</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP08_CAPTION/" class="dropdown-item">FP08 — A conditional search algorithm</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP09_CAPTION/" class="dropdown-item">FP09 — Quantifier order and dependency</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP10_CAPTION/" class="dropdown-item">FP10 — A midpoint proof for one reachable pair</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP11_CAPTION/" class="dropdown-item">FP11 — Winning responses in a quantified game</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP12_CAPTION/" class="dropdown-item">FP12 — An exponential execution with small space</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP13_CAPTION/" class="dropdown-item">FP13 — Existence, counting and majority</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP14_CAPTION/" class="dropdown-item">FP14 — Randomness and one-sided errors</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP15_CAPTION/" class="dropdown-item">FP15 — Order six exposes factors of 21</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP16_CAPTION/" class="dropdown-item">FP16 — Same parity, different dependency depth</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP17_CAPTION/" class="dropdown-item">FP17 — One edge forces a complete search branch</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP18T_CAPTION/" class="dropdown-item">FP18T — A shortcut needs the triangle inequality</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP18_CAPTION/" class="dropdown-item">FP18 — Same graph, two maximal matchings</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP19_CAPTION/" class="dropdown-item">FP19 — One graph, different probability weights</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP21_CAPTION/" class="dropdown-item">FP21 — Computable translators versus oracle access</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP22_CAPTION/" class="dropdown-item">FP22 — Bounded and unbounded quantifiers</a>
+</li>
+                                </ul>
+                            </li>
+                        </ul>
+
+                    <ul class="nav navbar-nav ms-md-auto">
+                        <li class="nav-item">
+                            <a href="#" class="nav-link" data-bs-toggle="modal" data-bs-target="#mkdocs_search_modal">
+                                <i class="fa fa-search"></i> Search
+                            </a>
+                        </li>
+                            <li class="nav-item">
+                                <a rel="prev" href="../C07/" class="nav-link">
+                                    <i class="fa fa-arrow-left"></i> Previous
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a rel="next" href="../C09/" class="nav-link">
+                                    Next <i class="fa fa-arrow-right"></i>
+                                </a>
+                            </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="row">
+                    <div class="col-md-3"><div class="navbar-expand-md bs-sidebar hidden-print affix" role="complementary">
+    <div class="navbar-header">
+        <button type="button" class="navbar-toggler collapsed" data-bs-toggle="collapse" data-bs-target="#toc-collapse" title="Table of Contents">
+            <span class="fa fa-angle-down"></span>
+        </button>
+    </div>
+
+    
+    <div id="toc-collapse" class="navbar-collapse collapse card bg-body-tertiary">
+        <ul class="nav flex-column">
+            
+            <li class="nav-item" data-bs-level="1"><a href="#c08-p-versus-np-the-boundary-we-cannot-yet-draw" class="nav-link">C08 — P versus NP: The Boundary We Cannot Yet Draw</a>
+              <ul class="nav flex-column">
+            <li class="nav-item" data-bs-level="2"><a href="#question-is-finding-an-answer-fundamentally-harder-than-checking-one" class="nav-link">Question: is finding an answer fundamentally harder than checking one?</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#section-1-a-clean-statement-of-the-problem" class="nav-link">Section 1 — A clean statement of the problem</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#section-2-sat-is-a-representative-problem-not-merely-an-example" class="nav-link">Section 2 — SAT is a representative problem, not merely an example</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#section-3-how-a-hypothetical-sat-decider-could-find-an-assignment" class="nav-link">Section 3 — How a hypothetical SAT decider could find an assignment</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#section-4-the-converse-direction-and-lower-bounds" class="nav-link">Section 4 — The converse direction and lower bounds</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#section-5-what-time-hierarchy-theorems-really-tell-us" class="nav-link">Section 5 — What time hierarchy theorems really tell us</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#section-6-conp-and-the-double-verification-question" class="nav-link">Section 6 — coNP and the double-verification question</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#section-7-why-apparently-decisive-proof-strategies-are-not-decisive" class="nav-link">Section 7 — Why apparently decisive proof strategies are not decisive</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#section-8-if-p-equaled-np-what-would-follow" class="nav-link">Section 8 — If P equaled NP, what would follow?</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#section-9-common-mistakes" class="nav-link">Section 9 — Common mistakes</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#research-lens-proof-width-structural-shortcuts-and-witness-construction" class="nav-link">Research lens — Proof width, structural shortcuts and witness construction</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#exercises" class="nav-link">Exercises</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#primary-sources-and-theorem-boundaries" class="nav-link">Primary sources and theorem boundaries</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#map-update" class="nav-link">Map update</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#read-onward" class="nav-link">Read onward</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+              </ul>
+            </li>
+        </ul>
+    </div>
+</div></div>
+                    <div class="col-md-9" role="main">
+
+<h1 id="c08-p-versus-np-the-boundary-we-cannot-yet-draw">C08 — P versus NP: The Boundary We Cannot Yet Draw</h1>
+<p><strong>Prerequisites:</strong> C02–C07 (input size, P, NP, reductions, completeness, coNP).<br />
+<strong>Next:</strong> C09 — quantifiers and the polynomial hierarchy.</p>
+<h2 id="question-is-finding-an-answer-fundamentally-harder-than-checking-one">Question: is finding an answer fundamentally harder than checking one?</h2>
+<p>A crossword answer can be checked after it is filled in, but completing a difficult crossword may take much longer. The analogy captures an important distinction between construction and verification—but analogies do not establish complexity lower bounds.</p>
+<p>The mathematical question is whether <strong>every</strong> decision problem whose yes-instances have polynomial-size, polynomial-time checkable witnesses also has a deterministic polynomial-time <em>decider</em>. That is the P versus NP problem.</p>
+<p>We know how to prove that a given language belongs to P: design and analyze one decider. We know how to prove that a language belongs to NP: design a bounded verifier. We do <strong>not</strong> know whether these two conditions describe the same class.</p>
+<h2 id="section-1-a-clean-statement-of-the-problem">Section 1 — A clean statement of the problem</h2>
+<p>Fix a conventional binary encoding and deterministic Turing-machine cost model.</p>
+<ul>
+<li><span class="arithmatex">\(P\)</span> contains languages decidable in deterministic time <span class="arithmatex">\(n^{O(1)}\)</span>.</li>
+<li><span class="arithmatex">\(NP\)</span> contains languages with polynomial-length yes-witnesses checked in deterministic time <span class="arithmatex">\(n^{O(1)}\)</span>.</li>
+</ul>
+<p>C04 proved the containment</p>
+<div class="arithmatex">\[
+P\subseteq NP.
+\]</div>
+<p>The famous question asks whether it is strict:</p>
+<div class="arithmatex">\[
+P\stackrel{?}{=}NP.
+\]</div>
+<p>It is currently <strong>open</strong>. Neither <span class="arithmatex">\(P=NP\)</span> nor <span class="arithmatex">\(P\ne NP\)</span> is an established theorem. The diagram of classes must therefore avoid depicting an unconditional gap between P and NP.</p>
+<p>This is a worst-case theorem question about <strong>decision languages</strong>, not a claim about the typical difficulty of Sudoku, machine-learning training, or individual benchmark instances.</p>
+<h2 id="section-2-sat-is-a-representative-problem-not-merely-an-example">Section 2 — SAT is a representative problem, not merely an example</h2>
+<p>C06 described Cook–Levin: SAT is NP-complete under deterministic polynomial-time many-one reductions.</p>
+<p>Therefore</p>
+<div class="arithmatex">\[
+SAT\in P
+\quad\Longleftrightarrow\quad
+P=NP.
+\]</div>
+<p><strong>Forward direction.</strong> If SAT belongs to P, then for each <span class="arithmatex">\(L\in NP\)</span>, Cook–Levin provides a polynomial-time reduction <span class="arithmatex">\(f\)</span> with <span class="arithmatex">\(x\in L\)</span> exactly when <span class="arithmatex">\(f(x)\in SAT\)</span>. Translating and then running the assumed SAT decider puts <span class="arithmatex">\(L\)</span> in P. Thus <span class="arithmatex">\(NP\subseteq P\)</span>; combine this with the known reverse containment.</p>
+<p><strong>Reverse direction.</strong> If <span class="arithmatex">\(P=NP\)</span>, then SAT belongs to P because SAT is in NP.</p>
+<p>The same equivalence holds when SAT is replaced with any other NP-complete language under the same reduction notion. This is one reason finding a polynomial-time algorithm for even a single complete problem would be revolutionary.</p>
+<p>The conditional result is rigorous. It does not prove that a polynomial-time SAT algorithm exists.</p>
+<h2 id="section-3-how-a-hypothetical-sat-decider-could-find-an-assignment">Section 3 — How a hypothetical SAT decider could find an assignment</h2>
+<p>Suppose we are given a deterministic polynomial-time oracle-free decider <span class="arithmatex">\(D\)</span> for SAT. We can build a polynomial-time <em>search</em> algorithm that outputs a satisfying assignment whenever one exists.</p>
+<p>On a well-formed formula <span class="arithmatex">\(\varphi\)</span> with variables explicitly represented in its encoding (at most its input bit length), the hypothetical <strong>total</strong> SAT decider first validates the input, rejecting malformed encodings. For a valid formula:</p>
+<ol>
+<li>Ask <span class="arithmatex">\(D(\varphi)\)</span>. If it says NO, report that the formula is unsatisfiable.</li>
+<li>Choose an unset variable <span class="arithmatex">\(x_1\)</span>. Ask whether the formula with <span class="arithmatex">\(x_1=0\)</span> is satisfiable. If yes, keep <span class="arithmatex">\(x_1=0\)</span>; otherwise keep <span class="arithmatex">\(x_1=1\)</span>.</li>
+<li>Repeat for the remaining variables, each time keeping a value that preserves satisfiability.</li>
+<li>Output the resulting assignment.</li>
+</ol>
+<p>At most one extra SAT query is needed per variable, after the initial satisfiability query. There are at most <span class="arithmatex">\(|\varphi|\)</span> distinct variable occurrences/identifiers in any explicit encoding, and substituting Boolean constants and simplifying or re-encoding formulas takes polynomial bit time. Therefore, under the explicitly <strong>hypothetical</strong> polynomial-time SAT decider, the entire witness-recovery process is polynomial in <span class="arithmatex">\(|\varphi|\)</span>.</p>
+<p><strong>Correctness invariant.</strong> After each choice, the partially assigned formula is still satisfiable. This holds initially by step 1, and at each stage at least one of the two possible values for the next variable preserves satisfiability. When no variables remain, the assignment makes the original formula true. In a fixed variable order, trying 0 first gives the lexicographically least witness. Trying 1 first gives the greatest, as in the case study below.</p>
+<p>This is an example of <strong>self-reducibility</strong>. It explains why SAT's decision/search distinction does not obstruct a polynomial-time search algorithm <em>if</em> a polynomial-time SAT decider exists. It does <strong>not</strong> settle the hypothesis that one exists.</p>
+<h2 id="section-4-the-converse-direction-and-lower-bounds">Section 4 — The converse direction and lower bounds</h2>
+<p>To prove <span class="arithmatex">\(P\ne NP\)</span>, it would suffice to prove that SAT is not in P, or equivalently that any one NP-complete language lacks a deterministic polynomial-time decider.</p>
+<p>But the statement must hold against <strong>every possible</strong> deterministic polynomial-time algorithm, including future methods not resembling known solvers. Exhaustive search taking <span class="arithmatex">\(2^m\)</span> time in the number of variables is one upper bound for SAT, not a lower bound on all algorithms.</p>
+<p>Unsuccessful algorithm searches, enormous empirical instances, and practical cryptographic assumptions are not unconditional complexity separations.</p>
+<p><strong>Why is nonmembership so difficult?</strong> An explicit algorithm demonstrates membership in an upper-bound class. Excluding every algorithm of an entire complexity class requires a general impossibility argument, which is often much harder.</p>
+<h2 id="section-5-what-time-hierarchy-theorems-really-tell-us">Section 5 — What time hierarchy theorems really tell us</h2>
+<p>Not every computational-resource separation is open. The deterministic time hierarchy theorem shows that, given sufficiently different time bounds and appropriate time-constructibility assumptions, extra time permits deciding additional languages.</p>
+<p>One important consequence is the unconditional strict inclusion</p>
+<div class="arithmatex">\[
+P\subsetneq EXPTIME,
+\]</div>
+<p>where <span class="arithmatex">\(EXPTIME\)</span> contains decision languages decidable in deterministic time <span class="arithmatex">\(2^{n^{O(1)}}\)</span>.</p>
+<p>This separation says there are <strong>some</strong> decidable problems for which no deterministic polynomial-time algorithm exists. But it does not identify SAT as one of them.</p>
+<p>We also know the containments</p>
+<div class="arithmatex">\[
+P\subseteq NP\subseteq PSPACE\subseteq EXPTIME.
+\]</div>
+<p>Because P and EXPTIME differ, at least one inclusion in this chain must be strict. That fact alone does <strong>not</strong> tell us which: it cannot be used to draw <span class="arithmatex">\(P\subsetneq NP\)</span>, <span class="arithmatex">\(NP\subsetneq PSPACE\)</span>, or <span class="arithmatex">\(PSPACE\subsetneq EXPTIME\)</span> as established.</p>
+<p>The difference between "at least one of several inclusions is strict" and "this particular inclusion is strict" is one of the Atlas's essential visual rules.</p>
+<h2 id="section-6-conp-and-the-double-verification-question">Section 6 — coNP and the double-verification question</h2>
+<p>C07 introduced coNP, the class of languages whose <em>no</em>-instances have short efficiently checkable witnesses.</p>
+<p>We know</p>
+<div class="arithmatex">\[
+P\subseteq NP\cap coNP.
+\]</div>
+<p>We do not know whether <span class="arithmatex">\(NP=coNP\)</span>, nor whether <span class="arithmatex">\(P=NP\cap coNP\)</span>. If the hypothetical equality <span class="arithmatex">\(P=NP\)</span> held, closure under complements would also force <span class="arithmatex">\(P=NP=coNP\)</span>.</p>
+<p>It would be wrong to conclude from short certificates for satisfiable formulas and short counterexamples to tautologies that NP and coNP have been proved different. Completeness results classify their relative hardness conditional on reductions; they do not supply the missing separation.</p>
+<h2 id="section-7-why-apparently-decisive-proof-strategies-are-not-decisive">Section 7 — Why apparently decisive proof strategies are not decisive</h2>
+<p>It is useful to know about obstacles discovered in past research, without mistaking them for impossibility theorems for every conceivable argument.</p>
+<p><strong>Relativization.</strong> Baker, Gill, and Solovay showed that there are oracle worlds with <span class="arithmatex">\(P^A=NP^A\)</span> and others with <span class="arithmatex">\(P^B\ne NP^B\)</span>. A proof strategy that automatically remains valid under the same arbitrary oracle extension cannot resolve the unrelativized equality by itself. The result does not show that all diagonalization or simulation arguments are worthless.</p>
+<p><strong>Natural proofs.</strong> Razborov and Rudich established a conditional barrier for a broad class of circuit lower-bound methods under cryptographic pseudorandomness assumptions. It is not a theorem that no circuit lower-bound proof or no proof of P versus NP can exist.</p>
+<p><strong>Algebrization.</strong> Aaronson and Wigderson identified further limits of techniques surviving certain algebraic oracle extensions. This is a refinement of the methodology discussion, not a solution or disproof of P versus NP.</p>
+<p>These barriers explain why attractive proof templates may fall short. They should be read with their precise hypotheses, not turned into universal claims that certain mathematical ideas are forbidden.</p>
+<h2 id="section-8-if-p-equaled-np-what-would-follow">Section 8 — If P equaled NP, what would follow?</h2>
+<p>Mathematically, many NP search tasks could be solved in deterministic polynomial time by reductions and witness reconstruction. SAT would have a polynomial-time decider; so would CLIQUE and other NP-complete decision languages.</p>
+<p>The impact on deployed encryption or real-world computation would depend on the algorithm's degree, constants, and precise cryptographic setting. Polynomial time can still be impractical; some cryptographic assumptions concern average-case, distributional, or number-theoretic tasks not identical to worst-case NP-completeness.</p>
+<p>Conversely, if <span class="arithmatex">\(P\ne NP\)</span>, that would establish a worst-case separation for decision languages. It would not mean every instance of every NP-complete problem is difficult, nor rule out approximation, randomized success on particular distributions, preprocessing, or specialized algorithms.</p>
+<p>Both hypothetical outcomes require careful interpretation.</p>
+<h2 id="section-9-common-mistakes">Section 9 — Common mistakes</h2>
+<ul>
+<li><strong>"Checking is faster than solving, so P is not NP."</strong> The informal observation is not a universal proof.</li>
+<li><strong>"An exponential SAT algorithm proves SAT needs exponential time."</strong> A known upper bound is not an all-algorithms lower bound.</li>
+<li><strong>"P and NP are disjoint."</strong> The proved relation is <span class="arithmatex">\(P\subseteq NP\)</span>.</li>
+<li><strong>"P is distinct from EXPTIME, so P is distinct from NP."</strong> The strict step in the containment chain has not been identified.</li>
+<li><strong>"A verifier automatically finds its witness."</strong> Checking a supplied witness and finding one are distinct tasks; SAT self-reducibility works conditionally on a polynomial-time decision procedure.</li>
+<li><strong>"NP means nonpolynomial."</strong> NP is defined by nondeterministic computation or polynomially bounded certificates, not by an assertion of superpolynomial runtime.</li>
+<li><strong>"A barrier theorem says the problem cannot be solved."</strong> Barriers restrict specified proof techniques under specified assumptions, not every conceivable argument.</li>
+</ul>
+<h2 id="research-lens-proof-width-structural-shortcuts-and-witness-construction">Research lens — Proof width, structural shortcuts and witness construction</h2>
+<p>An inconsistent parity system on a connected graph is a useful warning. Assign a bit to each edge and demand a specified XOR charge at each vertex. XOR all vertex equations: each edge appears twice, hence cancels. Odd total charge makes the system inconsistent. Conversely an even charge can be realized on a spanning tree by satisfying leaves successively, with the root equation then automatic. The explicit graph problem is polynomial-time decidable; no search over all edge assignments is needed.</p>
+<p>In GCL's <a href="https://github.com/grandchallenge/MATHSOLVE/blob/7e47aa5d3a1c8f40d66bc00b3262eda48012f4f5/research/PNP-ABOVE/WP37_RESULT.md">WP37</a>, a specified binary semantic refutation model restricts each line to depend on a bounded set of variables. For an explicit dense graph parity family, boundary expansion forces large support in some line. The aggregate-parity algorithm evades that restricted model's width constraint. A theorem about that proof system is not an all-algorithm time lower bound.</p>
+<p><a href="https://github.com/grandchallenge/MATHSOLVE/blob/7e47aa5d3a1c8f40d66bc00b3262eda48012f4f5/research/PNP-ABOVE/WP38_RESULT.md">WP38A</a> and <a href="https://github.com/grandchallenge/MATHSOLVE/blob/7e47aa5d3a1c8f40d66bc00b3262eda48012f4f5/research/PNP-ABOVE/WP38B_RESULT.md">WP38B</a> formalize the standard SAT self-reduction in the pinned native model. A polynomial SAT decider can greedily choose the greatest feasible next bit in a fixed support order, thereby constructing the lexicographically greatest satisfying assignment. Conversely a total polynomial witness generator need be correct only on satisfiable inputs: run it and verify its output; verifier soundness prevents false acceptance on unsatisfiable inputs. Under the stated verifier boundedness premise, the native decision, witness, canonical-witness and valid compressed promise solver existence statements are equivalent.</p>
+<p><strong>Claim boundary:</strong> This does not establish an unrestricted time lower bound, standard machine concordance, or P versus NP. Formalizing the native implementation is distinct from claiming novelty for classical SAT self-reducibility.</p>
+<h2 id="exercises">Exercises</h2>
+<ol>
+<li>Prove the equivalence <span class="arithmatex">\(SAT\in P\)</span> if and only if <span class="arithmatex">\(P=NP\)</span>, stating exactly where Cook–Levin is used.</li>
+<li>Starting from a hypothetical SAT decider, describe a polynomial-time algorithm returning a satisfying assignment and prove the satisfiability invariant.</li>
+<li>Explain why a <span class="arithmatex">\(2^m\)</span>-time SAT search procedure does not prove <span class="arithmatex">\(SAT\notin P\)</span>.</li>
+<li>Using <span class="arithmatex">\(P\subseteq NP\subseteq PSPACE\subseteq EXPTIME\)</span> and <span class="arithmatex">\(P\ne EXPTIME\)</span>, prove that at least one of the three displayed inclusions is strict without claiming which.</li>
+<li>Suppose <span class="arithmatex">\(P=NP\)</span>. Show why <span class="arithmatex">\(coNP=P\)</span> would then follow.</li>
+<li>Give an example of a property of a cryptographic deployment that is not captured solely by the worst-case question <span class="arithmatex">\(P\stackrel{?}{=}NP\)</span>.</li>
+<li>State what a relativizing proof does, and explain why oracle results limit such strategies without settling P versus NP.</li>
+<li>Identify which of the following are theorems, conjectures, or open questions: <span class="arithmatex">\(P\subseteq NP\)</span>; <span class="arithmatex">\(P\subsetneq EXPTIME\)</span>; <span class="arithmatex">\(P\ne NP\)</span>; <span class="arithmatex">\(NP=coNP\)</span>.</li>
+</ol>
+<h2 id="primary-sources-and-theorem-boundaries">Primary sources and theorem boundaries</h2>
+<p>Juris Hartmanis and Richard E. Stearns, <em>On the Computational Complexity of Algorithms</em> (1965), <a href="https://doi.org/10.1090/S0002-9947-1965-0170805-7">DOI:10.1090/S0002-9947-1965-0170805-7</a>, develops deterministic time-hierarchy methods underpinning the strict P-versus-EXPTIME separation. Theodore Baker, John Gill and Robert Solovay, <em>Relativizations of the P =? NP Question</em> (1975), <a href="https://doi.org/10.1137/0204037">DOI:10.1137/0204037</a>, gives oracle settings for both outcomes. Alexander A. Razborov and Steven Rudich, <em>Natural Proofs</em> (1997), <a href="https://doi.org/10.1006/jcss.1997.1494">DOI:10.1006/jcss.1997.1494</a>, establishes a conditional barrier to a specified class of constructive circuit-lower-bound arguments under strong pseudorandomness assumptions. Scott Aaronson and Avi Wigderson, <em>Algebrization: A New Barrier in Complexity Theory</em> (2009), <a href="https://doi.org/10.1145/1490270.1490272">DOI:10.1145/1490270.1490272</a>, identifies an additional model-sensitive proof-technique limitation. None of these papers proves <span class="arithmatex">\(P\ne NP\)</span> or <span class="arithmatex">\(P=NP\)</span>.</p>
+<h2 id="map-update">Map update</h2>
+<p>The complexity map now carries an explicit <strong>knowledge-status axis</strong>. The inclusion <span class="arithmatex">\(P\subseteq NP\)</span> is proved. The inequality <span class="arithmatex">\(P\ne EXPTIME\)</span> is proved. The equality or strictness of P versus NP remains unknown, as do the other particular adjacent separations in the standard containment chain.</p>
+<p>The NP-complete problems provide <em>equivalent formulations</em> of the central decision question, but not a reason to draw the unknown boundary as a visible gap. Later chapters introduce quantified alternation, space and other resources; each addition must preserve the distinction between known containments and conjectural separations.</p>
+<p><img alt="A hypothetical SAT decider selects a feasible positive or negative literal at each step. The class inclusion chain only identifies P versus EXPTIME as a proved strict endpoint." src="../../figures/generated/FP08.svg" /></p>
+<p><em>Figure FP08.</em> <a href="../../figures/FP08_CAPTION/">Caption and source scope</a>.</p>
+<p><strong>Exit test:</strong> Explain the formal P versus NP question, distinguish an NP-complete equivalence from a lower-bound proof, and identify an unconditionally known strict separation without incorrectly attributing it to NP.</p>
+<h2 id="read-onward">Read onward</h2>
+<p>SAT self-reduction shows how a hypothetical decision procedure could construct a witness. Chapter 9 changes the logical structure of the witness condition itself: existential choices can alternate with universal requirements.</p>
+<p><a href="../C09/">Continue to Chapter 9</a></p></div>
+            </div>
+        </div>
+
+        <footer class="col-md-12">
+            <hr>
+            <p>Documentation built with <a href="https://www.mkdocs.org/">MkDocs</a>.</p>
+        </footer>
+        <script src="../../js/bootstrap.bundle.min.js"></script>
+        <script>
+            var base_url = "../..",
+                shortcuts = {"help": 191, "next": 78, "previous": 80, "search": 83};
+        </script>
+        <script src="../../js/base.js"></script>
+        <script src="../../assets/mathjax-3.2.2-tex-mml-svg.js"></script>
+        <script src="../../search/main.js"></script>
+
+        <div class="modal" id="mkdocs_search_modal" tabindex="-1" role="dialog" aria-labelledby="searchModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="searchModalLabel">Search</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p>From here you can search these documents. Enter your search terms below.</p>
+                <form>
+                    <div class="form-group">
+                        <input type="search" class="form-control" placeholder="Search..." id="mkdocs-search-query" title="Type search term here">
+                    </div>
+                </form>
+                <div id="mkdocs-search-results" data-no-results-text="No results found"></div>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div><div class="modal" id="mkdocs_keyboard_modal" tabindex="-1" role="dialog" aria-labelledby="keyboardModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="keyboardModalLabel">Keyboard Shortcuts</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th style="width: 20%;">Keys</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="help shortcut"><kbd>?</kbd></td>
+                    <td>Open this help</td>
+                  </tr>
+                  <tr>
+                    <td class="next shortcut"><kbd>n</kbd></td>
+                    <td>Next page</td>
+                  </tr>
+                  <tr>
+                    <td class="prev shortcut"><kbd>p</kbd></td>
+                    <td>Previous page</td>
+                  </tr>
+                  <tr>
+                    <td class="search shortcut"><kbd>s</kbd></td>
+                    <td>Search</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div>
+
+    </body>
+</html>

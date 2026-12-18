@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        
+        
+        
+        <link rel="shortcut icon" href="../../img/favicon.ico">
+        <title>C11 — Quantified Boolean Games and PSPACE-Completeness - Computational Difficulty Atlas</title>
+        <link href="../../css/bootstrap.min.css" rel="stylesheet">
+        <link href="../../css/fontawesome.min.css" rel="stylesheet">
+        <link href="../../css/brands.min.css" rel="stylesheet">
+        <link href="../../css/solid.min.css" rel="stylesheet">
+        <link href="../../css/v4-font-face.min.css" rel="stylesheet">
+        <link href="../../css/base.css" rel="stylesheet">
+        <link id="hljs-light" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" >
+        <link id="hljs-dark" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github-dark.min.css" disabled>
+        <link href="../../assets/keystone-review.css" rel="stylesheet">
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+        <script>hljs.highlightAll();</script> 
+    </head>
+
+    <body>
+        <div class="navbar fixed-top navbar-expand-lg navbar-dark bg-primary">
+            <div class="container">
+                <a class="navbar-brand" href="../..">Computational Difficulty Atlas</a>
+                <!-- Expander button -->
+                <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar-collapse" aria-controls="navbar-collapse" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- Expanded navigation -->
+                <div id="navbar-collapse" class="navbar-collapse collapse">
+                        <!-- Main navigation -->
+                        <ul class="nav navbar-nav">
+                            <li class="nav-item">
+                                <a href="../.." class="nav-link">A Mathematical Atlas of Computational Difficulty</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../solutions/" class="nav-link">Worked solutions to the transfer workshop</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../workshop/" class="nav-link">The transfer workshop</a>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle active" aria-current="page" role="button" data-bs-toggle="dropdown"  aria-expanded="false">Chapters</a>
+                                <ul class="dropdown-menu">
+                                    
+<li>
+    <a href="../C01/" class="dropdown-item">C01 — What Is a Computational Problem?</a>
+</li>
+                                    
+<li>
+    <a href="../C02/" class="dropdown-item">C02 — Algorithms, Cost Models, and Asymptotics</a>
+</li>
+                                    
+<li>
+    <a href="../C03/" class="dropdown-item">C03 — Efficient Computation and the Class P</a>
+</li>
+                                    
+<li>
+    <a href="../C04/" class="dropdown-item">C04 — Verification, Certificates, and NP</a>
+</li>
+                                    
+<li>
+    <a href="../C05/" class="dropdown-item">C05 — Reductions: Translating Problems, Transporting Difficulty</a>
+</li>
+                                    
+<li>
+    <a href="../C06/" class="dropdown-item">C06 — NP-Completeness: Finding the Hardest Verification Problems</a>
+</li>
+                                    
+<li>
+    <a href="../C07/" class="dropdown-item">C07 — coNP: When a Counterexample Is Easy to Check</a>
+</li>
+                                    
+<li>
+    <a href="../C08/" class="dropdown-item">C08 — P versus NP: The Boundary We Cannot Yet Draw</a>
+</li>
+                                    
+<li>
+    <a href="../C09/" class="dropdown-item">C09 — Quantifiers, Alternation, and the Polynomial Hierarchy</a>
+</li>
+                                    
+<li>
+    <a href="../C10/" class="dropdown-item">C10 — Space: How Much Must a Computation Remember?</a>
+</li>
+                                    
+<li>
+    <a href="./" class="dropdown-item active" aria-current="page">C11 — Quantified Boolean Games and PSPACE-Completeness</a>
+</li>
+                                    
+<li>
+    <a href="../C12/" class="dropdown-item">C12 — Beyond Polynomial Time: Exponential Resources and Hierarchies</a>
+</li>
+                                    
+<li>
+    <a href="../C13/" class="dropdown-item">C13 — Counting Solutions: #P, the Permanent, and PP</a>
+</li>
+                                    
+<li>
+    <a href="../C14/" class="dropdown-item">C14 — Randomness as a Computational Resource</a>
+</li>
+                                    
+<li>
+    <a href="../C15/" class="dropdown-item">C15 — Quantum Computation: What Changes When the Machine Changes?</a>
+</li>
+                                    
+<li>
+    <a href="../C16/" class="dropdown-item">C16 — Parallel Computation: Work, Depth, NC, and P-Completeness</a>
+</li>
+                                    
+<li>
+    <a href="../C17/" class="dropdown-item">C17 — Parameterized Complexity: Which Part of the Input Is Difficult?</a>
+</li>
+                                    
+<li>
+    <a href="../C18/" class="dropdown-item">C18 — Approximation: How Close Is Close Enough?</a>
+</li>
+                                    
+<li>
+    <a href="../C19/" class="dropdown-item">C19 — Average-Case Complexity: Difficulty Under Which Distribution?</a>
+</li>
+                                    
+<li>
+    <a href="../C20/" class="dropdown-item">C20 — Decidability: Where Computation Ends</a>
+</li>
+                                    
+<li>
+    <a href="../C21/" class="dropdown-item">C21 — Reductions Beyond Decidability</a>
+</li>
+                                    
+<li>
+    <a href="../C22/" class="dropdown-item">C22 — The Arithmetical Hierarchy: Layers of Unsolvability</a>
+</li>
+                                    
+<li>
+    <a href="../C23/" class="dropdown-item">C23 — The Atlas: A Multidimensional Map of Computational Difficulty</a>
+</li>
+                                </ul>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown"  aria-expanded="false">Figures</a>
+                                <ul class="dropdown-menu">
+                                    
+<li>
+    <a href="../../figures/F15_1_CAPTION/" class="dropdown-item">Figure F15.1 — Classical and quantum unstructured-search query scaling</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F23_1_CAPTION/" class="dropdown-item">F23.1 — Class containment</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F23_2_CAPTION/" class="dropdown-item">F23.2 — Reduction relations</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F23_3_CAPTION/" class="dropdown-item">F23.3 — Resource coordinates</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F23_4_CAPTION/" class="dropdown-item">F23.4 — Proved separations</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F23_5_CAPTION/" class="dropdown-item">F23.5 — Open relationships</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F23_6_CAPTION/" class="dropdown-item">F23.6 — Practical solvability</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F23_7_CAPTION/" class="dropdown-item">F23.7 — Computability and verification</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F2_1_CAPTION/" class="dropdown-item">F2.1 — A reduction is an executable translation</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F3_1_CAPTION/" class="dropdown-item">Figure F3.1 — One setting, several computational problems</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F3_2_CAPTION/" class="dropdown-item">F3.2 — Certificates and deterministic verification</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F4_3_CAPTION/" class="dropdown-item">F4.3 — A midpoint makes reachability recursive</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F6_2_CAPTION/" class="dropdown-item">F6.2 — Diagonal contradiction for the universal halting decider</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP02_CAPTION/" class="dropdown-item">FP02 — Growth in abstract steps</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP03_CAPTION/" class="dropdown-item">FP03 — Reachability by breadth-first layers</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP06_CAPTION/" class="dropdown-item">FP06 — A clause-occurrence clique witness</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP07_CAPTION/" class="dropdown-item">FP07 — Witnesses for SAT and non-tautology</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP08_CAPTION/" class="dropdown-item">FP08 — A conditional search algorithm</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP09_CAPTION/" class="dropdown-item">FP09 — Quantifier order and dependency</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP10_CAPTION/" class="dropdown-item">FP10 — A midpoint proof for one reachable pair</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP11_CAPTION/" class="dropdown-item">FP11 — Winning responses in a quantified game</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP12_CAPTION/" class="dropdown-item">FP12 — An exponential execution with small space</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP13_CAPTION/" class="dropdown-item">FP13 — Existence, counting and majority</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP14_CAPTION/" class="dropdown-item">FP14 — Randomness and one-sided errors</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP15_CAPTION/" class="dropdown-item">FP15 — Order six exposes factors of 21</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP16_CAPTION/" class="dropdown-item">FP16 — Same parity, different dependency depth</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP17_CAPTION/" class="dropdown-item">FP17 — One edge forces a complete search branch</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP18T_CAPTION/" class="dropdown-item">FP18T — A shortcut needs the triangle inequality</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP18_CAPTION/" class="dropdown-item">FP18 — Same graph, two maximal matchings</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP19_CAPTION/" class="dropdown-item">FP19 — One graph, different probability weights</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP21_CAPTION/" class="dropdown-item">FP21 — Computable translators versus oracle access</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP22_CAPTION/" class="dropdown-item">FP22 — Bounded and unbounded quantifiers</a>
+</li>
+                                </ul>
+                            </li>
+                        </ul>
+
+                    <ul class="nav navbar-nav ms-md-auto">
+                        <li class="nav-item">
+                            <a href="#" class="nav-link" data-bs-toggle="modal" data-bs-target="#mkdocs_search_modal">
+                                <i class="fa fa-search"></i> Search
+                            </a>
+                        </li>
+                            <li class="nav-item">
+                                <a rel="prev" href="../C10/" class="nav-link">
+                                    <i class="fa fa-arrow-left"></i> Previous
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a rel="next" href="../C12/" class="nav-link">
+                                    Next <i class="fa fa-arrow-right"></i>
+                                </a>
+                            </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="row">
+                    <div class="col-md-3"><div class="navbar-expand-md bs-sidebar hidden-print affix" role="complementary">
+    <div class="navbar-header">
+        <button type="button" class="navbar-toggler collapsed" data-bs-toggle="collapse" data-bs-target="#toc-collapse" title="Table of Contents">
+            <span class="fa fa-angle-down"></span>
+        </button>
+    </div>
+
+    
+    <div id="toc-collapse" class="navbar-collapse collapse card bg-body-tertiary">
+        <ul class="nav flex-column">
+            
+            <li class="nav-item" data-bs-level="1"><a href="#c11-quantified-boolean-games-and-pspace-completeness" class="nav-link">C11 — Quantified Boolean Games and PSPACE-Completeness</a>
+              <ul class="nav flex-column">
+            <li class="nav-item" data-bs-level="2"><a href="#question-how-can-a-short-game-require-a-huge-search" class="nav-link">Question: how can a short game require a huge search?</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#section-1-a-quantified-formula-describes-a-game" class="nav-link">Section 1 — A quantified formula describes a game</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#section-2-the-total-decision-language-tqbf" class="nav-link">Section 2 — The total decision language TQBF</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#section-3-direct-recursive-evaluator" class="nav-link">Section 3 — Direct recursive evaluator</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#section-4-why-recursive-enumeration-uses-polynomial-space" class="nav-link">Section 4 — Why recursive enumeration uses polynomial space</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#section-5-what-pspace-hardness-actually-means" class="nav-link">Section 5 — What PSPACE-hardness actually means</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#section-6-the-alternation-theorem-and-the-hierarchy-map" class="nav-link">Section 6 — The alternation theorem and the hierarchy map</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#section-7-decision-strategy-and-witness-are-different-outputs" class="nav-link">Section 7 — Decision, strategy and witness are different outputs</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#section-8-normal-forms-and-encoding-caveats" class="nav-link">Section 8 — Normal forms and encoding caveats</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#section-9-what-has-and-has-not-been-established" class="nav-link">Section 9 — What has and has not been established</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#exercises" class="nav-link">Exercises</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#map-update" class="nav-link">Map update</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#read-onward" class="nav-link">Read onward</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+              </ul>
+            </li>
+        </ul>
+    </div>
+</div></div>
+                    <div class="col-md-9" role="main">
+
+<h1 id="c11-quantified-boolean-games-and-pspace-completeness">C11 — Quantified Boolean Games and PSPACE-Completeness</h1>
+<p><strong>Prerequisites:</strong> C03 (P), C04 (NP), C09 (fixed quantifier alternation), C10 (space and Savitch).
+<strong>Next:</strong> C12 — time and space beyond polynomial bounds.</p>
+<h2 id="question-how-can-a-short-game-require-a-huge-search">Question: how can a short game require a huge search?</h2>
+<p>A game has two players. One chooses a value for a Boolean variable, the other chooses a value for the next variable, and so on. At the end, a Boolean formula decides who has won. A play lasts only as many turns as there are quantified variables, yet the number of <em>possible plays</em> can be exponential.</p>
+<p>Can a computer decide which player has a winning strategy while remembering only the current sequence of choices and its position in the game? Yes. This example leads to <strong>PSPACE</strong>, the class of decision languages solvable with polynomially many work-tape cells, and to a problem complete for that class.</p>
+<p>C09 introduced a fixed number of quantifier alternations and the polynomial hierarchy. Here the number of alternations is part of the input and can grow with its length. That change in the task contract is essential.</p>
+<h2 id="section-1-a-quantified-formula-describes-a-game">Section 1 — A quantified formula describes a game</h2>
+<p>A closed quantified Boolean formula has a prefix and a Boolean matrix:</p>
+<div class="arithmatex">\[
+Q_1x_1\,Q_2x_2\cdots Q_mx_m\;\varphi(x_1,\ldots,x_m),
+\]</div>
+<p>where each <span class="arithmatex">\(Q_i\)</span> is either <span class="arithmatex">\(\exists\)</span> or <span class="arithmatex">\(\forall\)</span>, all variables are Boolean, and the quantifier prefix binds every variable that occurs in the matrix. <strong>Binary input contract.</strong> Fix an ordinary finite-alphabet grammar for parenthesized Boolean matrices built from indexed variable names, constants <span class="arithmatex">\(0,1\)</span>, and the connectives <span class="arithmatex">\(\neg,\land,\lor\)</span>. A binary code encodes each token and variable index unambiguously. The input represents exactly one <em>prenex</em> formula: a list of quantified variable declarations followed by one matrix expression. Every variable used in the matrix must have <strong>exactly one</strong> binder in the prefix; a prefix declaration may be unused, but repeated binders, free occurrences, invalid token codes, malformed parentheses or trailing data are rejected. Inputs not satisfying this contract, including arbitrary binary strings that are not valid formula encodings, are NO instances of the <strong>total language</strong> <span class="arithmatex">\(\mathrm{TQBF}\)</span>. Standard reasonable explicit encodings differ only by polynomial-time translation. This choice is not a claim about every syntactically restricted QBF fragment.</p>
+<p>We evaluate the formula from left to right. At an existential quantifier, the <strong>existential player</strong> chooses the corresponding bit; at a universal quantifier, the <strong>universal player</strong> chooses it. When all values are chosen, the existential player wins exactly when the matrix evaluates to true.</p>
+<p>For finite perfect-information games, the quantified formula is true if and only if the existential player has a winning strategy, regardless of the universal player's choices. A strategy may choose later bits <em>as a function of earlier opponent choices</em>; it need not be one fixed assignment to all existential variables.</p>
+<p><strong>Worked example A:</strong></p>
+<div class="arithmatex">\[
+\forall x\,\exists y\;[(x\land y)\lor(\neg x\land\neg y)].
+\]</div>
+<p>This formula is true. After the universal player chooses <span class="arithmatex">\(x\)</span>, the existential player chooses <span class="arithmatex">\(y=x\)</span>, and the equality matrix is true.</p>
+<p><strong>Worked example B:</strong></p>
+<div class="arithmatex">\[
+\exists y\,\forall x\;[(x\land y)\lor(\neg x\land\neg y)].
+\]</div>
+<p>This formula is false. The existential player must fix <span class="arithmatex">\(y\)</span> before seeing <span class="arithmatex">\(x\)</span>; the universal player can then choose <span class="arithmatex">\(x=\neg y\)</span> and make the matrix false. The only change between A and B is quantifier order.</p>
+<p>These two formulas give a complete miniature example of why alternation matters.</p>
+<h2 id="section-2-the-total-decision-language-tqbf">Section 2 — The total decision language TQBF</h2>
+<p>Let <span class="arithmatex">\(\mathrm{TQBF}\)</span> (also called <span class="arithmatex">\(\mathrm{QBF}\)</span> or <span class="arithmatex">\(\mathrm{TRUEQBF}\)</span> under standard conventions) be the binary language of encodings of <strong>true, closed, well-formed quantified Boolean formulas</strong>. Malformed encodings are rejected by convention.</p>
+<p>Membership asks one yes/no question: is the <em>entire quantified formula</em> true? A partly assigned formula is an intermediate computational state, not an external yes-certificate in the definition of NP.</p>
+<p>TQBF allows an arbitrary number of quantifier alternations, bounded only by the input length. The bounded-alternation truth languages from C09 are related but <strong>not the same language</strong>. Importantly, it would be wrong to conclude merely from this unrestricted prefix that TQBF is not in NP: strict containment between NP and PSPACE has not been proved.</p>
+<h2 id="section-3-direct-recursive-evaluator">Section 3 — Direct recursive evaluator</h2>
+<p>A deliberately simple algorithm suffices to show TQBF is in PSPACE. It branches over the two possible Boolean values at each quantifier and then evaluates the fully assigned matrix.</p>
+<pre><code class="language-text">EVAL(prefix, matrix, partial_assignment):
+    if prefix is empty:
+        return EVALUATE(matrix, partial_assignment)
+    remove first quantified variable x and its quantifier Q
+    if Q is existential:
+        if EVAL(rest, matrix, assignment with x=0): return YES
+        return EVAL(rest, matrix, assignment with x=1)
+    else:
+        if not EVAL(rest, matrix, assignment with x=0): return NO
+        return EVAL(rest, matrix, assignment with x=1)
+</code></pre>
+<p>The existential branch uses OR; the universal branch uses AND. A correctness proof follows by induction on the number of remaining quantified variables.</p>
+<p><strong>Base case:</strong> no quantified variables remain. The formula is just its Boolean matrix under a complete assignment, so the evaluator's answer is correct.</p>
+<p><strong>Induction step:</strong> suppose evaluations with fewer remaining variables are correct. At an existential node, the formula is true exactly when at least one branch is true. At a universal node, it is true exactly when both branches are true. The recursion implements those connectives on the correct subproblem answers, so it is correct.</p>
+<p>Before evaluation, parse the input and verify well-formedness in polynomial time. Invalid encodings return NO, making the algorithm a total decider.</p>
+<h2 id="section-4-why-recursive-enumeration-uses-polynomial-space">Section 4 — Why recursive enumeration uses polynomial space</h2>
+<p>Let the encoded input length be <span class="arithmatex">\(n\)</span>. There are at most <span class="arithmatex">\(n\)</span> quantified-variable occurrences under a reasonable explicit encoding. At a recursion depth <span class="arithmatex">\(i\)</span>, we need to remember which quantifier is active, the current assignment bits (or changes to a shared assignment array), and enough information to continue when a branch returns.</p>
+<p>An implementation can retain the original matrix read-only, a length-<span class="arithmatex">\(O(n)\)</span> assignment array, and an <span class="arithmatex">\(O(n)\)</span>-depth recursion stack. Even a wasteful representation using <span class="arithmatex">\(O(n)\)</span> bits per stack frame has an <span class="arithmatex">\(O(n^2)\)</span> workspace bound, which is polynomial.</p>
+<p>This is a <strong>space</strong> bound, not a time bound. The evaluator may visit exponentially many leaves: in the worst case, the full binary tree has <span class="arithmatex">\(2^m\)</span> assignments. But it does not retain all leaves simultaneously; it explores one branch, discards that branch's working state, and reuses memory.</p>
+<p>Formally,</p>
+<div class="arithmatex">\[
+\mathrm{TQBF}\in PSPACE.
+\]</div>
+<p>This upper bound is proved directly here from the executable recursion and its invariants. It does not by itself establish PSPACE-hardness.</p>
+<h2 id="section-5-what-pspace-hardness-actually-means">Section 5 — What PSPACE-hardness actually means</h2>
+<p>A binary decision language <span class="arithmatex">\(H\)</span> is PSPACE-hard under polynomial-time many-one reductions when every language <span class="arithmatex">\(L\in PSPACE\)</span> reduces to <span class="arithmatex">\(H\)</span> by a total deterministic polynomial-time function preserving answers.</p>
+<p>TQBF is <strong>PSPACE-complete</strong> if:</p>
+<ol>
+<li>its truth decision language belongs to PSPACE; and</li>
+<li>every language in PSPACE reduces to it.</li>
+</ol>
+<p>We proved the first claim. The second is a classical theorem requiring a genuine uniform simulation construction; a handful of quantified examples cannot establish it.</p>
+<p><strong>Established theorem (imported).</strong> Under standard explicit formula encodings, TQBF is PSPACE-complete under deterministic polynomial-time many-one reductions.</p>
+<p><strong>How the succinct hardness bridge works (outline, not a full proof).</strong> A classical route starts from the established equality <span class="arithmatex">\(AP=PSPACE\)</span>: for each polynomial-space language, an equivalent <em>uniform</em> alternating machine has computation paths of length at most some fixed polynomial <span class="arithmatex">\(p(n)\)</span> on inputs of length <span class="arithmatex">\(n\)</span>. It can have exponentially many paths, but each individual path contains only <span class="arithmatex">\(p(n)\)</span> computation steps and configurations of polynomial bit length. A single transition from a proposed configuration to its successor is checked by a Boolean circuit of polynomial size; iterating the fixed local transition circuit for <span class="arithmatex">\(p(n)\)</span> steps gives a polynomial-size verification circuit rather than an explicit tree.</p>
+<p>Under the standard normal-form conversion that synchronizes alternating choices into fixed existential/universal levels (padding with harmless choices where necessary), <strong>quantified choice bits</strong> stand for the successive players' moves, with later existential bits allowed to depend on earlier universal bits. A Boolean matrix, composed uniformly from the transition circuits and a final acceptance test, evaluates the one path selected by those bits. Its quantified truth agrees with acceptance of the normalized alternating computation. The output contains <span class="arithmatex">\(O(p(n))\)</span> quantified decision bits together with a polynomial-size, uniformly constructible Boolean circuit representation (or an equivalent Boolean-formula construction with its size bound proved separately). <strong>No exponentially branching computation tree is written down.</strong></p>
+<p><strong>Proof-obligation warning:</strong> The preceding paragraph identifies the essential ingredients but does <strong>not</strong> prove the uniform alternation normal form, the syntactically valid formula construction, the precise size bound when converting circuits to quantified formulas with correct dependencies, or the full many-one reduction. In particular, merely expanding a shared Boolean circuit into a formula may duplicate subcircuits exponentially, while introducing auxiliary quantified variables carelessly can change game dependencies. The standard completeness theorem is therefore <strong>imported</strong>; these missing uniformity and size details belong in a separate advanced proof, not in the finite game examples.</p>
+<p><strong>Sources for the imported theorems.</strong> Ashok K. Chandra, Dexter C. Kozen and Larry J. Stockmeyer, <a href="https://doi.org/10.1145/322234.322243"><em>Alternation</em></a>, <em>Journal of the ACM</em> <strong>28</strong> (1981), 114–133 (alternation and space). Sanjeev Arora and Boaz Barak, <a href="https://doi.org/10.1017/CBO9780511804090.007"><em>Computational Complexity: A Modern Approach</em>, Chapter 4, Theorem 4.13</a> (standard statement and proof of TQBF completeness). For an accessible explicit proof treatment, see Michael Sipser, <a href="https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/resources/lecture-18-pspace-completeness/">MIT OpenCourseWare Lecture 18: PSPACE-Completeness</a>. Larry J. Stockmeyer, <a href="https://doi.org/10.1016/0304-3975(76)90061-X"><em>The Polynomial-Time Hierarchy</em></a> (1976), supplies additional bounded-alternation context. These references support established results, not a newly proved PSPACE-hardness theorem here.</p>
+<h2 id="section-6-the-alternation-theorem-and-the-hierarchy-map">Section 6 — The alternation theorem and the hierarchy map</h2>
+<p>Let AP denote decision languages accepted by an alternating Turing machine in polynomial time, where the computation has a polynomial-length path but may branch existentially and universally.</p>
+<p>A classical result says</p>
+<div class="arithmatex">\[
+AP=PSPACE.
+\]</div>
+<p>The finite-choice view makes this plausible: a polynomial-time alternating path can contain polynomially many Boolean decisions with alternating quantifiers, and a deterministic algorithm can evaluate the resulting tree using polynomial space by depth-first recursion.</p>
+<p><strong>Do not confuse:</strong> an alternating <em>polynomial-time path</em> need not mean the whole computation tree has polynomial size. In the game it is each play that is short; the set of possible plays may be immense. Alternation is a computational resource, not a free physical oracle.</p>
+<p>C09's fixed levels satisfy</p>
+<div class="arithmatex">\[
+PH\subseteq PSPACE.
+\]</div>
+<p>This follows from the same reuse-of-space argument applied to each fixed quantifier depth. But the equality <span class="arithmatex">\(PH=PSPACE\)</span> is <strong>not known</strong>, and one must not draw the containment as strict. TQBF's PSPACE-completeness does not prove it is outside PH, because that would require an unproved separation.</p>
+<h2 id="section-7-decision-strategy-and-witness-are-different-outputs">Section 7 — Decision, strategy and witness are different outputs</h2>
+<p>The TQBF decision problem asks whether the existential player <strong>has</strong> a winning strategy. Finding a complete strategy is a separate search/function task. One cannot simply substitute "print the entire strategy tree" into the decision specification and assume a polynomial-size output: a full explicit strategy may be exponentially large.</p>
+<p>In the first worked example, the strategy <span class="arithmatex">\(y=x\)</span> is very short. In general, strategy representations can be much more complicated. The decision problem's PSPACE-completeness concerns one output bit, not a promise that every winning strategy has a concise human-readable description.</p>
+<p>This is the same distinction C01 introduced between decision and search tasks, now applied to an alternating game.</p>
+<h2 id="section-8-normal-forms-and-encoding-caveats">Section 8 — Normal forms and encoding caveats</h2>
+<p>A formula's matrix may be written as an arbitrary Boolean expression, a circuit, or a restricted CNF or DNF, depending on the exact problem definition. Polynomial-size transformations with auxiliary variables can change the quantifier order and dependencies, so an encoding conversion must not be assumed to preserve quantified truth automatically.</p>
+<p><strong>In particular:</strong> a fixed prefix <span class="arithmatex">\(\exists X\,\forall Y\)</span> with a CNF matrix is not the canonical generic <span class="arithmatex">\(\Sigma_2^P\)</span>-complete truth problem. As C09 shows, the universal clauses can be simplified to an ordinary SAT problem. The full TQBF problem permits <em>unbounded</em> quantifier alternations; its completeness status does not automatically transfer to arbitrary restricted fragments.</p>
+<p>A classroom description such as “QBF is PSPACE-complete” therefore refers to the <strong>standard unrestricted truth language</strong> unless an exact fragment and representation are given.</p>
+<h2 id="section-9-what-has-and-has-not-been-established">Section 9 — What has and has not been established</h2>
+<ul>
+<li>We have given a direct polynomial-space algorithm for deciding true quantified formulas.</li>
+<li>We have used a published PSPACE-hardness theorem for TQBF; we have <strong>not</strong> reproduced the full uniform reduction here.</li>
+<li>We know <span class="arithmatex">\(P\subseteq NP\subseteq PSPACE\subseteq EXPTIME\)</span>.</li>
+<li>We know <span class="arithmatex">\(P\subsetneq EXPTIME\)</span> by the time hierarchy theorem, but <strong>do not</strong> know <span class="arithmatex">\(P\ne PSPACE\)</span> or <span class="arithmatex">\(NP\ne PSPACE\)</span>.</li>
+<li>We know PSPACE-complete decision problems exist, but their completeness does not determine which unknown adjacent inclusions are strict.</li>
+</ul>
+<p>The distinction between a proved simulation, a cited completeness theorem, and an open separation must remain legible in every subsequent Atlas figure.</p>
+<h2 id="exercises">Exercises</h2>
+<ol>
+<li>Evaluate the two quantified equality examples and give the winning response in the true case.</li>
+<li>Prove the recursive evaluator's correctness by induction on the remaining quantifier prefix.</li>
+<li>On a formula with five quantified variables, how many complete assignments exist? How many recursion levels are needed?</li>
+<li>Explain why a depth-first recursive evaluation can use polynomial space despite visiting exponentially many leaf assignments.</li>
+<li>Give a quantified formula whose prefix has three alternating blocks and explain which choices may depend on preceding choices.</li>
+<li>State the two independent proof obligations for PSPACE-completeness.</li>
+<li>Explain why writing out an exponentially large accepting computation tree would <strong>not</strong> be a valid polynomial-time reduction to QBF.</li>
+<li>Does the theorem “TQBF is PSPACE-complete” prove that <span class="arithmatex">\(NP\ne PSPACE\)</span>? Explain.</li>
+<li>Distinguish a decision procedure answering whether a strategy exists from an algorithm explicitly printing a winning strategy.</li>
+<li>Explain why a small fixed-alternation QBF problem and unrestricted TQBF require separate classification.</li>
+</ol>
+<h2 id="map-update">Map update</h2>
+<p>The Atlas now introduces a <strong>game/strategy interpretation</strong> of PSPACE: polynomially many memory cells can support exploration of an enormous but finitely branching tree, provided the search reuses its workspace. The quantifier-alternation axis from C09 connects to the space axis from C10 through the classical <span class="arithmatex">\(AP=PSPACE\)</span> theorem.</p>
+<p>The class inclusion <span class="arithmatex">\(PH\subseteq PSPACE\)</span> is known. The strictness of this inclusion is not. TQBF is complete for PSPACE; the source of this hardness is a cited, established uniform simulation theorem, not the toy equality game.</p>
+<p><img alt="For all x there exists y with x=y, universal AND branches choose x and existential OR branches choose y=x. Depth-first evaluation reuses the current path." src="../../figures/generated/FP11.svg" /></p>
+<p><em>Figure FP11.</em> <a href="../../figures/FP11_CAPTION/">Caption and source scope</a>.</p>
+<p><strong>Exit test:</strong> Evaluate a quantified Boolean game, justify polynomial-space recursive truth testing, and explain exactly which part of TQBF's PSPACE-completeness is proved here versus cited.</p>
+<h2 id="read-onward">Read onward</h2>
+<p>The quantified game illustrates how a large computation tree can be traversed with limited space. Chapter 12 separates the costs of time and memory and identifies genuine hierarchy separations.</p>
+<p><a href="../C12/">Continue to Chapter 12</a></p></div>
+            </div>
+        </div>
+
+        <footer class="col-md-12">
+            <hr>
+            <p>Documentation built with <a href="https://www.mkdocs.org/">MkDocs</a>.</p>
+        </footer>
+        <script src="../../js/bootstrap.bundle.min.js"></script>
+        <script>
+            var base_url = "../..",
+                shortcuts = {"help": 191, "next": 78, "previous": 80, "search": 83};
+        </script>
+        <script src="../../js/base.js"></script>
+        <script src="../../assets/mathjax-3.2.2-tex-mml-svg.js"></script>
+        <script src="../../search/main.js"></script>
+
+        <div class="modal" id="mkdocs_search_modal" tabindex="-1" role="dialog" aria-labelledby="searchModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="searchModalLabel">Search</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p>From here you can search these documents. Enter your search terms below.</p>
+                <form>
+                    <div class="form-group">
+                        <input type="search" class="form-control" placeholder="Search..." id="mkdocs-search-query" title="Type search term here">
+                    </div>
+                </form>
+                <div id="mkdocs-search-results" data-no-results-text="No results found"></div>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div><div class="modal" id="mkdocs_keyboard_modal" tabindex="-1" role="dialog" aria-labelledby="keyboardModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="keyboardModalLabel">Keyboard Shortcuts</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th style="width: 20%;">Keys</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="help shortcut"><kbd>?</kbd></td>
+                    <td>Open this help</td>
+                  </tr>
+                  <tr>
+                    <td class="next shortcut"><kbd>n</kbd></td>
+                    <td>Next page</td>
+                  </tr>
+                  <tr>
+                    <td class="prev shortcut"><kbd>p</kbd></td>
+                    <td>Previous page</td>
+                  </tr>
+                  <tr>
+                    <td class="search shortcut"><kbd>s</kbd></td>
+                    <td>Search</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div>
+
+    </body>
+</html>

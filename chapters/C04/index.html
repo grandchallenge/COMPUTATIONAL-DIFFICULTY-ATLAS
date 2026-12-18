@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        
+        
+        
+        <link rel="shortcut icon" href="../../img/favicon.ico">
+        <title>C04 — Verification, Certificates, and NP - Computational Difficulty Atlas</title>
+        <link href="../../css/bootstrap.min.css" rel="stylesheet">
+        <link href="../../css/fontawesome.min.css" rel="stylesheet">
+        <link href="../../css/brands.min.css" rel="stylesheet">
+        <link href="../../css/solid.min.css" rel="stylesheet">
+        <link href="../../css/v4-font-face.min.css" rel="stylesheet">
+        <link href="../../css/base.css" rel="stylesheet">
+        <link id="hljs-light" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" >
+        <link id="hljs-dark" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github-dark.min.css" disabled>
+        <link href="../../assets/keystone-review.css" rel="stylesheet">
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+        <script>hljs.highlightAll();</script> 
+    </head>
+
+    <body>
+        <div class="navbar fixed-top navbar-expand-lg navbar-dark bg-primary">
+            <div class="container">
+                <a class="navbar-brand" href="../..">Computational Difficulty Atlas</a>
+                <!-- Expander button -->
+                <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar-collapse" aria-controls="navbar-collapse" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- Expanded navigation -->
+                <div id="navbar-collapse" class="navbar-collapse collapse">
+                        <!-- Main navigation -->
+                        <ul class="nav navbar-nav">
+                            <li class="nav-item">
+                                <a href="../.." class="nav-link">A Mathematical Atlas of Computational Difficulty</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../solutions/" class="nav-link">Worked solutions to the transfer workshop</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../workshop/" class="nav-link">The transfer workshop</a>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle active" aria-current="page" role="button" data-bs-toggle="dropdown"  aria-expanded="false">Chapters</a>
+                                <ul class="dropdown-menu">
+                                    
+<li>
+    <a href="../C01/" class="dropdown-item">C01 — What Is a Computational Problem?</a>
+</li>
+                                    
+<li>
+    <a href="../C02/" class="dropdown-item">C02 — Algorithms, Cost Models, and Asymptotics</a>
+</li>
+                                    
+<li>
+    <a href="../C03/" class="dropdown-item">C03 — Efficient Computation and the Class P</a>
+</li>
+                                    
+<li>
+    <a href="./" class="dropdown-item active" aria-current="page">C04 — Verification, Certificates, and NP</a>
+</li>
+                                    
+<li>
+    <a href="../C05/" class="dropdown-item">C05 — Reductions: Translating Problems, Transporting Difficulty</a>
+</li>
+                                    
+<li>
+    <a href="../C06/" class="dropdown-item">C06 — NP-Completeness: Finding the Hardest Verification Problems</a>
+</li>
+                                    
+<li>
+    <a href="../C07/" class="dropdown-item">C07 — coNP: When a Counterexample Is Easy to Check</a>
+</li>
+                                    
+<li>
+    <a href="../C08/" class="dropdown-item">C08 — P versus NP: The Boundary We Cannot Yet Draw</a>
+</li>
+                                    
+<li>
+    <a href="../C09/" class="dropdown-item">C09 — Quantifiers, Alternation, and the Polynomial Hierarchy</a>
+</li>
+                                    
+<li>
+    <a href="../C10/" class="dropdown-item">C10 — Space: How Much Must a Computation Remember?</a>
+</li>
+                                    
+<li>
+    <a href="../C11/" class="dropdown-item">C11 — Quantified Boolean Games and PSPACE-Completeness</a>
+</li>
+                                    
+<li>
+    <a href="../C12/" class="dropdown-item">C12 — Beyond Polynomial Time: Exponential Resources and Hierarchies</a>
+</li>
+                                    
+<li>
+    <a href="../C13/" class="dropdown-item">C13 — Counting Solutions: #P, the Permanent, and PP</a>
+</li>
+                                    
+<li>
+    <a href="../C14/" class="dropdown-item">C14 — Randomness as a Computational Resource</a>
+</li>
+                                    
+<li>
+    <a href="../C15/" class="dropdown-item">C15 — Quantum Computation: What Changes When the Machine Changes?</a>
+</li>
+                                    
+<li>
+    <a href="../C16/" class="dropdown-item">C16 — Parallel Computation: Work, Depth, NC, and P-Completeness</a>
+</li>
+                                    
+<li>
+    <a href="../C17/" class="dropdown-item">C17 — Parameterized Complexity: Which Part of the Input Is Difficult?</a>
+</li>
+                                    
+<li>
+    <a href="../C18/" class="dropdown-item">C18 — Approximation: How Close Is Close Enough?</a>
+</li>
+                                    
+<li>
+    <a href="../C19/" class="dropdown-item">C19 — Average-Case Complexity: Difficulty Under Which Distribution?</a>
+</li>
+                                    
+<li>
+    <a href="../C20/" class="dropdown-item">C20 — Decidability: Where Computation Ends</a>
+</li>
+                                    
+<li>
+    <a href="../C21/" class="dropdown-item">C21 — Reductions Beyond Decidability</a>
+</li>
+                                    
+<li>
+    <a href="../C22/" class="dropdown-item">C22 — The Arithmetical Hierarchy: Layers of Unsolvability</a>
+</li>
+                                    
+<li>
+    <a href="../C23/" class="dropdown-item">C23 — The Atlas: A Multidimensional Map of Computational Difficulty</a>
+</li>
+                                </ul>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown"  aria-expanded="false">Figures</a>
+                                <ul class="dropdown-menu">
+                                    
+<li>
+    <a href="../../figures/F15_1_CAPTION/" class="dropdown-item">Figure F15.1 — Classical and quantum unstructured-search query scaling</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F23_1_CAPTION/" class="dropdown-item">F23.1 — Class containment</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F23_2_CAPTION/" class="dropdown-item">F23.2 — Reduction relations</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F23_3_CAPTION/" class="dropdown-item">F23.3 — Resource coordinates</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F23_4_CAPTION/" class="dropdown-item">F23.4 — Proved separations</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F23_5_CAPTION/" class="dropdown-item">F23.5 — Open relationships</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F23_6_CAPTION/" class="dropdown-item">F23.6 — Practical solvability</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F23_7_CAPTION/" class="dropdown-item">F23.7 — Computability and verification</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F2_1_CAPTION/" class="dropdown-item">F2.1 — A reduction is an executable translation</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F3_1_CAPTION/" class="dropdown-item">Figure F3.1 — One setting, several computational problems</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F3_2_CAPTION/" class="dropdown-item">F3.2 — Certificates and deterministic verification</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F4_3_CAPTION/" class="dropdown-item">F4.3 — A midpoint makes reachability recursive</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F6_2_CAPTION/" class="dropdown-item">F6.2 — Diagonal contradiction for the universal halting decider</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP02_CAPTION/" class="dropdown-item">FP02 — Growth in abstract steps</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP03_CAPTION/" class="dropdown-item">FP03 — Reachability by breadth-first layers</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP06_CAPTION/" class="dropdown-item">FP06 — A clause-occurrence clique witness</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP07_CAPTION/" class="dropdown-item">FP07 — Witnesses for SAT and non-tautology</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP08_CAPTION/" class="dropdown-item">FP08 — A conditional search algorithm</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP09_CAPTION/" class="dropdown-item">FP09 — Quantifier order and dependency</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP10_CAPTION/" class="dropdown-item">FP10 — A midpoint proof for one reachable pair</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP11_CAPTION/" class="dropdown-item">FP11 — Winning responses in a quantified game</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP12_CAPTION/" class="dropdown-item">FP12 — An exponential execution with small space</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP13_CAPTION/" class="dropdown-item">FP13 — Existence, counting and majority</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP14_CAPTION/" class="dropdown-item">FP14 — Randomness and one-sided errors</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP15_CAPTION/" class="dropdown-item">FP15 — Order six exposes factors of 21</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP16_CAPTION/" class="dropdown-item">FP16 — Same parity, different dependency depth</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP17_CAPTION/" class="dropdown-item">FP17 — One edge forces a complete search branch</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP18T_CAPTION/" class="dropdown-item">FP18T — A shortcut needs the triangle inequality</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP18_CAPTION/" class="dropdown-item">FP18 — Same graph, two maximal matchings</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP19_CAPTION/" class="dropdown-item">FP19 — One graph, different probability weights</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP21_CAPTION/" class="dropdown-item">FP21 — Computable translators versus oracle access</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP22_CAPTION/" class="dropdown-item">FP22 — Bounded and unbounded quantifiers</a>
+</li>
+                                </ul>
+                            </li>
+                        </ul>
+
+                    <ul class="nav navbar-nav ms-md-auto">
+                        <li class="nav-item">
+                            <a href="#" class="nav-link" data-bs-toggle="modal" data-bs-target="#mkdocs_search_modal">
+                                <i class="fa fa-search"></i> Search
+                            </a>
+                        </li>
+                            <li class="nav-item">
+                                <a rel="prev" href="../C03/" class="nav-link">
+                                    <i class="fa fa-arrow-left"></i> Previous
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a rel="next" href="../C05/" class="nav-link">
+                                    Next <i class="fa fa-arrow-right"></i>
+                                </a>
+                            </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="row">
+                    <div class="col-md-3"><div class="navbar-expand-md bs-sidebar hidden-print affix" role="complementary">
+    <div class="navbar-header">
+        <button type="button" class="navbar-toggler collapsed" data-bs-toggle="collapse" data-bs-target="#toc-collapse" title="Table of Contents">
+            <span class="fa fa-angle-down"></span>
+        </button>
+    </div>
+
+    
+    <div id="toc-collapse" class="navbar-collapse collapse card bg-body-tertiary">
+        <ul class="nav flex-column">
+            
+            <li class="nav-item" data-bs-level="1"><a href="#c04-verification-certificates-and-np" class="nav-link">C04 — Verification, Certificates, and NP</a>
+              <ul class="nav flex-column">
+            <li class="nav-item" data-bs-level="2"><a href="#question-can-a-difficult-answer-be-easy-to-check" class="nav-link">Question: can a difficult answer be easy to check?</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#section-1-a-language-and-a-verifier" class="nav-link">Section 1 — A language and a verifier</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#section-2-sat-as-the-archetype" class="nav-link">Section 2 — SAT as the archetype</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#section-3-two-further-anchor-problems" class="nav-link">Section 3 — Two further anchor problems</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#section-4-the-fundamental-containment" class="nav-link">Section 4 — The fundamental containment</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#section-5-why-the-word-nondeterministic" class="nav-link">Section 5 — Why the word nondeterministic?</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#section-6-membership-is-not-hardness" class="nav-link">Section 6 — Membership is not hardness</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#section-7-common-mistakes" class="nav-link">Section 7 — Common mistakes</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#exercises" class="nav-link">Exercises</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#further-reading" class="nav-link">Further reading</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#map-update" class="nav-link">Map update</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#read-onward" class="nav-link">Read onward</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+              </ul>
+            </li>
+        </ul>
+    </div>
+</div></div>
+                    <div class="col-md-9" role="main">
+
+<h1 id="c04-verification-certificates-and-np">C04 — Verification, Certificates, and NP</h1>
+<p><strong>Prerequisites:</strong> C01 problem formulations, C02 asymptotics, C03 deterministic polynomial time.</p>
+<h2 id="question-can-a-difficult-answer-be-easy-to-check">Question: can a difficult answer be easy to check?</h2>
+<p>Imagine a maze. Finding a route to the exit may take a long search, but checking a proposed route is straightforward: follow each step and confirm that it crosses an open corridor. Boolean satisfiability has a similar pattern. Finding satisfying truth values might require exploration, but checking an assignment means evaluating the given formula.</p>
+<p>This distinction inspires <strong>NP</strong>. It is tempting to jump to “checking is always easier than finding.” Complexity theory does not license that claim in general. Instead, it provides a precise way to ask whether <strong>yes-instances admit polynomially short certificates that can be verified in polynomial time</strong>.</p>
+<h2 id="section-1-a-language-and-a-verifier">Section 1 — A language and a verifier</h2>
+<p>Recall from C01 that a decision problem is represented by a language <span class="arithmatex">\(L\subseteq\{0,1\}^*\)</span>. A string <span class="arithmatex">\(x\)</span> is a <strong>yes-instance</strong> when <span class="arithmatex">\(x\in L\)</span> and a <strong>no-instance</strong> otherwise. We seek a deterministic algorithm <span class="arithmatex">\(V\)</span> taking a pair <span class="arithmatex">\((x,w)\)</span>, where <span class="arithmatex">\(w\)</span> is a claimed witness.</p>
+<p><strong>Definition.</strong> A language <span class="arithmatex">\(L\)</span> belongs to <span class="arithmatex">\(NP\)</span> if there are a polynomial <span class="arithmatex">\(p\)</span> and a deterministic polynomial-time predicate <span class="arithmatex">\(V\)</span> such that</p>
+<div class="arithmatex">\[
+x\in L\iff \exists w\in\{0,1\}^*,\quad
+|w|\le p(|x|)\ \text{and}\ V(x,w)=1.
+\]</div>
+<p>The right-to-left implication is <strong>soundness</strong>: no witness should fool the verifier into accepting a no-instance. The left-to-right implication is <strong>completeness</strong>: every yes-instance has at least one accepted witness.</p>
+<p>Two polynomial bounds matter. The witness itself must have length at most <span class="arithmatex">\(p(|x|)\)</span>, and the deterministic verifier runs in polynomial time in <span class="arithmatex">\(|x|+|w|\)</span>. The former makes the latter polynomial in the original input length. Merely saying that a certificate is “checkable in finite time” is not enough.</p>
+<h2 id="section-2-sat-as-the-archetype">Section 2 — SAT as the archetype</h2>
+<p>A Boolean formula is formed from variables and logical connectives such as <span class="arithmatex">\(\lor\)</span>, <span class="arithmatex">\(\land\)</span>, and <span class="arithmatex">\(\neg\)</span>. <strong>SAT</strong> asks whether some assignment of truth values makes the formula true.</p>
+<p>Take the formula</p>
+<div class="arithmatex">\[
+\varphi=(a\lor b)\land(\neg a\lor c)\land(\neg b\lor\neg c).
+\]</div>
+<p>Consider the witness <span class="arithmatex">\(a=1,b=0,c=1\)</span>. The three clauses evaluate to <span class="arithmatex">\(1\)</span>, <span class="arithmatex">\(1\)</span>, and <span class="arithmatex">\(1\)</span>, so the verifier accepts. A proposed witness can be represented by one bit per variable, with a canonical variable ordering. Its length is at most linear in the number of variable names occurring in the encoded formula, itself bounded by the encoding length.</p>
+<p>A verifier checks that the assignment gives a value to each variable and evaluates the formula recursively or clause by clause. This requires at most polynomial time in the written formula length. The verifier need not know how to <em>find</em> a satisfying assignment; it merely checks one.</p>
+<p>Now consider <span class="arithmatex">\((a)\land(\neg a)\)</span>. Every assignment fails at least one clause, so no witness will make the verifier accept. NP's definition does not demand that this particular verifier supply a short certificate of unsatisfiability. Verifying <strong>no</strong> answers belongs to a distinct discussion of complements (C07).</p>
+<h2 id="section-3-two-further-anchor-problems">Section 3 — Two further anchor problems</h2>
+<p><strong>Hamiltonian cycle.</strong> Use a finite simple undirected graph <span class="arithmatex">\(G=(V,E)\)</span>. Reject graphs with fewer than three vertices. Traversing one edge in both directions does not form a simple cycle. The question is whether a simple cycle visits every vertex exactly once. A witness lists the vertices in cyclic order. The verifier checks (i) that the list contains exactly <span class="arithmatex">\(|V|\)</span> vertices, (ii) that each appears once, and (iii) that every consecutive pair—including last to first—is an edge. These operations are polynomial in the encoded graph size. If the graph has a Hamiltonian cycle, a witness exists; otherwise, none passes.</p>
+<p><strong>Decision traveling salesperson.</strong> An instance consists of an appropriately encoded weighted graph and a budget <span class="arithmatex">\(B\)</span>. A witness is a tour. The verifier checks the tour and adds encoded edge weights, accepting if the total is at most <span class="arithmatex">\(B\)</span>. Integer addition and comparison can be performed in polynomial time in the bit lengths of the numbers. This argument establishes NP <strong>membership</strong>, not NP-completeness. Hardness is a further claim about reductions (C05).</p>
+<h2 id="section-4-the-fundamental-containment">Section 4 — The fundamental containment</h2>
+<p><strong>Theorem.</strong> <span class="arithmatex">\(P\subseteq NP\)</span>.</p>
+<p><strong>Proof.</strong> Suppose a deterministic polynomial-time algorithm <span class="arithmatex">\(D\)</span> decides <span class="arithmatex">\(L\)</span>. Define a verifier by <span class="arithmatex">\(V(x,w)=D(x)\)</span>, independent of <span class="arithmatex">\(w\)</span>, and choose the empty witness. If <span class="arithmatex">\(x\in L\)</span>, the empty witness causes acceptance; if <span class="arithmatex">\(x\notin L\)</span>, no witness can cause acceptance. The verifier runs in polynomial time. Hence <span class="arithmatex">\(L\in NP\)</span>. <span class="arithmatex">\(\square\)</span></p>
+<p>We <strong>do not know</strong> whether <span class="arithmatex">\(P\subsetneq NP\)</span>, or equivalently whether <span class="arithmatex">\(P=NP\)</span>. Showing that some problems have a familiar “easy to check, hard to find” appearance is not a proof of strict separation.</p>
+<h2 id="section-5-why-the-word-nondeterministic">Section 5 — Why the word nondeterministic?</h2>
+<p>NP abbreviates <strong>nondeterministic polynomial time</strong>, not “non-polynomial.” One standard machine model allows a computation to branch into different choices, accepting an input if at least one branch accepts within polynomially many steps. The imagined branching is a mathematical definition of computational power; it is not ordinary randomized computation and does not mean a physical processor explores infinitely many paths at once.</p>
+<p>The witness-verifier characterization and the nondeterministic-machine characterization are equivalent, under standard encodings.</p>
+<p><em>Sketch, witnesses to branches.</em> A nondeterministic machine can guess the at-most-polynomial-length witness one bit at a time and then execute <span class="arithmatex">\(V\)</span>. A yes-instance has some accepting branch exactly when a valid witness exists.</p>
+<p><em>Sketch, branches to witnesses.</em> If a nondeterministic machine accepts within <span class="arithmatex">\(p(n)\)</span> steps, describe the finite sequence of nondeterministic choices taken on one accepting branch. A deterministic simulator can replay those choices and check acceptance in polynomial time. This sequence is a polynomial-length certificate.</p>
+<p>Thus the verifier model is not merely a metaphor; it captures the computational meaning of nondeterminism.</p>
+<h2 id="section-6-membership-is-not-hardness">Section 6 — Membership is not hardness</h2>
+<p>The statement “SAT belongs to NP” follows from its efficient assignment verifier. The statement “SAT is NP-complete” contains <em>another</em> theorem: SAT is at least as difficult, under a specified polynomial-time reduction, as every language in NP. The second component is the Cook–Levin result, explored after reductions in C05–C06.</p>
+<p>It follows that one cannot say “all problems in NP are hard” or “this problem has a certificate, so it is NP-complete.” Polynomial-time problems themselves are in NP, by the theorem just proved.</p>
+<p>Integer factorization offers the same warning. Discovering a nontrivial divisor and checking that a reported divisor divides <span class="arithmatex">\(N\)</span> are distinct actions. Efficiently verifying a divisor does not make factorization NP-complete. The precise formulations and the distinction between function and decision tasks remain important.</p>
+<h2 id="section-7-common-mistakes">Section 7 — Common mistakes</h2>
+<p><strong>“NP means non-polynomial.”</strong> False: its historical and technical meaning is <em>nondeterministic polynomial time</em>.</p>
+<p><strong>“The verifier finds the witness.”</strong> No: the verifier receives <span class="arithmatex">\(w\)</span> as part of its input. Search is a different algorithmic task.</p>
+<p><strong>“One acceptable witness proves both yes and no instances.”</strong> No: the existential witness convention establishes <strong>yes</strong> membership. Unsatisfiability cannot be certified merely by failing to find an assignment.</p>
+<p><strong>“A beautiful certificate of exponential length is good enough for NP.”</strong> Not unless the particular problem also has polynomial-length certificates as required by the definition.</p>
+<p><strong>“P is a smaller circle than NP.”</strong> The inclusion is established, but drawing visibly separate boundaries can misleadingly suggest <span class="arithmatex">\(P\ne NP\)</span>, which is unresolved.</p>
+<h2 id="exercises">Exercises</h2>
+<ol>
+<li>Write a Hamiltonian-cycle verifier in pseudocode. Bound witness size and verification runtime in terms of the graph encoding length.</li>
+<li>Evaluate the three-clause formula above under <span class="arithmatex">\(a=0,b=1,c=0\)</span>. Does it satisfy all clauses? Show each clause's value.</li>
+<li>Explain why an exponentially long trace of a computation might be easy to check in its own length but does not automatically witness NP membership.</li>
+<li>Prove <span class="arithmatex">\(P\subseteq NP\)</span> without using any diagram.</li>
+<li>Explain the gap between “decision TSP is in NP” and “decision TSP is NP-complete.”</li>
+<li>Why does an accepting nondeterministic computation path have a polynomial-length representation when the machine's running time is polynomial?</li>
+</ol>
+<p><img alt="Monochrome Wolfram vector schematic: an encoded instance and polynomial-length certificate feed a deterministic verifier, which accepts or rejects." src="../../figures/generated/F3_2_np_verifier.svg" /></p>
+<p><em>Figure F3.2.</em> Checking a proposed yes-certificate is not the same as finding it; see <a href="../../figures/F3_2_CAPTION/">the scoped mathematical caption</a>.</p>
+<h2 id="further-reading">Further reading</h2>
+<p>Stephen A. Cook, <em>The Complexity of Theorem-Proving Procedures</em> (1971), <a href="https://doi.org/10.1145/800157.805047">DOI:10.1145/800157.805047</a>, established foundational completeness results. Its original historical formulation must not be confused with a literal proof here of every modern SAT many-one reduction.</p>
+<h2 id="map-update">Map update</h2>
+<p>The Atlas acquires the <strong>yes-certificate axis</strong>: a language may be easy to verify under bounded witnesses without a known fast discovery algorithm. The proved map includes <span class="arithmatex">\(P\subseteq NP\)</span>, with equality or strictness explicitly unresolved.</p>
+<p>F3.2 depicts the certificate/verifier mechanism; it does not establish a P-versus-NP separation.</p>
+<p><strong>Exit test:</strong> State NP formally with its two polynomial requirements, verify the SAT example, and distinguish NP membership from NP-completeness.</p>
+<h2 id="read-onward">Read onward</h2>
+<p>SAT provides a familiar certificate: an assignment. To compare the difficulty of SAT with other languages, we need an exact mechanism for translating instances. That is the work of Chapter 5.</p>
+<p><a href="../C05/">Continue to Chapter 5</a></p></div>
+            </div>
+        </div>
+
+        <footer class="col-md-12">
+            <hr>
+            <p>Documentation built with <a href="https://www.mkdocs.org/">MkDocs</a>.</p>
+        </footer>
+        <script src="../../js/bootstrap.bundle.min.js"></script>
+        <script>
+            var base_url = "../..",
+                shortcuts = {"help": 191, "next": 78, "previous": 80, "search": 83};
+        </script>
+        <script src="../../js/base.js"></script>
+        <script src="../../assets/mathjax-3.2.2-tex-mml-svg.js"></script>
+        <script src="../../search/main.js"></script>
+
+        <div class="modal" id="mkdocs_search_modal" tabindex="-1" role="dialog" aria-labelledby="searchModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="searchModalLabel">Search</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p>From here you can search these documents. Enter your search terms below.</p>
+                <form>
+                    <div class="form-group">
+                        <input type="search" class="form-control" placeholder="Search..." id="mkdocs-search-query" title="Type search term here">
+                    </div>
+                </form>
+                <div id="mkdocs-search-results" data-no-results-text="No results found"></div>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div><div class="modal" id="mkdocs_keyboard_modal" tabindex="-1" role="dialog" aria-labelledby="keyboardModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="keyboardModalLabel">Keyboard Shortcuts</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th style="width: 20%;">Keys</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="help shortcut"><kbd>?</kbd></td>
+                    <td>Open this help</td>
+                  </tr>
+                  <tr>
+                    <td class="next shortcut"><kbd>n</kbd></td>
+                    <td>Next page</td>
+                  </tr>
+                  <tr>
+                    <td class="prev shortcut"><kbd>p</kbd></td>
+                    <td>Previous page</td>
+                  </tr>
+                  <tr>
+                    <td class="search shortcut"><kbd>s</kbd></td>
+                    <td>Search</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div>
+
+    </body>
+</html>

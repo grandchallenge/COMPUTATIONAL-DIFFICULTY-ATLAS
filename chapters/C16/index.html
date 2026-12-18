@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        
+        
+        
+        <link rel="shortcut icon" href="../../img/favicon.ico">
+        <title>C16 — Parallel Computation: Work, Depth, NC, and P-Completeness - Computational Difficulty Atlas</title>
+        <link href="../../css/bootstrap.min.css" rel="stylesheet">
+        <link href="../../css/fontawesome.min.css" rel="stylesheet">
+        <link href="../../css/brands.min.css" rel="stylesheet">
+        <link href="../../css/solid.min.css" rel="stylesheet">
+        <link href="../../css/v4-font-face.min.css" rel="stylesheet">
+        <link href="../../css/base.css" rel="stylesheet">
+        <link id="hljs-light" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" >
+        <link id="hljs-dark" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github-dark.min.css" disabled>
+        <link href="../../assets/keystone-review.css" rel="stylesheet">
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+        <script>hljs.highlightAll();</script> 
+    </head>
+
+    <body>
+        <div class="navbar fixed-top navbar-expand-lg navbar-dark bg-primary">
+            <div class="container">
+                <a class="navbar-brand" href="../..">Computational Difficulty Atlas</a>
+                <!-- Expander button -->
+                <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar-collapse" aria-controls="navbar-collapse" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- Expanded navigation -->
+                <div id="navbar-collapse" class="navbar-collapse collapse">
+                        <!-- Main navigation -->
+                        <ul class="nav navbar-nav">
+                            <li class="nav-item">
+                                <a href="../.." class="nav-link">A Mathematical Atlas of Computational Difficulty</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../solutions/" class="nav-link">Worked solutions to the transfer workshop</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../workshop/" class="nav-link">The transfer workshop</a>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle active" aria-current="page" role="button" data-bs-toggle="dropdown"  aria-expanded="false">Chapters</a>
+                                <ul class="dropdown-menu">
+                                    
+<li>
+    <a href="../C01/" class="dropdown-item">C01 — What Is a Computational Problem?</a>
+</li>
+                                    
+<li>
+    <a href="../C02/" class="dropdown-item">C02 — Algorithms, Cost Models, and Asymptotics</a>
+</li>
+                                    
+<li>
+    <a href="../C03/" class="dropdown-item">C03 — Efficient Computation and the Class P</a>
+</li>
+                                    
+<li>
+    <a href="../C04/" class="dropdown-item">C04 — Verification, Certificates, and NP</a>
+</li>
+                                    
+<li>
+    <a href="../C05/" class="dropdown-item">C05 — Reductions: Translating Problems, Transporting Difficulty</a>
+</li>
+                                    
+<li>
+    <a href="../C06/" class="dropdown-item">C06 — NP-Completeness: Finding the Hardest Verification Problems</a>
+</li>
+                                    
+<li>
+    <a href="../C07/" class="dropdown-item">C07 — coNP: When a Counterexample Is Easy to Check</a>
+</li>
+                                    
+<li>
+    <a href="../C08/" class="dropdown-item">C08 — P versus NP: The Boundary We Cannot Yet Draw</a>
+</li>
+                                    
+<li>
+    <a href="../C09/" class="dropdown-item">C09 — Quantifiers, Alternation, and the Polynomial Hierarchy</a>
+</li>
+                                    
+<li>
+    <a href="../C10/" class="dropdown-item">C10 — Space: How Much Must a Computation Remember?</a>
+</li>
+                                    
+<li>
+    <a href="../C11/" class="dropdown-item">C11 — Quantified Boolean Games and PSPACE-Completeness</a>
+</li>
+                                    
+<li>
+    <a href="../C12/" class="dropdown-item">C12 — Beyond Polynomial Time: Exponential Resources and Hierarchies</a>
+</li>
+                                    
+<li>
+    <a href="../C13/" class="dropdown-item">C13 — Counting Solutions: #P, the Permanent, and PP</a>
+</li>
+                                    
+<li>
+    <a href="../C14/" class="dropdown-item">C14 — Randomness as a Computational Resource</a>
+</li>
+                                    
+<li>
+    <a href="../C15/" class="dropdown-item">C15 — Quantum Computation: What Changes When the Machine Changes?</a>
+</li>
+                                    
+<li>
+    <a href="./" class="dropdown-item active" aria-current="page">C16 — Parallel Computation: Work, Depth, NC, and P-Completeness</a>
+</li>
+                                    
+<li>
+    <a href="../C17/" class="dropdown-item">C17 — Parameterized Complexity: Which Part of the Input Is Difficult?</a>
+</li>
+                                    
+<li>
+    <a href="../C18/" class="dropdown-item">C18 — Approximation: How Close Is Close Enough?</a>
+</li>
+                                    
+<li>
+    <a href="../C19/" class="dropdown-item">C19 — Average-Case Complexity: Difficulty Under Which Distribution?</a>
+</li>
+                                    
+<li>
+    <a href="../C20/" class="dropdown-item">C20 — Decidability: Where Computation Ends</a>
+</li>
+                                    
+<li>
+    <a href="../C21/" class="dropdown-item">C21 — Reductions Beyond Decidability</a>
+</li>
+                                    
+<li>
+    <a href="../C22/" class="dropdown-item">C22 — The Arithmetical Hierarchy: Layers of Unsolvability</a>
+</li>
+                                    
+<li>
+    <a href="../C23/" class="dropdown-item">C23 — The Atlas: A Multidimensional Map of Computational Difficulty</a>
+</li>
+                                </ul>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown"  aria-expanded="false">Figures</a>
+                                <ul class="dropdown-menu">
+                                    
+<li>
+    <a href="../../figures/F15_1_CAPTION/" class="dropdown-item">Figure F15.1 — Classical and quantum unstructured-search query scaling</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F23_1_CAPTION/" class="dropdown-item">F23.1 — Class containment</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F23_2_CAPTION/" class="dropdown-item">F23.2 — Reduction relations</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F23_3_CAPTION/" class="dropdown-item">F23.3 — Resource coordinates</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F23_4_CAPTION/" class="dropdown-item">F23.4 — Proved separations</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F23_5_CAPTION/" class="dropdown-item">F23.5 — Open relationships</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F23_6_CAPTION/" class="dropdown-item">F23.6 — Practical solvability</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F23_7_CAPTION/" class="dropdown-item">F23.7 — Computability and verification</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F2_1_CAPTION/" class="dropdown-item">F2.1 — A reduction is an executable translation</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F3_1_CAPTION/" class="dropdown-item">Figure F3.1 — One setting, several computational problems</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F3_2_CAPTION/" class="dropdown-item">F3.2 — Certificates and deterministic verification</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F4_3_CAPTION/" class="dropdown-item">F4.3 — A midpoint makes reachability recursive</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F6_2_CAPTION/" class="dropdown-item">F6.2 — Diagonal contradiction for the universal halting decider</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP02_CAPTION/" class="dropdown-item">FP02 — Growth in abstract steps</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP03_CAPTION/" class="dropdown-item">FP03 — Reachability by breadth-first layers</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP06_CAPTION/" class="dropdown-item">FP06 — A clause-occurrence clique witness</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP07_CAPTION/" class="dropdown-item">FP07 — Witnesses for SAT and non-tautology</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP08_CAPTION/" class="dropdown-item">FP08 — A conditional search algorithm</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP09_CAPTION/" class="dropdown-item">FP09 — Quantifier order and dependency</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP10_CAPTION/" class="dropdown-item">FP10 — A midpoint proof for one reachable pair</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP11_CAPTION/" class="dropdown-item">FP11 — Winning responses in a quantified game</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP12_CAPTION/" class="dropdown-item">FP12 — An exponential execution with small space</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP13_CAPTION/" class="dropdown-item">FP13 — Existence, counting and majority</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP14_CAPTION/" class="dropdown-item">FP14 — Randomness and one-sided errors</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP15_CAPTION/" class="dropdown-item">FP15 — Order six exposes factors of 21</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP16_CAPTION/" class="dropdown-item">FP16 — Same parity, different dependency depth</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP17_CAPTION/" class="dropdown-item">FP17 — One edge forces a complete search branch</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP18T_CAPTION/" class="dropdown-item">FP18T — A shortcut needs the triangle inequality</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP18_CAPTION/" class="dropdown-item">FP18 — Same graph, two maximal matchings</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP19_CAPTION/" class="dropdown-item">FP19 — One graph, different probability weights</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP21_CAPTION/" class="dropdown-item">FP21 — Computable translators versus oracle access</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP22_CAPTION/" class="dropdown-item">FP22 — Bounded and unbounded quantifiers</a>
+</li>
+                                </ul>
+                            </li>
+                        </ul>
+
+                    <ul class="nav navbar-nav ms-md-auto">
+                        <li class="nav-item">
+                            <a href="#" class="nav-link" data-bs-toggle="modal" data-bs-target="#mkdocs_search_modal">
+                                <i class="fa fa-search"></i> Search
+                            </a>
+                        </li>
+                            <li class="nav-item">
+                                <a rel="prev" href="../C15/" class="nav-link">
+                                    <i class="fa fa-arrow-left"></i> Previous
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a rel="next" href="../C17/" class="nav-link">
+                                    Next <i class="fa fa-arrow-right"></i>
+                                </a>
+                            </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="row">
+                    <div class="col-md-3"><div class="navbar-expand-md bs-sidebar hidden-print affix" role="complementary">
+    <div class="navbar-header">
+        <button type="button" class="navbar-toggler collapsed" data-bs-toggle="collapse" data-bs-target="#toc-collapse" title="Table of Contents">
+            <span class="fa fa-angle-down"></span>
+        </button>
+    </div>
+
+    
+    <div id="toc-collapse" class="navbar-collapse collapse card bg-body-tertiary">
+        <ul class="nav flex-column">
+            
+            <li class="nav-item" data-bs-level="1"><a href="#c16-parallel-computation-work-depth-nc-and-p-completeness" class="nav-link">C16 — Parallel Computation: Work, Depth, NC, and P-Completeness</a>
+              <ul class="nav flex-column">
+            <li class="nav-item" data-bs-level="2"><a href="#question-can-more-processors-always-make-a-problem-fast" class="nav-link">Question: can more processors always make a problem fast?</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#section-1-a-computation-is-a-directed-acyclic-dependency-graph" class="nav-link">Section 1 — A computation is a directed acyclic dependency graph</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#section-2-a-complete-worked-example-parity-of-eight-bits" class="nav-link">Section 2 — A complete worked example: parity of eight bits</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#section-3-boolean-circuit-families-and-the-class-nc" class="nav-link">Section 3 — Boolean circuit families and the class NC</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#section-4-why-logarithmic-space-and-parallel-time-are-different-axes" class="nav-link">Section 4 — Why logarithmic space and parallel time are different axes</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#section-5-circuit-value-a-canonical-p-complete-problem" class="nav-link">Section 5 — Circuit Value: a canonical P-complete problem</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#section-6-why-a-deep-supplied-circuit-is-not-a-lower-bound-for-its-function" class="nav-link">Section 6 — Why a deep supplied circuit is not a lower bound for its function</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#section-7-work-efficiency-and-actual-machines" class="nav-link">Section 7 — Work efficiency and actual machines</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#section-8-what-is-proved-and-what-is-unknown" class="nav-link">Section 8 — What is proved, and what is unknown?</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#section-9-common-mistakes" class="nav-link">Section 9 — Common mistakes</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#exercises" class="nav-link">Exercises</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#map-update" class="nav-link">Map update</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#read-onward" class="nav-link">Read onward</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+              </ul>
+            </li>
+        </ul>
+    </div>
+</div></div>
+                    <div class="col-md-9" role="main">
+
+<h1 id="c16-parallel-computation-work-depth-nc-and-p-completeness">C16 — Parallel Computation: Work, Depth, NC, and P-Completeness</h1>
+<p><strong>Prerequisites:</strong> C02 (cost models), C03 (P), C05 (reductions) and C06 (completeness).
+<strong>Next:</strong> C17 — parameterized complexity.</p>
+<h2 id="question-can-more-processors-always-make-a-problem-fast">Question: can more processors always make a problem fast?</h2>
+<p>Suppose eight people are asked to calculate the parity of eight bits—the exclusive OR of all bits. One person can combine the bits in sequence. But four people can combine pairs at the same time, then two can combine the four intermediate answers, and finally one person combines the last two answers.</p>
+<p>Both approaches perform seven XOR operations. They differ in the length of the longest chain of dependencies: seven sequential steps versus three parallel rounds.</p>
+<p>The distinction leads to <strong>work</strong> (total computation) and <strong>depth</strong> (the longest dependency chain). It also motivates NC, a class of problems admitting efficient highly parallel algorithms, and P-completeness, a notion of sequential difficulty defined by suitably weak reductions.</p>
+<h2 id="section-1-a-computation-is-a-directed-acyclic-dependency-graph">Section 1 — A computation is a directed acyclic dependency graph</h2>
+<p>Model a computation as a directed acyclic graph (DAG) of elementary operations. A node may execute only after its predecessor outputs are available. Different ready nodes can be processed concurrently.</p>
+<ul>
+<li><strong>Work <span class="arithmatex">\(W\)</span></strong> is the total number of operations (unit-cost nodes under the chosen abstract model).</li>
+<li><strong>Depth <span class="arithmatex">\(D\)</span></strong> is the maximum number of operations on any directed path through the dependency DAG.</li>
+<li><strong>Parallel time <span class="arithmatex">\(T_p\)</span></strong> is the number of synchronous unit-time rounds using at most <span class="arithmatex">\(p\)</span> processors, under an appropriate scheduler.</li>
+</ul>
+<p>Regardless of scheduling, we have the lower bounds</p>
+<div class="arithmatex">\[
+T_p\ge \frac{W}{p}
+\qquad\text{and}\qquad
+T_p\ge D.
+\]</div>
+<p>The first says processors cannot collectively perform more than <span class="arithmatex">\(p\)</span> unit operations per round; the second says a dependency chain cannot be compressed by assigning its links to different processors.</p>
+<p>The classical greedy-scheduling argument (often called <strong>Brent's principle</strong> in this setting) gives an upper bound of order</p>
+<div class="arithmatex">\[
+T_p=O\!\left(\frac{W}{p}+D\right)
+\]</div>
+<p>for suitable greedy schedules and unit-time DAG nodes. For a work-conserving schedule, every round either executes at least <span class="arithmatex">\(p\)</span> ready operations, consuming at most <span class="arithmatex">\(W/p\)</span> full rounds, or executes fewer than <span class="arithmatex">\(p\)</span> operations and thereby decreases the longest remaining dependency-chain length; there are at most <span class="arithmatex">\(D\)</span> such underfilled rounds. With rounding, <span class="arithmatex">\(T_p\le\lceil W/p\rceil+D\)</span> is a safe bound under this idealized model. This is not a hardware timing guarantee. For the original parallel-expression literature, see Richard P. Brent, <a href="https://doi.org/10.1145/321812.321815"><em>The Parallel Evaluation of General Arithmetic Expressions</em></a>, <em>J. ACM</em> <strong>21</strong> (1974), 201–206; the general DAG scheduling argument just given does not rely on an unstated hardware implementation. Real hardware adds communication, memory contention and synchronization.</p>
+<h2 id="section-2-a-complete-worked-example-parity-of-eight-bits">Section 2 — A complete worked example: parity of eight bits</h2>
+<p>Let the input be <span class="arithmatex">\(b_1,\ldots,b_8\in\{0,1\}\)</span> and define</p>
+<div class="arithmatex">\[
+\mathrm{PARITY}(b_1,\ldots,b_8)=
+b_1\oplus b_2\oplus\cdots\oplus b_8.
+\]</div>
+<p>A sequential XOR chain performs seven XOR gates in depth seven. A balanced tree computes:</p>
+<div class="arithmatex">\[
+\begin{aligned}
+u_1&amp;=b_1\oplus b_2,\quad
+u_2=b_3\oplus b_4,\quad
+u_3=b_5\oplus b_6,\quad
+u_4=b_7\oplus b_8,\\
+v_1&amp;=u_1\oplus u_2,\quad
+v_2=u_3\oplus u_4,\\
+z&amp;=v_1\oplus v_2.
+\end{aligned}
+\]</div>
+<p>Round 1 has four independent gates, round 2 has two, and round 3 has one. Hence <span class="arithmatex">\(W=7\)</span> and <span class="arithmatex">\(D=3\)</span> for this concrete tree. The output agrees with the XOR of all eight input bits because XOR is associative.</p>
+<p>For <span class="arithmatex">\(n=2^k\)</span> input bits, the same balanced construction has</p>
+<div class="arithmatex">\[
+W=n-1,\qquad D=\log_2 n.
+\]</div>
+<p>The input size includes <span class="arithmatex">\(n\)</span> bits, so a logarithmic depth in <span class="arithmatex">\(n\)</span> is much smaller than the original sequential chain's linear depth for large <span class="arithmatex">\(n\)</span>.</p>
+<p>This demonstrates <strong>an efficient parallel construction</strong>, not a universal lower bound on every implementation of parity. It also illustrates why adding more processors helps only when the dependency graph exposes parallel work.</p>
+<h2 id="section-3-boolean-circuit-families-and-the-class-nc">Section 3 — Boolean circuit families and the class NC</h2>
+<p>For each input length <span class="arithmatex">\(n\)</span>, consider a Boolean circuit <span class="arithmatex">\(C_n\)</span> of bounded fan-in (for example AND, OR, and NOT gates) computing a decision function on <span class="arithmatex">\(n\)</span> input bits. A <em>circuit family</em> contains one circuit for each length, rather than one infinite-size physical device.</p>
+<p>A standard definition of NC is the union of classes <span class="arithmatex">\(\mathrm{NC}^k\)</span>: languages decidable by <strong>uniform</strong> bounded-fan-in Boolean circuit families of polynomial size and depth <span class="arithmatex">\(O((\log n)^k)\)</span> for some fixed positive integer <span class="arithmatex">\(k\)</span>.</p>
+<p>The word <strong>uniform</strong> matters. If a different arbitrary circuit could be selected for each <span class="arithmatex">\(n\)</span> without any effective generation rule, the family might smuggle uncomputable information into the circuit descriptions. In this chapter, take a conventional DLOGTIME-uniform circuit-family definition; other common uniformity conventions require explicit comparison when citing theorems.</p>
+<p>Uniformity lets a sequential algorithm generate the polynomially many gate descriptions and wires in polynomial time. It then evaluates the circuit in topological order. Therefore</p>
+<div class="arithmatex">\[
+NC\subseteq P.
+\]</div>
+<p>The reverse inclusion is an <strong>open</strong> class equality question. We do not know whether every deterministic polynomial-time language admits polynomial-size polylogarithmic-depth <em>uniform</em> circuits.</p>
+<p>Because each XOR can be expressed by a constant-size bounded-fan-in AND/OR/NOT circuit, the parity tree illustrates membership in NC under a uniform construction. More sophisticated parallel algorithms may require polylogarithmic depth without a fixed simple tree.</p>
+<h2 id="section-4-why-logarithmic-space-and-parallel-time-are-different-axes">Section 4 — Why logarithmic space and parallel time are different axes</h2>
+<p>A logspace machine uses only <span class="arithmatex">\(O(\log n)\)</span> work bits, but may run for polynomially many steps. A parallel circuit uses potentially polynomially many gates in total while restricting the longest dependency path.</p>
+<p>Memory usage, total work, and parallel depth are different resource measures. It would be wrong to infer from a small-space algorithm that its straightforward execution automatically has polylogarithmic depth. Some logspace computations can be simulated efficiently in parallel by general theorems, but the simulation is itself a nontrivial mathematical result.</p>
+<p>The Atlas should not collapse space, depth, and processor count into one picture labeled simply "difficulty."</p>
+<h3 id="return-to-reachability-computing-many-related-answers-together">Return to reachability: computing many related answers together</h3>
+<p>For the five-vertex graph of C03 and C10, form the Boolean matrix <span class="arithmatex">\(M=I\lor A\)</span>, where <span class="arithmatex">\(A_{uv}=1\)</span> if there is an arc from <span class="arithmatex">\(u\)</span> to <span class="arithmatex">\(v\)</span>. The identity permits zero-length steps. Boolean matrix multiplication replaces ordinary addition by OR and multiplication by AND:</p>
+<div class="arithmatex">\[
+(X\odot Y)_{uv}=\bigvee_w(X_{uw}\land Y_{wv}).
+\]</div>
+<p>An entry of <span class="arithmatex">\(M\odot M\)</span> therefore records existence of a path of length at most two. Squaring again records paths of length at most four. On the example, the entry <span class="arithmatex">\((a,d)\)</span> is zero after one squaring and one after two; <span class="arithmatex">\((e,a)\)</span> remains zero. The existential midpoint is the same mathematical relationship as in C10, now computed for all ordered pairs instead of searching a single recursive branch.</p>
+<p>For <span class="arithmatex">\(m\)</span> explicit vertices, at most <span class="arithmatex">\(\lceil\log_2 m\rceil\)</span> squarings suffice to include every simple path. A single squaring has <span class="arithmatex">\(O(m^3)\)</span> bounded-fan-in gates and depth <span class="arithmatex">\(O(\log m)\)</span> using balanced OR trees. The resulting circuit construction has polynomial size and <span class="arithmatex">\(O((\log m)^2)\)</span> depth, with a regular indexing scheme. These bounds concern the matrix computation after obtaining the explicit adjacency matrix; they are not measurements of graph-search latency.</p>
+<p>Compare the resource choices: C03 stores the discovered frontier to obtain a linear-operation graph-search core; C10 reuses recursive work space for one query; this construction deliberately computes all entries to expose parallel operations. The task's answer is unchanged, but the information acquired along the way is different. Nothing here proves that its parallel depth or total work is optimal.</p>
+<h2 id="section-5-circuit-value-a-canonical-p-complete-problem">Section 5 — Circuit Value: a canonical P-complete problem</h2>
+<p>The <strong>Circuit Value Problem</strong> (CVP) supplies an encoded acyclic Boolean circuit with its input bits specified, then asks whether the designated output gate evaluates to true. Fix a finite Boolean gate vocabulary (for example, bounded-fan-in AND, OR, NOT and constants), a binary representation of the input bits and a list of gates ordered so that each gate's predecessors have smaller indices. The output index must designate a declared input or gate. This is a <em>total decision language</em>: malformed binary codes, missing gate references, cycles, incorrect arities, unspecified input bits and other invalid encodings are treated as NO, not as an implicit promise. Equivalent standard encodings are polynomially intertranslatable, but the chosen representation and its length count in all resource bounds.</p>
+<p>There is an obvious polynomial-time sequential algorithm: parse the circuit, process gates in topological order, and compute each gate's value once. Thus CVP is in P.</p>
+<p>A classical result says CVP is <strong>P-complete under logarithmic-space many-one reductions</strong>. In other words, every language in P can be transformed to a CVP instance by a particularly weak, logspace-bounded translator.</p>
+<p>Why use logspace reductions instead of the ordinary polynomial-time reductions from C05? If arbitrary polynomial-time translators were allowed to perform the entire source computation before producing a fixed YES or NO circuit, the definition would not distinguish P-complete problems meaningfully. Using a weaker reduction notion preserves the distinction between efficient sequential computation and efficient parallel computation.</p>
+<p><strong>Important conditional.</strong> If CVP were in NC, then the logspace reductions and known parallel simulations of logspace would place all of P in NC. Coupled with <span class="arithmatex">\(NC\subseteq P\)</span>, this would give <span class="arithmatex">\(NC=P\)</span>. The reverse implication is immediate if <span class="arithmatex">\(NC=P\)</span>, since CVP is in P.</p>
+<p>This is an established conditional equivalence, <strong>not</strong> a proof that CVP lies outside NC or that NC differs from P.</p>
+<p><strong>Historical source:</strong> Richard E. Ladner, <a href="https://doi.org/10.1145/990518.990519"><em>The Circuit Value Problem Is Log Space Complete for P</em></a> (1975), <em>ACM SIGACT News</em> <strong>7</strong>(1), 18–20. The original P-completeness theorem is imported here; the chapter does not claim the parity tree establishes it. Similarly, the closure step from logspace reductions to uniform NC computation invokes the standard parallel simulation of logspace functions; this chapter does not supply a proof of that simulation or equate arbitrary P-time reductions with logspace reductions.</p>
+<h2 id="section-6-why-a-deep-supplied-circuit-is-not-a-lower-bound-for-its-function">Section 6 — Why a deep supplied circuit is not a lower bound for its function</h2>
+<p>A straight chain of <span class="arithmatex">\(n\)</span> Boolean gates may have depth <span class="arithmatex">\(n\)</span> in its <strong>given representation</strong>. Yet the Boolean function it computes might also admit a completely different circuit of depth <span class="arithmatex">\(O(\log n)\)</span>.</p>
+<p>The parity example shows precisely this: a supplied sequential circuit for parity has linear depth, while a balanced equivalent circuit has logarithmic depth.</p>
+<p>Therefore CVP's P-completeness statement concerns the problem of evaluating <strong>arbitrary explicitly encoded circuits</strong>, not an assertion that each deep circuit computes an intrinsically sequential function. Structural depth of one representation is not a universal lower bound on all equivalent algorithms.</p>
+<p>This mirrors C08's broader warning: one slow algorithm never establishes a lower bound against all possible algorithms.</p>
+<h2 id="section-7-work-efficiency-and-actual-machines">Section 7 — Work efficiency and actual machines</h2>
+<p>A parallel algorithm can have very small depth but enormous work. For instance, computing a huge number of possible candidates independently and then combining the answers may require exponentially many processors. That would not satisfy NC's <strong>polynomial circuit-size</strong> requirement, even if the combination depth were logarithmic in the number of candidates.</p>
+<p>Good parallel algorithms control both:
+- total work, to avoid replacing time cost with a colossal processor budget, and
+- depth, to expose an efficient critical path.</p>
+<p>The idealized work/depth model ignores interprocessor communication costs and synchronization latency. A lower-depth algorithm is not automatically faster on one real-world GPU or cluster. Complexity-theoretic "efficient parallelism" and engineering throughput should be evaluated separately.</p>
+<h2 id="section-8-what-is-proved-and-what-is-unknown">Section 8 — What is proved, and what is unknown?</h2>
+<p>We have:
+- a constructive logarithmic-depth parity circuit with linear work;
+- the unconditional inclusion <span class="arithmatex">\(NC\subseteq P\)</span>;
+- the classical P-completeness of CVP under logspace reductions;
+- the <em>conditional</em> consequence that a general NC algorithm for CVP would collapse NC and P.</p>
+<p>We do <strong>not</strong> have a proof that <span class="arithmatex">\(NC\ne P\)</span>. Nor does a parallel algorithm for one useful problem establish that every problem in P is efficiently parallelizable.</p>
+<p>There are also choices among circuit uniformity, processor models, work/span conventions and reduction strength. A theorem without these choices may be misleading even when its rough intuition is useful.</p>
+<h2 id="section-9-common-mistakes">Section 9 — Common mistakes</h2>
+<ul>
+<li><strong>“More processors always yield linear speedup.”</strong> Dependency depth places a lower bound independent of processor count.</li>
+<li><strong>“Logarithmic circuit depth is enough for NC.”</strong> Circuit size must be polynomial and the family suitably uniform.</li>
+<li><strong>“A supplied deep circuit has an inherently deep function.”</strong> A different equivalent circuit may be shallower.</li>
+<li><strong>“P-complete proves a problem cannot be parallelized.”</strong> It establishes hardness relative to all of P; strict NC versus P remains open.</li>
+<li><strong>“Polynomial-time reductions are the correct test for P-completeness.”</strong> They are too strong for the intended distinction; logspace (or another suitably weak) reductions are used.</li>
+<li><strong>“Low work implies low depth.”</strong> A long chain has linear work and linear depth.</li>
+<li><strong>“Theoretical depth predicts GPU wall-clock speed.”</strong> Communication and hardware architecture are not accounted for by the abstract model.</li>
+</ul>
+<h2 id="exercises">Exercises</h2>
+<ol>
+<li>For eight bits, list the seven XOR gates in the balanced tree and identify which gates can run concurrently in each round.</li>
+<li>Prove by induction that <span class="arithmatex">\(n=2^k\)</span> parity bits can be combined using <span class="arithmatex">\(n-1\)</span> gates and depth <span class="arithmatex">\(k\)</span>.</li>
+<li>Explain why the lower bounds <span class="arithmatex">\(T_p\ge W/p\)</span> and <span class="arithmatex">\(T_p\ge D\)</span> can both constrain a parallel schedule.</li>
+<li>Define a uniform NC circuit family with polynomial size and polylogarithmic depth. Why does uniformity matter?</li>
+<li>Prove that <span class="arithmatex">\(NC\subseteq P\)</span> by describing a deterministic sequential circuit evaluator.</li>
+<li>Define CVP and explain why it lies in P.</li>
+<li>Why would allowing arbitrary polynomial-time reductions trivialize the intended notion of P-hardness?</li>
+<li>Explain why a P-complete problem in NC would imply <span class="arithmatex">\(NC=P\)</span>, without claiming that this has occurred.</li>
+<li>Give an example of two circuits with different depths computing the same function, and distinguish representation depth from intrinsic complexity.</li>
+</ol>
+<h2 id="map-update">Map update</h2>
+<p>The Atlas adds the <strong>parallel-depth axis</strong>. An efficient sequential algorithm may still have a long dependency chain; an efficient parallel algorithm requires small depth <em>and</em> manageable work/circuit size. NC captures polynomial-size polylogarithmic-depth uniform circuit families, known to sit inside P. P-complete problems such as Circuit Value express the unresolved frontier of efficient parallelization under weak reductions.</p>
+<p>This is not a strict containment map: <span class="arithmatex">\(NC\subseteq P\)</span> is proved, while <span class="arithmatex">\(NC\stackrel{?}{=}P\)</span> remains open.</p>
+<p><img alt="Eight-bit parity uses seven XOR gates in both a chain and a balanced tree. Sequential depth is seven; balanced depth is three." src="../../figures/generated/FP16.svg" /></p>
+<p><em>Figure FP16.</em> <a href="../../figures/FP16_CAPTION/">Caption and source scope</a>.</p>
+<p><strong>Exit test:</strong> Distinguish work from depth, build a balanced parity reduction, state NC's size/depth/uniformity requirements, and explain what CVP P-completeness says without asserting <span class="arithmatex">\(NC\ne P\)</span>.</p>
+<h2 id="read-onward">Read onward</h2>
+<p>Work and depth distinguish total operations from sequential dependence. Chapter 17 asks whether a separate structural parameter can isolate the expensive part of a computation.</p>
+<p><a href="../C17/">Continue to Chapter 17</a></p></div>
+            </div>
+        </div>
+
+        <footer class="col-md-12">
+            <hr>
+            <p>Documentation built with <a href="https://www.mkdocs.org/">MkDocs</a>.</p>
+        </footer>
+        <script src="../../js/bootstrap.bundle.min.js"></script>
+        <script>
+            var base_url = "../..",
+                shortcuts = {"help": 191, "next": 78, "previous": 80, "search": 83};
+        </script>
+        <script src="../../js/base.js"></script>
+        <script src="../../assets/mathjax-3.2.2-tex-mml-svg.js"></script>
+        <script src="../../search/main.js"></script>
+
+        <div class="modal" id="mkdocs_search_modal" tabindex="-1" role="dialog" aria-labelledby="searchModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="searchModalLabel">Search</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p>From here you can search these documents. Enter your search terms below.</p>
+                <form>
+                    <div class="form-group">
+                        <input type="search" class="form-control" placeholder="Search..." id="mkdocs-search-query" title="Type search term here">
+                    </div>
+                </form>
+                <div id="mkdocs-search-results" data-no-results-text="No results found"></div>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div><div class="modal" id="mkdocs_keyboard_modal" tabindex="-1" role="dialog" aria-labelledby="keyboardModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="keyboardModalLabel">Keyboard Shortcuts</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th style="width: 20%;">Keys</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="help shortcut"><kbd>?</kbd></td>
+                    <td>Open this help</td>
+                  </tr>
+                  <tr>
+                    <td class="next shortcut"><kbd>n</kbd></td>
+                    <td>Next page</td>
+                  </tr>
+                  <tr>
+                    <td class="prev shortcut"><kbd>p</kbd></td>
+                    <td>Previous page</td>
+                  </tr>
+                  <tr>
+                    <td class="search shortcut"><kbd>s</kbd></td>
+                    <td>Search</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div>
+
+    </body>
+</html>

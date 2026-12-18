@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        
+        
+        
+        <link rel="shortcut icon" href="../img/favicon.ico">
+        <title>The transfer workshop - Computational Difficulty Atlas</title>
+        <link href="../css/bootstrap.min.css" rel="stylesheet">
+        <link href="../css/fontawesome.min.css" rel="stylesheet">
+        <link href="../css/brands.min.css" rel="stylesheet">
+        <link href="../css/solid.min.css" rel="stylesheet">
+        <link href="../css/v4-font-face.min.css" rel="stylesheet">
+        <link href="../css/base.css" rel="stylesheet">
+        <link id="hljs-light" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" >
+        <link id="hljs-dark" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github-dark.min.css" disabled>
+        <link href="../assets/keystone-review.css" rel="stylesheet">
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+        <script>hljs.highlightAll();</script> 
+    </head>
+
+    <body>
+        <div class="navbar fixed-top navbar-expand-lg navbar-dark bg-primary">
+            <div class="container">
+                <a class="navbar-brand" href="..">Computational Difficulty Atlas</a>
+                <!-- Expander button -->
+                <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar-collapse" aria-controls="navbar-collapse" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- Expanded navigation -->
+                <div id="navbar-collapse" class="navbar-collapse collapse">
+                        <!-- Main navigation -->
+                        <ul class="nav navbar-nav">
+                            <li class="nav-item">
+                                <a href=".." class="nav-link">A Mathematical Atlas of Computational Difficulty</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../solutions/" class="nav-link">Worked solutions to the transfer workshop</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="./" class="nav-link active" aria-current="page">The transfer workshop</a>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown"  aria-expanded="false">Chapters</a>
+                                <ul class="dropdown-menu">
+                                    
+<li>
+    <a href="../chapters/C01/" class="dropdown-item">C01 — What Is a Computational Problem?</a>
+</li>
+                                    
+<li>
+    <a href="../chapters/C02/" class="dropdown-item">C02 — Algorithms, Cost Models, and Asymptotics</a>
+</li>
+                                    
+<li>
+    <a href="../chapters/C03/" class="dropdown-item">C03 — Efficient Computation and the Class P</a>
+</li>
+                                    
+<li>
+    <a href="../chapters/C04/" class="dropdown-item">C04 — Verification, Certificates, and NP</a>
+</li>
+                                    
+<li>
+    <a href="../chapters/C05/" class="dropdown-item">C05 — Reductions: Translating Problems, Transporting Difficulty</a>
+</li>
+                                    
+<li>
+    <a href="../chapters/C06/" class="dropdown-item">C06 — NP-Completeness: Finding the Hardest Verification Problems</a>
+</li>
+                                    
+<li>
+    <a href="../chapters/C07/" class="dropdown-item">C07 — coNP: When a Counterexample Is Easy to Check</a>
+</li>
+                                    
+<li>
+    <a href="../chapters/C08/" class="dropdown-item">C08 — P versus NP: The Boundary We Cannot Yet Draw</a>
+</li>
+                                    
+<li>
+    <a href="../chapters/C09/" class="dropdown-item">C09 — Quantifiers, Alternation, and the Polynomial Hierarchy</a>
+</li>
+                                    
+<li>
+    <a href="../chapters/C10/" class="dropdown-item">C10 — Space: How Much Must a Computation Remember?</a>
+</li>
+                                    
+<li>
+    <a href="../chapters/C11/" class="dropdown-item">C11 — Quantified Boolean Games and PSPACE-Completeness</a>
+</li>
+                                    
+<li>
+    <a href="../chapters/C12/" class="dropdown-item">C12 — Beyond Polynomial Time: Exponential Resources and Hierarchies</a>
+</li>
+                                    
+<li>
+    <a href="../chapters/C13/" class="dropdown-item">C13 — Counting Solutions: #P, the Permanent, and PP</a>
+</li>
+                                    
+<li>
+    <a href="../chapters/C14/" class="dropdown-item">C14 — Randomness as a Computational Resource</a>
+</li>
+                                    
+<li>
+    <a href="../chapters/C15/" class="dropdown-item">C15 — Quantum Computation: What Changes When the Machine Changes?</a>
+</li>
+                                    
+<li>
+    <a href="../chapters/C16/" class="dropdown-item">C16 — Parallel Computation: Work, Depth, NC, and P-Completeness</a>
+</li>
+                                    
+<li>
+    <a href="../chapters/C17/" class="dropdown-item">C17 — Parameterized Complexity: Which Part of the Input Is Difficult?</a>
+</li>
+                                    
+<li>
+    <a href="../chapters/C18/" class="dropdown-item">C18 — Approximation: How Close Is Close Enough?</a>
+</li>
+                                    
+<li>
+    <a href="../chapters/C19/" class="dropdown-item">C19 — Average-Case Complexity: Difficulty Under Which Distribution?</a>
+</li>
+                                    
+<li>
+    <a href="../chapters/C20/" class="dropdown-item">C20 — Decidability: Where Computation Ends</a>
+</li>
+                                    
+<li>
+    <a href="../chapters/C21/" class="dropdown-item">C21 — Reductions Beyond Decidability</a>
+</li>
+                                    
+<li>
+    <a href="../chapters/C22/" class="dropdown-item">C22 — The Arithmetical Hierarchy: Layers of Unsolvability</a>
+</li>
+                                    
+<li>
+    <a href="../chapters/C23/" class="dropdown-item">C23 — The Atlas: A Multidimensional Map of Computational Difficulty</a>
+</li>
+                                </ul>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown"  aria-expanded="false">Figures</a>
+                                <ul class="dropdown-menu">
+                                    
+<li>
+    <a href="../figures/F15_1_CAPTION/" class="dropdown-item">Figure F15.1 — Classical and quantum unstructured-search query scaling</a>
+</li>
+                                    
+<li>
+    <a href="../figures/F23_1_CAPTION/" class="dropdown-item">F23.1 — Class containment</a>
+</li>
+                                    
+<li>
+    <a href="../figures/F23_2_CAPTION/" class="dropdown-item">F23.2 — Reduction relations</a>
+</li>
+                                    
+<li>
+    <a href="../figures/F23_3_CAPTION/" class="dropdown-item">F23.3 — Resource coordinates</a>
+</li>
+                                    
+<li>
+    <a href="../figures/F23_4_CAPTION/" class="dropdown-item">F23.4 — Proved separations</a>
+</li>
+                                    
+<li>
+    <a href="../figures/F23_5_CAPTION/" class="dropdown-item">F23.5 — Open relationships</a>
+</li>
+                                    
+<li>
+    <a href="../figures/F23_6_CAPTION/" class="dropdown-item">F23.6 — Practical solvability</a>
+</li>
+                                    
+<li>
+    <a href="../figures/F23_7_CAPTION/" class="dropdown-item">F23.7 — Computability and verification</a>
+</li>
+                                    
+<li>
+    <a href="../figures/F2_1_CAPTION/" class="dropdown-item">F2.1 — A reduction is an executable translation</a>
+</li>
+                                    
+<li>
+    <a href="../figures/F3_1_CAPTION/" class="dropdown-item">Figure F3.1 — One setting, several computational problems</a>
+</li>
+                                    
+<li>
+    <a href="../figures/F3_2_CAPTION/" class="dropdown-item">F3.2 — Certificates and deterministic verification</a>
+</li>
+                                    
+<li>
+    <a href="../figures/F4_3_CAPTION/" class="dropdown-item">F4.3 — A midpoint makes reachability recursive</a>
+</li>
+                                    
+<li>
+    <a href="../figures/F6_2_CAPTION/" class="dropdown-item">F6.2 — Diagonal contradiction for the universal halting decider</a>
+</li>
+                                    
+<li>
+    <a href="../figures/FP02_CAPTION/" class="dropdown-item">FP02 — Growth in abstract steps</a>
+</li>
+                                    
+<li>
+    <a href="../figures/FP03_CAPTION/" class="dropdown-item">FP03 — Reachability by breadth-first layers</a>
+</li>
+                                    
+<li>
+    <a href="../figures/FP06_CAPTION/" class="dropdown-item">FP06 — A clause-occurrence clique witness</a>
+</li>
+                                    
+<li>
+    <a href="../figures/FP07_CAPTION/" class="dropdown-item">FP07 — Witnesses for SAT and non-tautology</a>
+</li>
+                                    
+<li>
+    <a href="../figures/FP08_CAPTION/" class="dropdown-item">FP08 — A conditional search algorithm</a>
+</li>
+                                    
+<li>
+    <a href="../figures/FP09_CAPTION/" class="dropdown-item">FP09 — Quantifier order and dependency</a>
+</li>
+                                    
+<li>
+    <a href="../figures/FP10_CAPTION/" class="dropdown-item">FP10 — A midpoint proof for one reachable pair</a>
+</li>
+                                    
+<li>
+    <a href="../figures/FP11_CAPTION/" class="dropdown-item">FP11 — Winning responses in a quantified game</a>
+</li>
+                                    
+<li>
+    <a href="../figures/FP12_CAPTION/" class="dropdown-item">FP12 — An exponential execution with small space</a>
+</li>
+                                    
+<li>
+    <a href="../figures/FP13_CAPTION/" class="dropdown-item">FP13 — Existence, counting and majority</a>
+</li>
+                                    
+<li>
+    <a href="../figures/FP14_CAPTION/" class="dropdown-item">FP14 — Randomness and one-sided errors</a>
+</li>
+                                    
+<li>
+    <a href="../figures/FP15_CAPTION/" class="dropdown-item">FP15 — Order six exposes factors of 21</a>
+</li>
+                                    
+<li>
+    <a href="../figures/FP16_CAPTION/" class="dropdown-item">FP16 — Same parity, different dependency depth</a>
+</li>
+                                    
+<li>
+    <a href="../figures/FP17_CAPTION/" class="dropdown-item">FP17 — One edge forces a complete search branch</a>
+</li>
+                                    
+<li>
+    <a href="../figures/FP18T_CAPTION/" class="dropdown-item">FP18T — A shortcut needs the triangle inequality</a>
+</li>
+                                    
+<li>
+    <a href="../figures/FP18_CAPTION/" class="dropdown-item">FP18 — Same graph, two maximal matchings</a>
+</li>
+                                    
+<li>
+    <a href="../figures/FP19_CAPTION/" class="dropdown-item">FP19 — One graph, different probability weights</a>
+</li>
+                                    
+<li>
+    <a href="../figures/FP21_CAPTION/" class="dropdown-item">FP21 — Computable translators versus oracle access</a>
+</li>
+                                    
+<li>
+    <a href="../figures/FP22_CAPTION/" class="dropdown-item">FP22 — Bounded and unbounded quantifiers</a>
+</li>
+                                </ul>
+                            </li>
+                        </ul>
+
+                    <ul class="nav navbar-nav ms-md-auto">
+                        <li class="nav-item">
+                            <a href="#" class="nav-link" data-bs-toggle="modal" data-bs-target="#mkdocs_search_modal">
+                                <i class="fa fa-search"></i> Search
+                            </a>
+                        </li>
+                            <li class="nav-item">
+                                <a rel="prev" href="../solutions/" class="nav-link">
+                                    <i class="fa fa-arrow-left"></i> Previous
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a rel="next" href="../chapters/C01/" class="nav-link">
+                                    Next <i class="fa fa-arrow-right"></i>
+                                </a>
+                            </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="row">
+                    <div class="col-md-3"><div class="navbar-expand-md bs-sidebar hidden-print affix" role="complementary">
+    <div class="navbar-header">
+        <button type="button" class="navbar-toggler collapsed" data-bs-toggle="collapse" data-bs-target="#toc-collapse" title="Table of Contents">
+            <span class="fa fa-angle-down"></span>
+        </button>
+    </div>
+
+    
+    <div id="toc-collapse" class="navbar-collapse collapse card bg-body-tertiary">
+        <ul class="nav flex-column">
+            
+            <li class="nav-item" data-bs-level="1"><a href="#the-transfer-workshop" class="nav-link">The transfer workshop</a>
+              <ul class="nav flex-column">
+            <li class="nav-item" data-bs-level="2"><a href="#w01" class="nav-link">W01</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#w02" class="nav-link">W02</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#w03" class="nav-link">W03</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#w04" class="nav-link">W04</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#w05" class="nav-link">W05</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#w06" class="nav-link">W06</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#w07" class="nav-link">W07</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#w08" class="nav-link">W08</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#w09" class="nav-link">W09</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#w10" class="nav-link">W10</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+              </ul>
+            </li>
+        </ul>
+    </div>
+</div></div>
+                    <div class="col-md-9" role="main">
+
+<h1 id="the-transfer-workshop">The transfer workshop</h1>
+<p>Ten cumulative investigations, two for each part of the book. These are not a replacement for the chapter exercises. They test whether you can use the Atlas on new instances and claims.</p>
+<p>For every investigation write six short, numbered answers: <strong>1. Task; 2. Resource; 3. Mechanism; 4. Guarantee; 5. Obstruction; 6. Transfer.</strong> Where a claim fails, say exactly which step fails and supply a counterexample or a missing hypothesis. State what would be sufficient to repair the claim, rather than simply saying it is false. Use the worked solutions only after attempting the problem.</p>
+<p>Allow approximately 15–25 minutes per investigation, longer for W08 and W09. The suggested time is a planning aid, not a measured student outcome.</p>
+<h2 id="w01">W01</h2>
+<p><a href="../solutions/#w01">Solution after attempting W01</a></p>
+<p><strong>Part I — A small table, a large number</strong> (C01–C04)</p>
+<p>SUBSET SUM receives a list of positive binary integers and a nonnegative binary target <span class="arithmatex">\(T\)</span>, and asks whether a subset sums to exactly <span class="arithmatex">\(T\)</span>. Repeated entries represent distinct selectable positions. Consider weights <span class="arithmatex">\((3,5,6)\)</span> with targets 8 and 7.</p>
+<p>A programmer says: “My Boolean table has only <span class="arithmatex">\((m+1)(T+1)\)</span> entries, where <span class="arithmatex">\(m\)</span> is the number of weights. This is a polynomial-time algorithm for SUBSET SUM.”</p>
+<p>Construct the table recurrence, compute both answers, account for its resources in the encoded input length, and determine precisely when its running time is polynomial. Explain how a decision answer could be turned into a subset witness using the table.</p>
+<h2 id="w02">W02</h2>
+<p><a href="../solutions/#w02">Solution after attempting W02</a></p>
+<p><strong>Part I — Transporting a solver</strong> (C01, C05)</p>
+<p>PARTITION asks whether a list of positive binary integers can be divided into two groups of equal sum (empty groups are allowed). Given a SUBSET SUM instance with total weight <span class="arithmatex">\(S\)</span> and <span class="arithmatex">\(0&lt;T&lt;S\)</span>, append two additional positions of weights <span class="arithmatex">\(2S-T\)</span> and <span class="arithmatex">\(S+T\)</span>.</p>
+<p>For weights <span class="arithmatex">\((3,5,6)\)</span> and targets 8 and 7, compute the translated lists. Prove both implications of the proposed reduction, handle the remaining target cases, and account for output bit length.</p>
+<p>A colleague claims that a polynomial-time SUBSET SUM solver follows if PARTITION has a polynomial-time solver, and that this same construction also shows the reverse implication. Which inference is justified by the stated construction?</p>
+<h2 id="w03">W03</h2>
+<p><a href="../solutions/#w03">Solution after attempting W03</a></p>
+<p><strong>Part II — One bit is not a witness</strong> (C04, C06, C08; previews C13)</p>
+<p>Consider the formula</p>
+<div class="arithmatex">\[
+F=(a\lor b)\land(\neg a\lor c)\land(\neg c\lor b).
+\]</div>
+<p>A black box decides SAT exactly. Use its answers to construct the lexicographically greatest satisfying assignment in order <span class="arithmatex">\((a,b,c)\)</span> with <span class="arithmatex">\(1&gt;0\)</span>. Write the restricted queries and their outcomes. Enumerate the satisfying assignments of this tiny instance independently to check your answer.</p>
+<p>Explain which complexity consequence would follow if the black box were polynomial-time, and why the construction does not supply an efficient general counting algorithm or prove that the black box exists.</p>
+<h2 id="w04">W04</h2>
+<p><a href="../solutions/#w04">Solution after attempting W04</a></p>
+<p><strong>Part II — A graph that is not explicitly listed</strong> (C02, C03, C10, C12)</p>
+<p>A graph has the <span class="arithmatex">\(k\)</span>-bit strings, with <span class="arithmatex">\(k\ge1\)</span>, as vertices; each vertex <span class="arithmatex">\(x\)</span> has the single outgoing edge to <span class="arithmatex">\((x+1)\bmod 2^k\)</span>. The input supplies <span class="arithmatex">\(k\)</span> in unary and two <span class="arithmatex">\(k\)</span>-bit strings. The rule is fixed, so the graph is not enumerated.</p>
+<p>For <span class="arithmatex">\(k=3\)</span> and endpoints 0 and 7, calculate the shortest directed path length. Generalize to arbitrary endpoints. Compare (i) explicit graph generation and BFS, (ii) the direct walk and (iii) a symbolic algorithm for deciding reachability or computing the shortest length.</p>
+<p>A claim says that the long walk proves an exponential lower bound for reachability in the encoded input length. Diagnose the error. Would outputting the entire path be a different contract?</p>
+<h2 id="w05">W05</h2>
+<p><a href="../solutions/#w05">Solution after attempting W05</a></p>
+<p><strong>Part III — A randomized check with a precise error</strong> (C14, C19)</p>
+<p>Given two explicit <span class="arithmatex">\(n\)</span>-bit strings <span class="arithmatex">\(x,y\)</span>, choose a uniformly random <span class="arithmatex">\(n\)</span>-bit string <span class="arithmatex">\(r\)</span>. Accept equality if</p>
+<div class="arithmatex">\[
+\bigoplus_{i=1}^n r_i x_i=\bigoplus_{i=1}^n r_i y_i.
+\]</div>
+<p>For <span class="arithmatex">\(x=101\)</span>, <span class="arithmatex">\(y=100\)</span>, enumerate the eight masks. Derive the error bound for all unequal inputs and for independent repetition with acceptance only when every trial accepts.</p>
+<p>A speaker calls this an exponentially faster algorithm for equality because the error decreases exponentially. Distinguish error, time, random bits and input reading. Does the guarantee rely on a distribution over input pairs?</p>
+<h2 id="w06">W06</h2>
+<p><a href="../solutions/#w06">Solution after attempting W06</a></p>
+<p><strong>Part III — Work versus quality on two processors</strong> (C16, C18)</p>
+<p>A list of positive integer job durations must be assigned to two identical machines. Jobs are indivisible, all are available initially, and the objective is to minimize the largest total duration assigned to either machine (the makespan). A greedy algorithm takes jobs in input order, assigning each to the currently less-loaded machine; ties go to machine 1.</p>
+<p>Run it on <span class="arithmatex">\((1,1,2)\)</span>, find the optimum independently, and prove for all inputs that the greedy makespan is at most <span class="arithmatex">\(3/2\)</span> times optimum. Hint: consider the last job assigned to a machine attaining the final makespan.</p>
+<p>Why is this a quality guarantee rather than a parallel execution-time theorem about the greedy algorithm? Explain why the same proof does not establish the bound on machines with different speeds or on jobs with precedence constraints.</p>
+<h2 id="w07">W07</h2>
+<p><a href="../solutions/#w07">Solution after attempting W07</a></p>
+<p><strong>Part IV — Silence is not a negative answer</strong> (C20, C21)</p>
+<p>A program simulates a supplied machine on its input for a fixed number <span class="arithmatex">\(B\)</span> of steps, answers YES if it halts, and answers NO otherwise. Treat the simulation as an effective step-by-step procedure in the fixed encoded machine model.</p>
+<p>Give a correct decision contract for this procedure. Construct a halting program that it misclassifies if the desired task is HALT. Then suppose there is a total computable function <span class="arithmatex">\(b(M,x)\)</span> that bounds the halting time of every pair that eventually halts. Show what algorithm this would give for HALT and why such a function cannot exist.</p>
+<p>Explain why a finite timeout can nevertheless be a useful engineering control. Specify what it establishes and what it does not.</p>
+<h2 id="w08">W08</h2>
+<p><a href="../solutions/#w08">Solution after attempting W08</a></p>
+<p><strong>Part IV — Turning a quantifier into a program</strong> (C21, C22)</p>
+<p>Let <span class="arithmatex">\(R(e,x,y)\)</span> be a fixed decidable predicate on natural numbers. For each encoded parameter <span class="arithmatex">\(e\)</span>, construct a program <span class="arithmatex">\(P_e\)</span> that, on input <span class="arithmatex">\(x\)</span>, searches <span class="arithmatex">\(y=0,1,2,\ldots\)</span> and halts at the first <span class="arithmatex">\(y\)</span> for which <span class="arithmatex">\(R(e,x,y)\)</span> holds.</p>
+<p>Prove the exact equivalence</p>
+<div class="arithmatex">\[
+P_e\text{ is total}\quad\Longleftrightarrow\quad
+\forall x\,\exists y\,R(e,x,y).
+\]</div>
+<p>For a concrete pair of cases, use <span class="arithmatex">\(R(0,x,y)\iff y\ge x\)</span> and <span class="arithmatex">\(R(1,x,y)\iff x\ne 3\land y\ge x\)</span>. Determine the first witness when one exists. Construct the reduction at the level of code, without deciding the quantified statement during translation.</p>
+<p>Why does successful testing on finitely many inputs not prove totality? Relate the universal and existential obligations to C22.</p>
+<h2 id="w09">W09</h2>
+<p><a href="../solutions/#w09">Solution after attempting W09</a></p>
+<p><strong>Part V — An obstruction depends on the proof model</strong> (C16, C23)</p>
+<p>A simple cycle of length <span class="arithmatex">\(m\ge3\)</span> has a Boolean variable <span class="arithmatex">\(z_i\)</span> on the edge from vertex <span class="arithmatex">\(i\)</span> to vertex <span class="arithmatex">\(i+1\)</span> (indices modulo <span class="arithmatex">\(m\)</span>). The equation at vertex <span class="arithmatex">\(i\)</span> is</p>
+<div class="arithmatex">\[
+z_{i-1}\oplus z_i=c_i,
+\]</div>
+<p>where each charge <span class="arithmatex">\(c_i\)</span> is a supplied bit. Decide whether all equations can hold simultaneously, and construct a satisfying assignment whenever possible.</p>
+<p>Work the two four-vertex charge vectors <span class="arithmatex">\((1,0,1,0)\)</span> and <span class="arithmatex">\((1,0,0,0)\)</span>. Prove that on an inconsistent charge vector every proper subset of vertex equations is satisfiable.</p>
+<p>An analyst observes that every proper subsystem is consistent and concludes that deciding consistency requires exponential time. Identify the missing transfer theorem. Do not assume any particular proof system or claim a lower bound for one that has not been specified.</p>
+<h2 id="w10">W10</h2>
+<p><a href="../solutions/#w10">Solution after attempting W10</a></p>
+<p><strong>Part V — When a solver's promise matters</strong> (C01, C05, C08, C23)</p>
+<p>A proposed oracle for UNIQUE-SAT answers YES on formulas with exactly one satisfying assignment and NO on unsatisfiable formulas. It has no required behavior on formulas with two or more satisfying assignments. The oracle takes polynomial time on all inputs satisfying its promise.</p>
+<p>A researcher proposes solving unrestricted SAT by sending the input formula unchanged to this oracle. Test the proposal on <span class="arithmatex">\(x\lor y\)</span> and on <span class="arithmatex">\(x\land\neg x\)</span>. Is the identity map a promise-preserving reduction?</p>
+<p>Explain what an alternative polynomial-time translator would have to establish in order to make a single oracle query solve unrestricted SAT. Distinguish a conditional theorem about such a translator from a construction or proof that one exists. If a solver supplied a witness instead of a bit, would efficient verification alone repair the missing completeness guarantee?</p></div>
+            </div>
+        </div>
+
+        <footer class="col-md-12">
+            <hr>
+            <p>Documentation built with <a href="https://www.mkdocs.org/">MkDocs</a>.</p>
+        </footer>
+        <script src="../js/bootstrap.bundle.min.js"></script>
+        <script>
+            var base_url = "..",
+                shortcuts = {"help": 191, "next": 78, "previous": 80, "search": 83};
+        </script>
+        <script src="../js/base.js"></script>
+        <script src="../assets/mathjax-3.2.2-tex-mml-svg.js"></script>
+        <script src="../search/main.js"></script>
+
+        <div class="modal" id="mkdocs_search_modal" tabindex="-1" role="dialog" aria-labelledby="searchModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="searchModalLabel">Search</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p>From here you can search these documents. Enter your search terms below.</p>
+                <form>
+                    <div class="form-group">
+                        <input type="search" class="form-control" placeholder="Search..." id="mkdocs-search-query" title="Type search term here">
+                    </div>
+                </form>
+                <div id="mkdocs-search-results" data-no-results-text="No results found"></div>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div><div class="modal" id="mkdocs_keyboard_modal" tabindex="-1" role="dialog" aria-labelledby="keyboardModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="keyboardModalLabel">Keyboard Shortcuts</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th style="width: 20%;">Keys</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="help shortcut"><kbd>?</kbd></td>
+                    <td>Open this help</td>
+                  </tr>
+                  <tr>
+                    <td class="next shortcut"><kbd>n</kbd></td>
+                    <td>Next page</td>
+                  </tr>
+                  <tr>
+                    <td class="prev shortcut"><kbd>p</kbd></td>
+                    <td>Previous page</td>
+                  </tr>
+                  <tr>
+                    <td class="search shortcut"><kbd>s</kbd></td>
+                    <td>Search</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div>
+
+    </body>
+</html>

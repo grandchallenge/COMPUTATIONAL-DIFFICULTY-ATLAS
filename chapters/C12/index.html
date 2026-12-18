@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        
+        
+        
+        <link rel="shortcut icon" href="../../img/favicon.ico">
+        <title>C12 — Beyond Polynomial Time: Exponential Resources and Hierarchies - Computational Difficulty Atlas</title>
+        <link href="../../css/bootstrap.min.css" rel="stylesheet">
+        <link href="../../css/fontawesome.min.css" rel="stylesheet">
+        <link href="../../css/brands.min.css" rel="stylesheet">
+        <link href="../../css/solid.min.css" rel="stylesheet">
+        <link href="../../css/v4-font-face.min.css" rel="stylesheet">
+        <link href="../../css/base.css" rel="stylesheet">
+        <link id="hljs-light" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" >
+        <link id="hljs-dark" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github-dark.min.css" disabled>
+        <link href="../../assets/keystone-review.css" rel="stylesheet">
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+        <script>hljs.highlightAll();</script> 
+    </head>
+
+    <body>
+        <div class="navbar fixed-top navbar-expand-lg navbar-dark bg-primary">
+            <div class="container">
+                <a class="navbar-brand" href="../..">Computational Difficulty Atlas</a>
+                <!-- Expander button -->
+                <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar-collapse" aria-controls="navbar-collapse" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- Expanded navigation -->
+                <div id="navbar-collapse" class="navbar-collapse collapse">
+                        <!-- Main navigation -->
+                        <ul class="nav navbar-nav">
+                            <li class="nav-item">
+                                <a href="../.." class="nav-link">A Mathematical Atlas of Computational Difficulty</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../solutions/" class="nav-link">Worked solutions to the transfer workshop</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../workshop/" class="nav-link">The transfer workshop</a>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle active" aria-current="page" role="button" data-bs-toggle="dropdown"  aria-expanded="false">Chapters</a>
+                                <ul class="dropdown-menu">
+                                    
+<li>
+    <a href="../C01/" class="dropdown-item">C01 — What Is a Computational Problem?</a>
+</li>
+                                    
+<li>
+    <a href="../C02/" class="dropdown-item">C02 — Algorithms, Cost Models, and Asymptotics</a>
+</li>
+                                    
+<li>
+    <a href="../C03/" class="dropdown-item">C03 — Efficient Computation and the Class P</a>
+</li>
+                                    
+<li>
+    <a href="../C04/" class="dropdown-item">C04 — Verification, Certificates, and NP</a>
+</li>
+                                    
+<li>
+    <a href="../C05/" class="dropdown-item">C05 — Reductions: Translating Problems, Transporting Difficulty</a>
+</li>
+                                    
+<li>
+    <a href="../C06/" class="dropdown-item">C06 — NP-Completeness: Finding the Hardest Verification Problems</a>
+</li>
+                                    
+<li>
+    <a href="../C07/" class="dropdown-item">C07 — coNP: When a Counterexample Is Easy to Check</a>
+</li>
+                                    
+<li>
+    <a href="../C08/" class="dropdown-item">C08 — P versus NP: The Boundary We Cannot Yet Draw</a>
+</li>
+                                    
+<li>
+    <a href="../C09/" class="dropdown-item">C09 — Quantifiers, Alternation, and the Polynomial Hierarchy</a>
+</li>
+                                    
+<li>
+    <a href="../C10/" class="dropdown-item">C10 — Space: How Much Must a Computation Remember?</a>
+</li>
+                                    
+<li>
+    <a href="../C11/" class="dropdown-item">C11 — Quantified Boolean Games and PSPACE-Completeness</a>
+</li>
+                                    
+<li>
+    <a href="./" class="dropdown-item active" aria-current="page">C12 — Beyond Polynomial Time: Exponential Resources and Hierarchies</a>
+</li>
+                                    
+<li>
+    <a href="../C13/" class="dropdown-item">C13 — Counting Solutions: #P, the Permanent, and PP</a>
+</li>
+                                    
+<li>
+    <a href="../C14/" class="dropdown-item">C14 — Randomness as a Computational Resource</a>
+</li>
+                                    
+<li>
+    <a href="../C15/" class="dropdown-item">C15 — Quantum Computation: What Changes When the Machine Changes?</a>
+</li>
+                                    
+<li>
+    <a href="../C16/" class="dropdown-item">C16 — Parallel Computation: Work, Depth, NC, and P-Completeness</a>
+</li>
+                                    
+<li>
+    <a href="../C17/" class="dropdown-item">C17 — Parameterized Complexity: Which Part of the Input Is Difficult?</a>
+</li>
+                                    
+<li>
+    <a href="../C18/" class="dropdown-item">C18 — Approximation: How Close Is Close Enough?</a>
+</li>
+                                    
+<li>
+    <a href="../C19/" class="dropdown-item">C19 — Average-Case Complexity: Difficulty Under Which Distribution?</a>
+</li>
+                                    
+<li>
+    <a href="../C20/" class="dropdown-item">C20 — Decidability: Where Computation Ends</a>
+</li>
+                                    
+<li>
+    <a href="../C21/" class="dropdown-item">C21 — Reductions Beyond Decidability</a>
+</li>
+                                    
+<li>
+    <a href="../C22/" class="dropdown-item">C22 — The Arithmetical Hierarchy: Layers of Unsolvability</a>
+</li>
+                                    
+<li>
+    <a href="../C23/" class="dropdown-item">C23 — The Atlas: A Multidimensional Map of Computational Difficulty</a>
+</li>
+                                </ul>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown"  aria-expanded="false">Figures</a>
+                                <ul class="dropdown-menu">
+                                    
+<li>
+    <a href="../../figures/F15_1_CAPTION/" class="dropdown-item">Figure F15.1 — Classical and quantum unstructured-search query scaling</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F23_1_CAPTION/" class="dropdown-item">F23.1 — Class containment</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F23_2_CAPTION/" class="dropdown-item">F23.2 — Reduction relations</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F23_3_CAPTION/" class="dropdown-item">F23.3 — Resource coordinates</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F23_4_CAPTION/" class="dropdown-item">F23.4 — Proved separations</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F23_5_CAPTION/" class="dropdown-item">F23.5 — Open relationships</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F23_6_CAPTION/" class="dropdown-item">F23.6 — Practical solvability</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F23_7_CAPTION/" class="dropdown-item">F23.7 — Computability and verification</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F2_1_CAPTION/" class="dropdown-item">F2.1 — A reduction is an executable translation</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F3_1_CAPTION/" class="dropdown-item">Figure F3.1 — One setting, several computational problems</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F3_2_CAPTION/" class="dropdown-item">F3.2 — Certificates and deterministic verification</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F4_3_CAPTION/" class="dropdown-item">F4.3 — A midpoint makes reachability recursive</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F6_2_CAPTION/" class="dropdown-item">F6.2 — Diagonal contradiction for the universal halting decider</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP02_CAPTION/" class="dropdown-item">FP02 — Growth in abstract steps</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP03_CAPTION/" class="dropdown-item">FP03 — Reachability by breadth-first layers</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP06_CAPTION/" class="dropdown-item">FP06 — A clause-occurrence clique witness</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP07_CAPTION/" class="dropdown-item">FP07 — Witnesses for SAT and non-tautology</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP08_CAPTION/" class="dropdown-item">FP08 — A conditional search algorithm</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP09_CAPTION/" class="dropdown-item">FP09 — Quantifier order and dependency</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP10_CAPTION/" class="dropdown-item">FP10 — A midpoint proof for one reachable pair</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP11_CAPTION/" class="dropdown-item">FP11 — Winning responses in a quantified game</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP12_CAPTION/" class="dropdown-item">FP12 — An exponential execution with small space</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP13_CAPTION/" class="dropdown-item">FP13 — Existence, counting and majority</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP14_CAPTION/" class="dropdown-item">FP14 — Randomness and one-sided errors</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP15_CAPTION/" class="dropdown-item">FP15 — Order six exposes factors of 21</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP16_CAPTION/" class="dropdown-item">FP16 — Same parity, different dependency depth</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP17_CAPTION/" class="dropdown-item">FP17 — One edge forces a complete search branch</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP18T_CAPTION/" class="dropdown-item">FP18T — A shortcut needs the triangle inequality</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP18_CAPTION/" class="dropdown-item">FP18 — Same graph, two maximal matchings</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP19_CAPTION/" class="dropdown-item">FP19 — One graph, different probability weights</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP21_CAPTION/" class="dropdown-item">FP21 — Computable translators versus oracle access</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP22_CAPTION/" class="dropdown-item">FP22 — Bounded and unbounded quantifiers</a>
+</li>
+                                </ul>
+                            </li>
+                        </ul>
+
+                    <ul class="nav navbar-nav ms-md-auto">
+                        <li class="nav-item">
+                            <a href="#" class="nav-link" data-bs-toggle="modal" data-bs-target="#mkdocs_search_modal">
+                                <i class="fa fa-search"></i> Search
+                            </a>
+                        </li>
+                            <li class="nav-item">
+                                <a rel="prev" href="../C11/" class="nav-link">
+                                    <i class="fa fa-arrow-left"></i> Previous
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a rel="next" href="../C13/" class="nav-link">
+                                    Next <i class="fa fa-arrow-right"></i>
+                                </a>
+                            </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="row">
+                    <div class="col-md-3"><div class="navbar-expand-md bs-sidebar hidden-print affix" role="complementary">
+    <div class="navbar-header">
+        <button type="button" class="navbar-toggler collapsed" data-bs-toggle="collapse" data-bs-target="#toc-collapse" title="Table of Contents">
+            <span class="fa fa-angle-down"></span>
+        </button>
+    </div>
+
+    
+    <div id="toc-collapse" class="navbar-collapse collapse card bg-body-tertiary">
+        <ul class="nav flex-column">
+            
+            <li class="nav-item" data-bs-level="1"><a href="#c12-beyond-polynomial-time-exponential-resources-and-hierarchies" class="nav-link">C12 — Beyond Polynomial Time: Exponential Resources and Hierarchies</a>
+              <ul class="nav flex-column">
+            <li class="nav-item" data-bs-level="2"><a href="#question-can-we-prove-that-some-computable-tasks-truly-require-more-time" class="nav-link">Question: can we prove that some computable tasks truly require more time?</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#section-1-exponential-time-is-measured-against-encoded-input-length" class="nav-link">Section 1 — Exponential time is measured against encoded input length</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#section-2-from-a-time-bound-to-a-space-bound" class="nav-link">Section 2 — From a time bound to a space bound</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#section-3-the-containment-map" class="nav-link">Section 3 — The containment map</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#section-4-a-proved-time-separation" class="nav-link">Section 4 — A proved time separation</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#section-5-a-proved-space-separation" class="nav-link">Section 5 — A proved space separation</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#section-6-computation-with-an-alternating-opponent" class="nav-link">Section 6 — Computation with an alternating opponent</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#section-7-a-concrete-resource-comparison" class="nav-link">Section 7 — A concrete resource comparison</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#section-8-why-bigger-class-names-do-not-solve-p-versus-np" class="nav-link">Section 8 — Why bigger class names do not solve P versus NP</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#section-9-common-mistakes" class="nav-link">Section 9 — Common mistakes</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#exercises" class="nav-link">Exercises</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#map-update" class="nav-link">Map update</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#read-onward" class="nav-link">Read onward</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+              </ul>
+            </li>
+        </ul>
+    </div>
+</div></div>
+                    <div class="col-md-9" role="main">
+
+<h1 id="c12-beyond-polynomial-time-exponential-resources-and-hierarchies">C12 — Beyond Polynomial Time: Exponential Resources and Hierarchies</h1>
+<p><strong>Prerequisites:</strong> C02 (input size), C03 (P), C08 (open versus proved boundaries), C10 (space), and C11 (quantified games).
+<strong>Next:</strong> C13 (counting and probability-weighted acceptance).</p>
+<h2 id="question-can-we-prove-that-some-computable-tasks-truly-require-more-time">Question: can we prove that some computable tasks truly require more time?</h2>
+<p>For SAT, we know an algorithm that tries all assignments, but we do not know whether every algorithm needs more than polynomial time. That uncertainty can create the misleading impression that complexity theory cannot prove <em>any</em> nontrivial limits on speed.</p>
+<p>It can. When we compare larger, carefully defined time and space budgets, <strong>hierarchy theorems</strong> establish strict class separations. The difference is between proving <em>there exists some problem requiring more resources</em> and proving that a <em>particular familiar problem</em> does.</p>
+<p>The larger classes also force us to separate the duration of a computation from the memory it needs. An exponentially long computation may fit in polynomial space, while a machine with exponentially many working cells may explore a vastly larger collection of configurations.</p>
+<h2 id="section-1-exponential-time-is-measured-against-encoded-input-length">Section 1 — Exponential time is measured against encoded input length</h2>
+<p>Let <span class="arithmatex">\(n=|x|\)</span> denote the bit length of the input. For any nonnegative function <span class="arithmatex">\(t\)</span>, <span class="arithmatex">\(\mathrm{DTIME}(t(n))\)</span> is the class of decision languages accepted by a deterministic machine that halts on all inputs of length <span class="arithmatex">\(n\)</span> within <span class="arithmatex">\(O(t(n))\)</span> steps, with the usual fixed machine-model conventions.</p>
+<p>Define</p>
+<div class="arithmatex">\[
+\mathrm{EXPTIME}=\bigcup_{k\ge1}\mathrm{DTIME}(2^{n^k}).
+\]</div>
+<p>An EXPTIME algorithm may take exponentially many steps in some fixed polynomial of <span class="arithmatex">\(n\)</span>; the exponent <span class="arithmatex">\(k\)</span> is a <strong>constant independent of the input</strong>, just as in the definition of P.</p>
+<p>Likewise,</p>
+<div class="arithmatex">\[
+\mathrm{EXPSPACE}=\bigcup_{k\ge1}\mathrm{DSPACE}(2^{n^k}).
+\]</div>
+<p>And a doubly exponential time class is</p>
+<div class="arithmatex">\[
+\mathrm{2EXPTIME}=\bigcup_{k\ge1}\mathrm{DTIME}(2^{2^{n^k}}).
+\]</div>
+<p>Many equivalent formulations use <span class="arithmatex">\(2^{n^{O(1)}}\)</span> or <span class="arithmatex">\(2^{2^{n^{O(1)}}}\)</span>. Constant factors and lower-order adjustments in the exponent can be absorbed by a larger fixed polynomial bound. The formal classes do not charge unit cost for arithmetic on arbitrarily long integers.</p>
+<p><strong>Encoding example.</strong> The integer <span class="arithmatex">\(N=2^k\)</span> has a binary encoding of length <span class="arithmatex">\(k+1\)</span>. Counting through all <span class="arithmatex">\(N\)</span> values takes <span class="arithmatex">\(2^k\)</span> increments, an exponential number relative to that bit length, even though the counter needs only <span class="arithmatex">\(O(k)\)</span> bits. As in C10, this describes a <em>particular procedure</em>, not an unconditional lower bound on the problem of computing its final value.</p>
+<h2 id="section-2-from-a-time-bound-to-a-space-bound">Section 2 — From a time bound to a space bound</h2>
+<p>A sequential machine can touch at most a bounded number of previously unused work cells in one step. Thus a deterministic computation taking at most <span class="arithmatex">\(t(n)\)</span> steps also uses at most <span class="arithmatex">\(O(t(n))\)</span> space. In particular,</p>
+<div class="arithmatex">\[
+P\subseteq PSPACE,\qquad
+\mathrm{EXPTIME}\subseteq\mathrm{EXPSPACE}.
+\]</div>
+<p>The converse does not follow by measuring a single execution step. Reusing a modest amount of space can permit very long computations.</p>
+<p>There is, however, a useful deterministic upper bound on the running time of a <strong>halting</strong> space-bounded decider. A machine using <span class="arithmatex">\(s(n)\)</span> work cells has at most</p>
+<div class="arithmatex">\[
+2^{O(s(n)+\log n)}
+\]</div>
+<p>configurations on an input of length <span class="arithmatex">\(n\)</span>, under a fixed finite-alphabet, fixed-number-of-tapes machine model and for <span class="arithmatex">\(s(n)\ge\log n\)</span>. A <strong>complete configuration</strong> specifies the machine's finite-control state, the input-head position, the contents of <em>all</em> currently occupied work cells and every work-tape head position. There are <span class="arithmatex">\(O(1)\)</span> possible control states, at most <span class="arithmatex">\(n+O(1)\)</span> possible input-head positions (hence <span class="arithmatex">\(O(\log n)\)</span> bits), at most <span class="arithmatex">\(2^{O(s(n))}\)</span> choices of work-tape contents, and at most <span class="arithmatex">\((s(n)+O(1))^{O(1)}\)</span> choices of work-head positions (hence <span class="arithmatex">\(O(\log(s(n)+1))\)</span> additional bits). With <span class="arithmatex">\(s(n)\ge\log n\)</span>, this gives the displayed <span class="arithmatex">\(2^{O(s(n)+\log n)}\)</span> bound.</p>
+<p>A repeat of <strong>just the work-tape snapshot</strong> would not suffice: distinct head positions or control states may lead to different next steps. But if a deterministic machine repeats the <em>identical complete configuration</em> on the same fixed input, all subsequent behavior repeats identically, forcing an infinite loop. Since the decider halts on every input, its run cannot revisit such a configuration, and its duration is bounded by their finite number.</p>
+<p>This argument yields</p>
+<div class="arithmatex">\[
+PSPACE\subseteq EXPTIME
+\]</div>
+<p>and, for exponentially bounded space,</p>
+<div class="arithmatex">\[
+EXPSPACE\subseteq 2EXPTIME.
+\]</div>
+<p>The configuration-count proof shows why small-space algorithms may take vastly more time. It is not a claim that an exponential-space machine necessarily consumes doubly exponential time on each input.</p>
+<h2 id="section-3-the-containment-map">Section 3 — The containment map</h2>
+<p>Combining the bounds gives a proved chain:</p>
+<div class="arithmatex">\[
+P\subseteq PSPACE\subseteq EXPTIME
+\subseteq EXPSPACE\subseteq 2EXPTIME.
+\]</div>
+<p>NP also lies between P and PSPACE, as C04 and C10 showed.</p>
+<p><strong>Do not draw every arrow as strict.</strong> The known endpoint separations are stronger than what is known about all adjacent pairs. In particular, whether <span class="arithmatex">\(PSPACE=EXPTIME\)</span> is open; a strict gap between these two is not a theorem.</p>
+<p>The hierarchy theorems prove that, for sufficiently separated and constructible budgets, more resources genuinely allow additional decision languages. Their exact hypotheses matter.</p>
+<h2 id="section-4-a-proved-time-separation">Section 4 — A proved time separation</h2>
+<p><strong>Theorem (deterministic time hierarchy, specialized consequence).</strong></p>
+<div class="arithmatex">\[
+P\subsetneq EXPTIME.
+\]</div>
+<p><strong>Why this follows.</strong> Deterministic time hierarchy establishes that for appropriate time-constructible bounds <span class="arithmatex">\(t\)</span> and <span class="arithmatex">\(T\)</span> with the smaller bound sufficiently below <span class="arithmatex">\(T\)</span>, there are languages decidable within <span class="arithmatex">\(T\)</span> time but not within <span class="arithmatex">\(t\)</span> time.</p>
+<p>A diagonal construction can simulate the <span class="arithmatex">\(i\)</span>th candidate machine on an appropriately chosen encoded input and deliberately disagree with its output, while allowing enough overhead to perform the simulation. Choosing an exponential time budget that eventually dominates every fixed polynomial lets one separate a language in EXPTIME from the union of all polynomial-time machines.</p>
+<p>The full hierarchy theorem includes time-constructibility and simulation-overhead conditions. This chapter uses the classical result rather than presenting the informal diagonal sketch as a complete theorem proof.</p>
+<p><strong>Source.</strong> Juris Hartmanis and Richard E. Stearns, <em>On the Computational Complexity of Algorithms</em>, <em>Transactions of the American Mathematical Society</em> 117 (1965), 285–306, <a href="https://doi.org/10.1090/S0002-9947-1965-0170805-7">DOI:10.1090/S0002-9947-1965-0170805-7</a>.</p>
+<p>The separation proves that <strong>some</strong> computational problem needs superpolynomial deterministic time. It does <strong>not</strong> prove <span class="arithmatex">\(P\ne NP\)</span>: the separation could occur after NP in the longer chain.</p>
+<h2 id="section-5-a-proved-space-separation">Section 5 — A proved space separation</h2>
+<p><strong>Theorem (deterministic space hierarchy; imported).</strong> For space-constructible functions <span class="arithmatex">\(f(n),g(n)\)</span> with <span class="arithmatex">\(f(n),g(n)\ge\log n\)</span> and <span class="arithmatex">\(f(n)=o(g(n))\)</span>, the standard deterministic tape model satisfies the strict inclusion</p>
+<div class="arithmatex">\[
+\mathrm{DSPACE}(f(n))\subsetneq\mathrm{DSPACE}(g(n)).
+\]</div>
+<p><em>Space-constructible</em> means that a machine can establish its <span class="arithmatex">\(f(n)\)</span>-cell workspace bound on input length <span class="arithmatex">\(n\)</span> while using at most <span class="arithmatex">\(O(f(n))\)</span> working cells, under the usual machine-model convention. The hypothesis <span class="arithmatex">\(f=o(g)\)</span> is a genuine asymptotic <strong>gap</strong>, not merely <span class="arithmatex">\(f(n)\le g(n)\)</span>. For example, <span class="arithmatex">\(f(n)=2^{\lfloor n/2\rfloor}\)</span> and <span class="arithmatex">\(g(n)=2^n\)</span> are space-constructible and satisfy <span class="arithmatex">\(f=o(g)\)</span>. The hierarchy theorem yields a language inside <span class="arithmatex">\(\mathrm{DSPACE}(2^n)\)</span> but outside <span class="arithmatex">\(\mathrm{DSPACE}(2^{\lfloor n/2\rfloor})\)</span>. Every fixed polynomial <span class="arithmatex">\(n^k\)</span> is eventually at most <span class="arithmatex">\(2^{\lfloor n/2\rfloor}\)</span>, so that language is outside <strong>all</strong> polynomial-space classes. Thus</p>
+<div class="arithmatex">\[
+PSPACE\subsetneq EXPSPACE.
+\]</div>
+<p>This is an imported diagonalization theorem, not something proved by the finite counter example. <strong>Primary source:</strong> Richard E. Stearns, Juris Hartmanis and Philip M. Lewis II, <a href="https://doi.org/10.1109/FOCS.1965.11"><em>Hierarchies of Memory Limited Computations</em></a>, <em>Sixth Annual Symposium on Switching Circuit Theory and Logical Design</em> (1965), 179–190. <strong>Standard reference:</strong> Sanjeev Arora and Boaz Barak, <a href="https://doi.org/10.1017/CBO9780511804090.007"><em>Computational Complexity: A Modern Approach</em>, Chapter 4, Space Complexity</a>, especially the space hierarchy theorem and constructibility conditions.</p>
+<p>The strict result states that an exponential workspace permits decision of languages not decidable within any fixed polynomial workspace. It does not identify a particular familiar problem with this lower bound.</p>
+<p>This also does not identify which intermediate resource classes differ. In particular, because</p>
+<div class="arithmatex">\[
+PSPACE\subseteq EXPTIME\subseteq EXPSPACE,
+\]</div>
+<p>the strict difference between PSPACE and EXPSPACE establishes that <strong>at least one</strong> of those two steps is strict; it does not establish <span class="arithmatex">\(PSPACE\ne EXPTIME\)</span>.</p>
+<p>Likewise, deterministic time hierarchy gives</p>
+<div class="arithmatex">\[
+EXPTIME\subsetneq 2EXPTIME.
+\]</div>
+<p>These are statements about entire collections of languages, with no need to attach every hard language to one named combinatorial puzzle.</p>
+<h2 id="section-6-computation-with-an-alternating-opponent">Section 6 — Computation with an alternating opponent</h2>
+<p>C11 introduced alternating choice as a game. If the two players alternate Boolean choices along a computation, then a polynomial-length play can branch into exponentially many possible plays. The classical alternation theorem says</p>
+<div class="arithmatex">\[
+AP=PSPACE,
+\]</div>
+<p>where AP means alternating <strong>polynomial time</strong>.</p>
+<p>What if an alternating Turing machine may instead use <strong>polynomial space along each individual computation branch</strong>? In the classical, finite-branching, existential/universal-state model, with the input read-only and all branches required to halt according to the decider's acceptance semantics, the imported alternation theorem says</p>
+<div class="arithmatex">\[
+APSPACE=EXPTIME.
+\]</div>
+<p>Here <span class="arithmatex">\(APSPACE\)</span> is the union of alternating <span class="arithmatex">\(O(n^k)\)</span>-<em>space</em> decision classes over fixed <span class="arithmatex">\(k\)</span>, not a demand that an entire exponentially branching computation tree fit into polynomial total memory. A branch's workspace bound constrains the information stored at <strong>one node</strong>, not the <strong>number of nodes</strong> in the tree, which may be exponentially or doubly exponentially large. This distinction matters even when every individual branch uses only polynomial work cells.</p>
+<p><strong>Caution.</strong> A polynomial-time reduction cannot simply write out the whole computation tree. <span class="arithmatex">\(APSPACE=EXPTIME\)</span> is a theorem about effective alternating-machine simulations under stated resource conventions, not an assertion that the game tree has polynomial size. The chapter imports the theorem from Chandra–Kozen–Stockmeyer and does not supply a full simulation proof.</p>
+<p><strong>Primary source:</strong> Ashok K. Chandra, Dexter C. Kozen and Larry J. Stockmeyer, <em>Alternation</em>, <em>Journal of the ACM</em> 28 (1981), 114–133, <a href="https://doi.org/10.1145/322234.322243">DOI:10.1145/322234.322243</a>.</p>
+<h2 id="section-7-a-concrete-resource-comparison">Section 7 — A concrete resource comparison</h2>
+<p>Consider a machine executing the following conceptual loop on input <span class="arithmatex">\(1\)</span> followed by <span class="arithmatex">\(k\)</span> zero bits, encoding <span class="arithmatex">\(2^k\)</span>:</p>
+<ol>
+<li>Allocate a <span class="arithmatex">\(k\)</span>-bit counter initialized to zero.</li>
+<li>Repeat exactly <span class="arithmatex">\(2^k\)</span> times: increment the counter modulo <span class="arithmatex">\(2^k\)</span>.</li>
+<li>Output the final counter value.</li>
+</ol>
+<p>The execution makes an exponential number of increments relative to input length <span class="arithmatex">\(k+1\)</span>, yet keeps a counter of only <span class="arithmatex">\(k\)</span> bits and constant additional control information. An ordinary bit-cost implementation of each increment may take up to <span class="arithmatex">\(O(k)\)</span> bit operations, so the total time is at most <span class="arithmatex">\(O(k2^k)\)</span> and is at least <span class="arithmatex">\(2^k\)</span> operations.</p>
+<p>This is an explicit example of <strong>time-space asymmetry</strong>. It is not evidence that the output cannot be calculated in polynomial time by some <em>different</em> procedure: in fact, the final value is always zero. The lower bound applies to this specified loop, not to its mathematical output task.</p>
+<p>The difference between a bound for an <strong>algorithm</strong> and a bound for an <strong>entire decision language</strong> must remain visible throughout the Atlas.</p>
+<h2 id="section-8-why-bigger-class-names-do-not-solve-p-versus-np">Section 8 — Why bigger class names do not solve P versus NP</h2>
+<p>We know</p>
+<div class="arithmatex">\[
+P\subseteq NP\subseteq PSPACE\subseteq EXPTIME
+\]</div>
+<p>and the strict inequality <span class="arithmatex">\(P\ne EXPTIME\)</span>. Thus the chain cannot consist entirely of equalities.</p>
+<p>But there are logically different possibilities compatible with these containments. For example, the classes P and NP could coincide while PSPACE or EXPTIME remains larger. Another possibility is that P differs from NP. The hierarchy theorem alone does not distinguish them.</p>
+<p>The existence of EXPTIME-complete decision problems also does not automatically show that SAT is EXPTIME-hard. Complexity class <strong>membership</strong>, <strong>hardness</strong>, and <strong>provable separation</strong> are different claims, requiring different kinds of proof.</p>
+<p>When researching any named game or logic problem, the encoding matters. Generalized board games, succinct inputs and parameter-sized instances may receive very different classifications depending on what is counted as the input and whether a move/position is given explicitly. The Atlas will not import a completeness headline without the exact problem contract.</p>
+<h2 id="section-9-common-mistakes">Section 9 — Common mistakes</h2>
+<ul>
+<li><strong>“Exponential in a number means exponential in its bit length.”</strong> Not always; the numerical parameter and encoding length must be separated.</li>
+<li><strong>“An EXPTIME-complete problem cannot be in PSPACE.”</strong> That would imply a presently unproved separation between PSPACE and EXPTIME.</li>
+<li><strong>“A computation using polynomial space is fast.”</strong> Space can be reused across exponentially many steps.</li>
+<li><strong>“A hierarchy theorem tells us SAT needs exponential time.”</strong> It establishes existence of languages outside smaller classes, not such a lower bound for SAT.</li>
+<li><strong>“Every inclusion in the containment chain is strict.”</strong> Only specific separations have been proved.</li>
+<li><strong>“An entire computation tree can be encoded by writing down every node.”</strong> Such an encoding may be superpolynomial; reductions require polynomial-size outputs.</li>
+</ul>
+<h2 id="exercises">Exercises</h2>
+<ol>
+<li>Write <span class="arithmatex">\(2^{12}\)</span> in binary. Compare its magnitude with its bit length and the number of iterations in the counter procedure.</li>
+<li>Prove that any deterministic machine halting on an input cannot revisit the same complete configuration. State why this matters for a space-to-time simulation.</li>
+<li>Using configuration counting, explain why <span class="arithmatex">\(PSPACE\subseteq EXPTIME\)</span> without claiming equality or strictness.</li>
+<li>Starting from <span class="arithmatex">\(PSPACE\subsetneq EXPSPACE\)</span>, explain why one cannot infer that <span class="arithmatex">\(PSPACE\subsetneq EXPTIME\)</span>.</li>
+<li>State which of the following are established: <span class="arithmatex">\(P\subsetneq EXPTIME\)</span>, <span class="arithmatex">\(PSPACE\subsetneq EXPSPACE\)</span>, <span class="arithmatex">\(PSPACE\subsetneq EXPTIME\)</span>, <span class="arithmatex">\(EXPTIME\subsetneq 2EXPTIME\)</span>.</li>
+<li>Why does the <span class="arithmatex">\(k\)</span>-bit modular counter prove a resource claim for one algorithm but not an intrinsic problem lower bound?</li>
+<li>Explain the resource distinction between <span class="arithmatex">\(AP=PSPACE\)</span> and <span class="arithmatex">\(APSPACE=EXPTIME\)</span>.</li>
+<li>Suppose an algorithm uses at most <span class="arithmatex">\(2^{n^2}\)</span> work cells. Give a valid (possibly extremely loose) deterministic time upper bound if it halts on every input.</li>
+<li>Identify which assumptions must be made explicit before comparing generalized game complexities under two different encodings.</li>
+</ol>
+<h2 id="map-update">Map update</h2>
+<p>The Atlas now has a <strong>proved separation layer</strong> beyond the familiar open P-versus-NP question. Deterministic time hierarchy yields <span class="arithmatex">\(P\subsetneq EXPTIME\)</span> and <span class="arithmatex">\(EXPTIME\subsetneq 2EXPTIME\)</span>; deterministic space hierarchy yields <span class="arithmatex">\(PSPACE\subsetneq EXPSPACE\)</span>. The exact position of some intermediate boundaries—including PSPACE versus EXPTIME—remains open.</p>
+<p>Space reuse explains how exponentially long executions can occupy modest memory. Alternation explains a second route from space-limited games to time-limited algorithms. Neither observation licenses drawing unproved strict containments.</p>
+<p><img alt="Three-bit counter cycles through eight states and returns to zero. General k-bit counter uses k bits for 2^k increments. The output itself is trivial." src="../../figures/generated/FP12.svg" /></p>
+<p><em>Figure FP12.</em> <a href="../../figures/FP12_CAPTION/">Caption and source scope</a>.</p>
+<p><strong>Exit test:</strong> Derive the upper-bound chain from configuration counting, name at least two genuine strict hierarchy separations, and explain why neither resolves the P-versus-NP question.</p>
+<h2 id="read-onward">Read onward</h2>
+<p>We have distinguished proven separations from open ones. The next part keeps that discipline while asking how the answer contract and resource coordinates can change.</p>
+<p><a href="../C13/">Continue to Chapter 13</a></p>
+<p><strong>Part reflection.</strong> Can you explain why NP-completeness, the polynomial hierarchy, and PSPACE-completeness are three distinct claims, and why a strict endpoint need not identify a particular strict inclusion?</p>
+<p><strong>Transfer workshop.</strong> Attempt <a href="../../workshop/#w03">W03</a> and <a href="../../workshop/#w04">W04</a> before reading the worked solutions.</p></div>
+            </div>
+        </div>
+
+        <footer class="col-md-12">
+            <hr>
+            <p>Documentation built with <a href="https://www.mkdocs.org/">MkDocs</a>.</p>
+        </footer>
+        <script src="../../js/bootstrap.bundle.min.js"></script>
+        <script>
+            var base_url = "../..",
+                shortcuts = {"help": 191, "next": 78, "previous": 80, "search": 83};
+        </script>
+        <script src="../../js/base.js"></script>
+        <script src="../../assets/mathjax-3.2.2-tex-mml-svg.js"></script>
+        <script src="../../search/main.js"></script>
+
+        <div class="modal" id="mkdocs_search_modal" tabindex="-1" role="dialog" aria-labelledby="searchModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="searchModalLabel">Search</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p>From here you can search these documents. Enter your search terms below.</p>
+                <form>
+                    <div class="form-group">
+                        <input type="search" class="form-control" placeholder="Search..." id="mkdocs-search-query" title="Type search term here">
+                    </div>
+                </form>
+                <div id="mkdocs-search-results" data-no-results-text="No results found"></div>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div><div class="modal" id="mkdocs_keyboard_modal" tabindex="-1" role="dialog" aria-labelledby="keyboardModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="keyboardModalLabel">Keyboard Shortcuts</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th style="width: 20%;">Keys</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="help shortcut"><kbd>?</kbd></td>
+                    <td>Open this help</td>
+                  </tr>
+                  <tr>
+                    <td class="next shortcut"><kbd>n</kbd></td>
+                    <td>Next page</td>
+                  </tr>
+                  <tr>
+                    <td class="prev shortcut"><kbd>p</kbd></td>
+                    <td>Previous page</td>
+                  </tr>
+                  <tr>
+                    <td class="search shortcut"><kbd>s</kbd></td>
+                    <td>Search</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div>
+
+    </body>
+</html>

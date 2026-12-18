@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        
+        
+        
+        <link rel="shortcut icon" href="../../img/favicon.ico">
+        <title>C14 — Randomness as a Computational Resource - Computational Difficulty Atlas</title>
+        <link href="../../css/bootstrap.min.css" rel="stylesheet">
+        <link href="../../css/fontawesome.min.css" rel="stylesheet">
+        <link href="../../css/brands.min.css" rel="stylesheet">
+        <link href="../../css/solid.min.css" rel="stylesheet">
+        <link href="../../css/v4-font-face.min.css" rel="stylesheet">
+        <link href="../../css/base.css" rel="stylesheet">
+        <link id="hljs-light" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" >
+        <link id="hljs-dark" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github-dark.min.css" disabled>
+        <link href="../../assets/keystone-review.css" rel="stylesheet">
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+        <script>hljs.highlightAll();</script> 
+    </head>
+
+    <body>
+        <div class="navbar fixed-top navbar-expand-lg navbar-dark bg-primary">
+            <div class="container">
+                <a class="navbar-brand" href="../..">Computational Difficulty Atlas</a>
+                <!-- Expander button -->
+                <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar-collapse" aria-controls="navbar-collapse" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- Expanded navigation -->
+                <div id="navbar-collapse" class="navbar-collapse collapse">
+                        <!-- Main navigation -->
+                        <ul class="nav navbar-nav">
+                            <li class="nav-item">
+                                <a href="../.." class="nav-link">A Mathematical Atlas of Computational Difficulty</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../solutions/" class="nav-link">Worked solutions to the transfer workshop</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../workshop/" class="nav-link">The transfer workshop</a>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle active" aria-current="page" role="button" data-bs-toggle="dropdown"  aria-expanded="false">Chapters</a>
+                                <ul class="dropdown-menu">
+                                    
+<li>
+    <a href="../C01/" class="dropdown-item">C01 — What Is a Computational Problem?</a>
+</li>
+                                    
+<li>
+    <a href="../C02/" class="dropdown-item">C02 — Algorithms, Cost Models, and Asymptotics</a>
+</li>
+                                    
+<li>
+    <a href="../C03/" class="dropdown-item">C03 — Efficient Computation and the Class P</a>
+</li>
+                                    
+<li>
+    <a href="../C04/" class="dropdown-item">C04 — Verification, Certificates, and NP</a>
+</li>
+                                    
+<li>
+    <a href="../C05/" class="dropdown-item">C05 — Reductions: Translating Problems, Transporting Difficulty</a>
+</li>
+                                    
+<li>
+    <a href="../C06/" class="dropdown-item">C06 — NP-Completeness: Finding the Hardest Verification Problems</a>
+</li>
+                                    
+<li>
+    <a href="../C07/" class="dropdown-item">C07 — coNP: When a Counterexample Is Easy to Check</a>
+</li>
+                                    
+<li>
+    <a href="../C08/" class="dropdown-item">C08 — P versus NP: The Boundary We Cannot Yet Draw</a>
+</li>
+                                    
+<li>
+    <a href="../C09/" class="dropdown-item">C09 — Quantifiers, Alternation, and the Polynomial Hierarchy</a>
+</li>
+                                    
+<li>
+    <a href="../C10/" class="dropdown-item">C10 — Space: How Much Must a Computation Remember?</a>
+</li>
+                                    
+<li>
+    <a href="../C11/" class="dropdown-item">C11 — Quantified Boolean Games and PSPACE-Completeness</a>
+</li>
+                                    
+<li>
+    <a href="../C12/" class="dropdown-item">C12 — Beyond Polynomial Time: Exponential Resources and Hierarchies</a>
+</li>
+                                    
+<li>
+    <a href="../C13/" class="dropdown-item">C13 — Counting Solutions: #P, the Permanent, and PP</a>
+</li>
+                                    
+<li>
+    <a href="./" class="dropdown-item active" aria-current="page">C14 — Randomness as a Computational Resource</a>
+</li>
+                                    
+<li>
+    <a href="../C15/" class="dropdown-item">C15 — Quantum Computation: What Changes When the Machine Changes?</a>
+</li>
+                                    
+<li>
+    <a href="../C16/" class="dropdown-item">C16 — Parallel Computation: Work, Depth, NC, and P-Completeness</a>
+</li>
+                                    
+<li>
+    <a href="../C17/" class="dropdown-item">C17 — Parameterized Complexity: Which Part of the Input Is Difficult?</a>
+</li>
+                                    
+<li>
+    <a href="../C18/" class="dropdown-item">C18 — Approximation: How Close Is Close Enough?</a>
+</li>
+                                    
+<li>
+    <a href="../C19/" class="dropdown-item">C19 — Average-Case Complexity: Difficulty Under Which Distribution?</a>
+</li>
+                                    
+<li>
+    <a href="../C20/" class="dropdown-item">C20 — Decidability: Where Computation Ends</a>
+</li>
+                                    
+<li>
+    <a href="../C21/" class="dropdown-item">C21 — Reductions Beyond Decidability</a>
+</li>
+                                    
+<li>
+    <a href="../C22/" class="dropdown-item">C22 — The Arithmetical Hierarchy: Layers of Unsolvability</a>
+</li>
+                                    
+<li>
+    <a href="../C23/" class="dropdown-item">C23 — The Atlas: A Multidimensional Map of Computational Difficulty</a>
+</li>
+                                </ul>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown"  aria-expanded="false">Figures</a>
+                                <ul class="dropdown-menu">
+                                    
+<li>
+    <a href="../../figures/F15_1_CAPTION/" class="dropdown-item">Figure F15.1 — Classical and quantum unstructured-search query scaling</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F23_1_CAPTION/" class="dropdown-item">F23.1 — Class containment</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F23_2_CAPTION/" class="dropdown-item">F23.2 — Reduction relations</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F23_3_CAPTION/" class="dropdown-item">F23.3 — Resource coordinates</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F23_4_CAPTION/" class="dropdown-item">F23.4 — Proved separations</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F23_5_CAPTION/" class="dropdown-item">F23.5 — Open relationships</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F23_6_CAPTION/" class="dropdown-item">F23.6 — Practical solvability</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F23_7_CAPTION/" class="dropdown-item">F23.7 — Computability and verification</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F2_1_CAPTION/" class="dropdown-item">F2.1 — A reduction is an executable translation</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F3_1_CAPTION/" class="dropdown-item">Figure F3.1 — One setting, several computational problems</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F3_2_CAPTION/" class="dropdown-item">F3.2 — Certificates and deterministic verification</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F4_3_CAPTION/" class="dropdown-item">F4.3 — A midpoint makes reachability recursive</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/F6_2_CAPTION/" class="dropdown-item">F6.2 — Diagonal contradiction for the universal halting decider</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP02_CAPTION/" class="dropdown-item">FP02 — Growth in abstract steps</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP03_CAPTION/" class="dropdown-item">FP03 — Reachability by breadth-first layers</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP06_CAPTION/" class="dropdown-item">FP06 — A clause-occurrence clique witness</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP07_CAPTION/" class="dropdown-item">FP07 — Witnesses for SAT and non-tautology</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP08_CAPTION/" class="dropdown-item">FP08 — A conditional search algorithm</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP09_CAPTION/" class="dropdown-item">FP09 — Quantifier order and dependency</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP10_CAPTION/" class="dropdown-item">FP10 — A midpoint proof for one reachable pair</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP11_CAPTION/" class="dropdown-item">FP11 — Winning responses in a quantified game</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP12_CAPTION/" class="dropdown-item">FP12 — An exponential execution with small space</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP13_CAPTION/" class="dropdown-item">FP13 — Existence, counting and majority</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP14_CAPTION/" class="dropdown-item">FP14 — Randomness and one-sided errors</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP15_CAPTION/" class="dropdown-item">FP15 — Order six exposes factors of 21</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP16_CAPTION/" class="dropdown-item">FP16 — Same parity, different dependency depth</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP17_CAPTION/" class="dropdown-item">FP17 — One edge forces a complete search branch</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP18T_CAPTION/" class="dropdown-item">FP18T — A shortcut needs the triangle inequality</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP18_CAPTION/" class="dropdown-item">FP18 — Same graph, two maximal matchings</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP19_CAPTION/" class="dropdown-item">FP19 — One graph, different probability weights</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP21_CAPTION/" class="dropdown-item">FP21 — Computable translators versus oracle access</a>
+</li>
+                                    
+<li>
+    <a href="../../figures/FP22_CAPTION/" class="dropdown-item">FP22 — Bounded and unbounded quantifiers</a>
+</li>
+                                </ul>
+                            </li>
+                        </ul>
+
+                    <ul class="nav navbar-nav ms-md-auto">
+                        <li class="nav-item">
+                            <a href="#" class="nav-link" data-bs-toggle="modal" data-bs-target="#mkdocs_search_modal">
+                                <i class="fa fa-search"></i> Search
+                            </a>
+                        </li>
+                            <li class="nav-item">
+                                <a rel="prev" href="../C13/" class="nav-link">
+                                    <i class="fa fa-arrow-left"></i> Previous
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a rel="next" href="../C15/" class="nav-link">
+                                    Next <i class="fa fa-arrow-right"></i>
+                                </a>
+                            </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="row">
+                    <div class="col-md-3"><div class="navbar-expand-md bs-sidebar hidden-print affix" role="complementary">
+    <div class="navbar-header">
+        <button type="button" class="navbar-toggler collapsed" data-bs-toggle="collapse" data-bs-target="#toc-collapse" title="Table of Contents">
+            <span class="fa fa-angle-down"></span>
+        </button>
+    </div>
+
+    
+    <div id="toc-collapse" class="navbar-collapse collapse card bg-body-tertiary">
+        <ul class="nav flex-column">
+            
+            <li class="nav-item" data-bs-level="1"><a href="#c14-randomness-as-a-computational-resource" class="nav-link">C14 — Randomness as a Computational Resource</a>
+              <ul class="nav flex-column">
+            <li class="nav-item" data-bs-level="2"><a href="#question-can-a-deliberate-coin-flip-make-an-algorithm-more-useful" class="nav-link">Question: can a deliberate coin flip make an algorithm more useful?</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#section-1-input-versus-random-coins" class="nav-link">Section 1 — Input versus random coins</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#section-2-bpp-bounded-two-sided-error" class="nav-link">Section 2 — BPP: bounded two-sided error</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#section-3-amplification-repeated-independent-trials" class="nav-link">Section 3 — Amplification: repeated independent trials</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#section-4-rp-and-corp-errors-allowed-on-only-one-side" class="nav-link">Section 4 — RP and coRP: errors allowed on only one side</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#section-5-a-concrete-example-detecting-a-nonzero-polynomial" class="nav-link">Section 5 — A concrete example: detecting a nonzero polynomial</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#section-6-zpp-zero-error-expected-polynomial-time" class="nav-link">Section 6 — ZPP: zero error, expected polynomial time</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#section-7-bpp-versus-pp-and-pspace" class="nav-link">Section 7 — BPP versus PP and PSPACE</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#section-8-why-random-guessing-does-not-put-sat-in-bpp" class="nav-link">Section 8 — Why random guessing does not put SAT in BPP</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#section-9-common-mistakes" class="nav-link">Section 9 — Common mistakes</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#exercises" class="nav-link">Exercises</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#map-update" class="nav-link">Map update</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#read-onward" class="nav-link">Read onward</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+              </ul>
+            </li>
+        </ul>
+    </div>
+</div></div>
+                    <div class="col-md-9" role="main">
+
+<h1 id="c14-randomness-as-a-computational-resource">C14 — Randomness as a Computational Resource</h1>
+<p><strong>Prerequisites:</strong> C02 (worst-case costs), C03 (P), C04 (witnesses), C13 (counting and PP).\
+<strong>Next:</strong> C15 (quantum randomness versus ordinary randomized algorithms).</p>
+<h2 id="question-can-a-deliberate-coin-flip-make-an-algorithm-more-useful">Question: can a deliberate coin flip make an algorithm more useful?</h2>
+<p>Some algorithms make random choices yet guarantee the correct answer; they vary only in how long they take. Others always stop quickly but allow a small probability of error. These two kinds of randomized computation have very different contracts.</p>
+<p>Randomness is not a substitute for a definition of correctness. A scientific claim about a probabilistic algorithm must specify <em>what is random</em>, <em>which inputs are covered</em>, <em>how long computation may take</em>, and <em>how likely each answer is to be wrong</em>.</p>
+<p>This chapter introduces RP, coRP, ZPP and BPP, explains amplification, and gives a concrete algebraic example where one incorrect answer is impossible.</p>
+<h2 id="section-1-input-versus-random-coins">Section 1 — Input versus random coins</h2>
+<p>Fix a binary input <span class="arithmatex">\(x\)</span> of length <span class="arithmatex">\(n\)</span>. A randomized machine <span class="arithmatex">\(M\)</span> can be represented as a deterministic machine receiving both <span class="arithmatex">\(x\)</span> and a string <span class="arithmatex">\(r\)</span> of independent uniformly random bits. For fixed <span class="arithmatex">\(x,r\)</span>, its behavior and answer are completely determined.</p>
+<p>The probability of an answer is computed <strong>over <span class="arithmatex">\(r\)</span></strong>, while the input <span class="arithmatex">\(x\)</span> remains fixed. A worst-case randomized running-time claim must say whether it bounds all random choices, expected time over the coins, or a tail probability.</p>
+<p>We use worst-case polynomial time <strong>on every input and every coin sequence</strong> for BPP, RP and coRP decision machines. ZPP will have zero error with polynomial <strong>expected</strong> running time.</p>
+<p>An average over a distribution of problem instances is a different measure. An algorithm that succeeds on most inputs from one distribution need not satisfy the BPP definition, which requires its success guarantee for <strong>every</strong> input.</p>
+<h2 id="section-2-bpp-bounded-two-sided-error">Section 2 — BPP: bounded two-sided error</h2>
+<p>A language <span class="arithmatex">\(L\)</span> is in BPP if some randomized polynomial-time decider <span class="arithmatex">\(M\)</span> has, for every encoded input <span class="arithmatex">\(x\)</span>,</p>
+<div class="arithmatex">\[
+x\in L\Longrightarrow
+\Pr_r[M(x;r)=1]\ge\frac23,
+\]</div>
+<p>and</p>
+<div class="arithmatex">\[
+x\notin L\Longrightarrow
+\Pr_r[M(x;r)=1]\le\frac13.
+\]</div>
+<p>Both kinds of mistake are allowed, but each is bounded by <span class="arithmatex">\(1/3\)</span>. The constants are conventional: any fixed success advantage bounded away from <span class="arithmatex">\(1/2\)</span> can be amplified to another constant by polynomially many independent repetitions.</p>
+<p><strong>Example of the distinction.</strong> A probabilistic classifier that predicts the right answer on 99% of samples from a chosen distribution has <strong>not</strong> thereby been shown to decide a language in BPP. Its guarantee could fail on rare inputs. A BPP theorem must hold on all binary inputs under the specified total-language convention.</p>
+<p><strong>Basic containment.</strong> <span class="arithmatex">\(P\subseteq BPP\)</span>: a deterministic polynomial-time machine simply ignores the random coins and has zero error.</p>
+<h2 id="section-3-amplification-repeated-independent-trials">Section 3 — Amplification: repeated independent trials</h2>
+<p>Suppose <span class="arithmatex">\(M\)</span> succeeds with probability at least <span class="arithmatex">\(2/3\)</span> on every input. Run it <span class="arithmatex">\(k\)</span> times, drawing a <strong>fresh, independently sampled uniform coin string for each and every execution</strong>, and take the majority answer. With <span class="arithmatex">\(k\)</span> odd, there is no tie. Independence is conditional on the same fixed input: repeating a fixed seed or correlating the repetitions does not justify the tail estimate below.</p>
+<p>The event that the majority is wrong requires at least <span class="arithmatex">\((k+1)/2\)</span> erroneous runs. A Chernoff or Hoeffding bound gives</p>
+<div class="arithmatex">\[
+\Pr[\text{majority is wrong}]
+\le \exp\left(-\frac{k}{18}\right),
+\]</div>
+<p>using the initial error upper bound <span class="arithmatex">\(1/3\)</span> (this numerical exponent is a deliberately conservative standard bound). Taking <span class="arithmatex">\(k=O(\log(1/\delta))\)</span> reduces the error to at most <span class="arithmatex">\(\delta\)</span> while multiplying runtime by only <span class="arithmatex">\(k\)</span>.</p>
+<p><strong>Independence matters.</strong> Repeating the <strong>same</strong> random seed may repeat the same error every time; amplification depends on independent trials or a rigorously justified alternative source of randomness.</p>
+<p>Amplification reduces a nonzero error probability but does not turn a bounded-error Monte Carlo procedure into a zero-error algorithm.</p>
+<h2 id="section-4-rp-and-corp-errors-allowed-on-only-one-side">Section 4 — RP and coRP: errors allowed on only one side</h2>
+<p>A language lies in <strong>RP</strong> if some randomized polynomial-time decider has</p>
+<div class="arithmatex">\[
+x\notin L\Longrightarrow\Pr[M(x;r)=1]=0,
+\]</div>
+<p>and</p>
+<div class="arithmatex">\[
+x\in L\Longrightarrow\Pr[M(x;r)=1]\ge\frac12.
+\]</div>
+<p>Thus <strong>YES is trustworthy</strong>: an RP machine never accepts a no-instance. It may fail to discover acceptance on some yes-instances.</p>
+<p>A language lies in <strong>coRP</strong> if it is the complement of an RP language. Equivalently, one can require</p>
+<div class="arithmatex">\[
+x\in L\Longrightarrow\Pr[M(x;r)=1]=1,
+\]</div>
+<p>and</p>
+<div class="arithmatex">\[
+x\notin L\Longrightarrow\Pr[M(x;r)=0]\ge\frac12.
+\]</div>
+<p>Thus <strong>NO is trustworthy</strong>: a coRP machine never rejects a yes-instance.</p>
+<p>The direction is easy to reverse by mistake. RP is <em>one-sided false-negative</em> for its target YES language; coRP is <em>one-sided false-positive</em>.</p>
+<p>Because a one-sided error bound of <span class="arithmatex">\(1/2\)</span> can be reduced by independent repetition with an appropriate OR/AND rule, both RP and coRP are contained in BPP.</p>
+<h2 id="section-5-a-concrete-example-detecting-a-nonzero-polynomial">Section 5 — A concrete example: detecting a nonzero polynomial</h2>
+<p>Let <span class="arithmatex">\(f(t)\)</span> be a univariate polynomial of degree at most <span class="arithmatex">\(d\)</span> over a field <span class="arithmatex">\(F\)</span>. A nonzero polynomial of degree at most <span class="arithmatex">\(d\)</span> has at most <span class="arithmatex">\(d\)</span> distinct roots in that field.</p>
+<p>Choose uniformly at random an element <span class="arithmatex">\(a\)</span> from a finite subset <span class="arithmatex">\(S\subseteq F\)</span> with <span class="arithmatex">\(|S|\ge2d\)</span> (and with <span class="arithmatex">\(S\)</span> nonempty), and evaluate <span class="arithmatex">\(f(a)\)</span>.</p>
+<ul>
+<li>If <span class="arithmatex">\(f\)</span> is the zero polynomial, <strong>every</strong> evaluation returns zero.</li>
+<li>If <span class="arithmatex">\(f\)</span> is nonzero, at most <span class="arithmatex">\(d\)</span> choices make <span class="arithmatex">\(f(a)=0\)</span>, so</li>
+</ul>
+<div class="arithmatex">\[
+\Pr_{a\in S}[f(a)\ne0]\ge1-\frac{d}{|S|}\ge\frac12.
+\]</div>
+<p>The algorithm answering YES when it finds a nonzero evaluation is an <strong>RP</strong> procedure for the language NONZERO-POLY. Equivalently, answering "identically zero" unless a nonzero value is found gives a <strong>coRP</strong> procedure for zero-polynomial identity testing under this explicit representation.</p>
+<p><strong>Representation boundary.</strong> If the univariate polynomial is supplied as an <em>explicit list of all its coefficients</em>, we can deterministically decide whether it is zero simply by checking every coefficient. In that input representation, random evaluation provides a clean illustration of <strong>one-sided error</strong>, but <strong>no claimed algorithmic advantage</strong> over this direct check. The genuinely useful identity-testing question concerns other access models—especially <strong>black-box evaluations</strong> or <strong>arithmetic circuits</strong> that can encode a polynomial compactly without presenting its expanded coefficient list. In those models, the representation size, formal degree bound, field operations, evaluation algorithm, and sample-set implementation determine the complexity claim; one cannot infer an unconditional speedup or a deterministic lower bound from this toy example.</p>
+<p>For polynomial-time complexity, the field arithmetic, uniformly sampling from <span class="arithmatex">\(S\)</span>, evaluation, and the degree/encoding bounds must admit polynomial-bit-cost implementation. In particular the set must be efficiently addressable, and the field or suitable extension must contain enough distinct sample points. The simple finite example only verifies the error bound for its chosen polynomial and sample set.</p>
+<p><strong>Worked finite example.</strong> Over <span class="arithmatex">\(\mathbb F_7\)</span>, take</p>
+<div class="arithmatex">\[
+f(t)=t(t-1),\qquad S=\{0,1,2,3\}.
+\]</div>
+<p>The polynomial is zero at <span class="arithmatex">\(0\)</span> and <span class="arithmatex">\(1\)</span> but nonzero at <span class="arithmatex">\(2\)</span> and <span class="arithmatex">\(3\)</span>. One random trial finds a nonzero value with probability exactly <span class="arithmatex">\(1/2\)</span>; a false YES for the zero-polynomial test cannot occur when a nonzero evaluation is seen. Independent repetition can increase the probability of detecting that this specific <span class="arithmatex">\(f\)</span> is nonzero.</p>
+<p><strong>Local proof versus imported theorem.</strong> The preceding univariate estimate is proved from the elementary fact that a nonzero degree-<span class="arithmatex">\(d\)</span> polynomial over a field has at most <span class="arithmatex">\(d\)</span> distinct roots: at most <span class="arithmatex">\(d\)</span> of the <span class="arithmatex">\(|S|\)</span> equally likely choices make <span class="arithmatex">\(f(a)=0\)</span>. This chapter does <strong>not</strong> prove the multivariate Schwartz–Zippel lemma. That imported result says that for a nonzero polynomial of total degree at most <span class="arithmatex">\(d\)</span> in several variables over a field, independent uniform sampling of <strong>each</strong> coordinate from a finite set <span class="arithmatex">\(S\)</span> gives vanishing probability at most <span class="arithmatex">\(d/|S|\)</span>. It does not imply a representation-independent runtime bound for an arbitrary circuit or black box.</p>
+<p><strong>Primary sources:</strong> Jacob T. Schwartz, <a href="https://doi.org/10.1145/322217.322225"><em>Fast Probabilistic Algorithms for Verification of Polynomial Identities</em></a>, <em>Journal of the ACM</em> <strong>27</strong> (1980), 701–717; Richard E. Zippel, <a href="https://doi.org/10.1007/3-540-09519-5_73"><em>Probabilistic Algorithms for Sparse Polynomials</em></a>, EUROSAM 1979, <em>Lecture Notes in Computer Science</em> <strong>72</strong>, 216–226. The example demonstrates a randomized error <strong>upper bound</strong>, not a proof that general polynomial identity testing lies outside P.</p>
+<h2 id="section-6-zpp-zero-error-expected-polynomial-time">Section 6 — ZPP: zero error, expected polynomial time</h2>
+<p>In a <strong>Las Vegas algorithm</strong>, answers are always correct, but running time depends on random choices. In contrast, a <strong>Monte Carlo algorithm</strong> has a bounded running time and may return an incorrect answer with small probability.</p>
+<p>The class <strong>ZPP</strong> contains languages decidable by zero-error randomized algorithms whose expected running time is polynomial in the input length for every input. An equivalent standard characterization is</p>
+<div class="arithmatex">\[
+ZPP=RP\cap coRP.
+\]</div>
+<p><strong>One direction, constructively.</strong> Suppose <span class="arithmatex">\(L\in RP\cap coRP\)</span>. Run an RP algorithm <span class="arithmatex">\(A\)</span> and a coRP algorithm <span class="arithmatex">\(B\)</span> on the same input with independent fresh coins. If <span class="arithmatex">\(A\)</span> outputs YES, accept: that outcome is never wrong. If <span class="arithmatex">\(B\)</span> outputs NO, reject: that outcome is never wrong. Otherwise try again.</p>
+<p>On a yes-instance, <span class="arithmatex">\(A\)</span> returns a certifying YES with probability at least <span class="arithmatex">\(1/2\)</span> each round; on a no-instance, <span class="arithmatex">\(B\)</span> returns a certifying NO with probability at least <span class="arithmatex">\(1/2\)</span>. The expected number of rounds is at most <span class="arithmatex">\(2\)</span>. Each round takes polynomial time, so the expected total time is polynomial and the output never errs.</p>
+<p><strong>Converse idea.</strong> A zero-error expected-polynomial-time algorithm can be truncated after a sufficiently large multiple of its expected runtime. On timeout, answering NO yields an RP algorithm, and answering YES yields a coRP algorithm. Markov's inequality bounds timeout probability; with an appropriately chosen polynomial cutoff, each machine succeeds with probability at least <span class="arithmatex">\(1/2\)</span> on its permitted-error side.</p>
+<p>This equivalence relates the <em>two one-sided certificate directions</em> to a never-wrong procedure with variable duration. It does not imply that the intersection equals P.</p>
+<h2 id="section-7-bpp-versus-pp-and-pspace">Section 7 — BPP versus PP and PSPACE</h2>
+<p>C13 introduced PP using a strict majority threshold, with no fixed probability gap away from <span class="arithmatex">\(1/2\)</span>. The bounded error of BPP immediately implies</p>
+<div class="arithmatex">\[
+BPP\subseteq PP,
+\]</div>
+<p>but a general PP machine may accept with probability only slightly above one half on yes-instances. Polynomially many repetitions of such a tiny advantage need not produce BPP-type reliability.</p>
+<p>BPP also lies in PSPACE: if a machine uses polynomially many random bits, a deterministic space-bounded simulation can enumerate all seeds, evaluate each computation and count accepting outcomes with a polynomial-bit counter. Such enumeration may take exponential time, but it reuses polynomial working space.</p>
+<p>Thus</p>
+<div class="arithmatex">\[
+P\subseteq ZPP\subseteq RP\subseteq BPP\subseteq PP\subseteq PSPACE
+\]</div>
+<p>and symmetrically <span class="arithmatex">\(ZPP\subseteq coRP\subseteq BPP\)</span>.</p>
+<p><strong>Unknown boundaries.</strong> We do not know whether <span class="arithmatex">\(P=BPP\)</span> in the unrelativized standard model. Cryptographic and circuit-hardness assumptions can imply derandomization results under specified hypotheses, but these are not unconditional proofs that every randomized polynomial-time algorithm can be replaced by a deterministic one with polynomial worst-case time.</p>
+<h2 id="section-8-why-random-guessing-does-not-put-sat-in-bpp">Section 8 — Why random guessing does not put SAT in BPP</h2>
+<p>A tempting proposal for SAT is to choose a uniformly random assignment and evaluate the formula. For a satisfiable formula with a <strong>unique</strong> satisfying assignment among <span class="arithmatex">\(m\)</span> variables, one guess succeeds with probability <span class="arithmatex">\(2^{-m}\)</span>. Polynomially many independent guesses generally do not amplify this exponentially tiny probability into a constant.</p>
+<p>The algorithm does have one-sided <strong>soundness</strong>: if it finds a satisfying assignment, the formula is satisfiable. But without a guaranteed constant success probability on every satisfiable input, it does <strong>not</strong> meet RP's definition for SAT, let alone establish SAT in BPP.</p>
+<p>This is the same lesson as C04 and C08: quickly checking a certificate does not give an efficient method for finding one with adequate success probability.</p>
+<h2 id="section-9-common-mistakes">Section 9 — Common mistakes</h2>
+<ul>
+<li><strong>“Randomization means average-case complexity.”</strong> Random coins are averaged with the input fixed; average-case analysis averages over a specified input distribution.</li>
+<li><strong>“A 99% success rate on a test set proves BPP membership.”</strong> Worst-case per-input guarantees are required.</li>
+<li><strong>“RP may incorrectly accept a no-instance.”</strong> Its one-sided error is in the opposite direction.</li>
+<li><strong>“Amplification makes every random algorithm exact.”</strong> It reduces errors when an initial constant advantage and independence are present; it does not remove all error.</li>
+<li><strong>“PP is BPP with a different name.”</strong> PP permits an arbitrarily small positive majority advantage.</li>
+<li><strong>“A Las Vegas algorithm always has a fixed polynomial cutoff.”</strong> The standard ZPP definition guarantees expected, not necessarily worst-case, polynomial time.</li>
+<li><strong>“Randomly guessing SAT witnesses settles P versus NP.”</strong> Some satisfying formulas have exponentially rare witnesses.</li>
+</ul>
+<h2 id="exercises">Exercises</h2>
+<ol>
+<li>Distinguish expected runtime over a randomized algorithm's coins from average runtime over an input distribution.</li>
+<li>State BPP, RP and coRP acceptance/rejection probabilities for yes- and no-instances.</li>
+<li>In <span class="arithmatex">\(\mathbb F_7\)</span>, evaluate <span class="arithmatex">\(f(t)=t(t-1)\)</span> at <span class="arithmatex">\(0,1,2,3\)</span> and compute the exact probability that one uniform sample from <span class="arithmatex">\(S\)</span> finds a nonzero value.</li>
+<li>Suppose a randomized test for a nonzero degree-<span class="arithmatex">\(d\)</span> polynomial uses <span class="arithmatex">\(|S|=4d\)</span>. Give a bound on its probability of missing nonzeroness after three independent trials.</li>
+<li>Explain why identical random seeds do not justify an independent-trials amplification calculation.</li>
+<li>Prove that <span class="arithmatex">\(RP\cap coRP\subseteq ZPP\)</span> using certifying outputs and a geometric waiting-time bound.</li>
+<li>Explain the role of timeout and Markov's inequality in the converse <span class="arithmatex">\(ZPP\subseteq RP\cap coRP\)</span>.</li>
+<li>If a satisfiable formula has exactly one satisfying assignment among <span class="arithmatex">\(m\)</span> variables, what is the success probability of uniformly guessing once? Why does this fail RP's <span class="arithmatex">\(1/2\)</span> requirement for large <span class="arithmatex">\(m\)</span>?</li>
+<li>Explain why the simulation proving <span class="arithmatex">\(BPP\subseteq PSPACE\)</span> may consume exponential time while using polynomial working space.</li>
+</ol>
+<h2 id="map-update">Map update</h2>
+<p>The Atlas adds a <strong>probability/error axis</strong> alongside time, memory, counting and alternation. RP and coRP have opposite one-sided errors; their intersection is ZPP, which admits zero-error expected-polynomial-time computation. BPP permits two-sided bounded error; PP asks only for a strict majority. These are distinct correctness contracts and not a linear ladder of practical effectiveness.</p>
+<p>The proved containments do not show strict boundaries: in particular the central derandomization question <span class="arithmatex">\(P\stackrel{?}{=}BPP\)</span> remains open.</p>
+<p><img alt="Acceptance ranges for RP, coRP and BPP; exact evaluations of t(t-1) modulo seven on four inputs. Two zero values produce a one-half miss probability." src="../../figures/generated/FP14.svg" /></p>
+<p><em>Figure FP14.</em> <a href="../../figures/FP14_CAPTION/">Caption and source scope</a>.</p>
+<p><strong>Exit test:</strong> Classify a randomized procedure by its two error directions, explain the RP/coRP-to-ZPP construction, and show why SAT witness guessing does not establish bounded-error randomized polynomial time.</p>
+<h2 id="read-onward">Read onward</h2>
+<p>Random coins modify an algorithm's guarantees while leaving the classical machine model in place. Chapter 15 changes the model itself and revisits the factoring example.</p>
+<p><a href="../C15/">Continue to Chapter 15</a></p></div>
+            </div>
+        </div>
+
+        <footer class="col-md-12">
+            <hr>
+            <p>Documentation built with <a href="https://www.mkdocs.org/">MkDocs</a>.</p>
+        </footer>
+        <script src="../../js/bootstrap.bundle.min.js"></script>
+        <script>
+            var base_url = "../..",
+                shortcuts = {"help": 191, "next": 78, "previous": 80, "search": 83};
+        </script>
+        <script src="../../js/base.js"></script>
+        <script src="../../assets/mathjax-3.2.2-tex-mml-svg.js"></script>
+        <script src="../../search/main.js"></script>
+
+        <div class="modal" id="mkdocs_search_modal" tabindex="-1" role="dialog" aria-labelledby="searchModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="searchModalLabel">Search</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p>From here you can search these documents. Enter your search terms below.</p>
+                <form>
+                    <div class="form-group">
+                        <input type="search" class="form-control" placeholder="Search..." id="mkdocs-search-query" title="Type search term here">
+                    </div>
+                </form>
+                <div id="mkdocs-search-results" data-no-results-text="No results found"></div>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div><div class="modal" id="mkdocs_keyboard_modal" tabindex="-1" role="dialog" aria-labelledby="keyboardModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="keyboardModalLabel">Keyboard Shortcuts</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th style="width: 20%;">Keys</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="help shortcut"><kbd>?</kbd></td>
+                    <td>Open this help</td>
+                  </tr>
+                  <tr>
+                    <td class="next shortcut"><kbd>n</kbd></td>
+                    <td>Next page</td>
+                  </tr>
+                  <tr>
+                    <td class="prev shortcut"><kbd>p</kbd></td>
+                    <td>Previous page</td>
+                  </tr>
+                  <tr>
+                    <td class="search shortcut"><kbd>s</kbd></td>
+                    <td>Search</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div>
+
+    </body>
+</html>
