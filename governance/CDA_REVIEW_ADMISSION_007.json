@@ -1,7 +1,7 @@
 {
   "schema": "GCL-CDA-REVIEW-ADMISSION/1",
   "campaign": "COMPUTATIONAL-DIFFICULTY-ATLAS",
-  "authority": "Effective only after non-author review and protected merge. Editorial recommendation only. No release authority.",
+  "authority": "Effective after protected merge under GI-STEWARD-0003 and MP-STREAMLINED-EXECUTION-001. Editorial recommendation only. No release authority.",
   "jobs": [
     {
       "assignment_id": "CDA-REV-ATLAS-007",

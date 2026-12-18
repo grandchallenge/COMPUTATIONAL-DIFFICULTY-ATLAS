@@ -1,4 +1,4 @@
-"""Read-only by default. Activate only after a non-author-approved protected merge."""
+"""Read-only by default. Activate only from protected main under delegated authority."""
 import argparse
 import os
 import json
