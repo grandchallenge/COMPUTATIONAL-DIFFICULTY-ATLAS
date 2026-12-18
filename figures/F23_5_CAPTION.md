@@ -2,7 +2,7 @@
 
 **Status:** Vector candidate; mathematical, final-width and accessibility acceptance pending.
 
-**Caption and accessible description.** Five explicit unresolved relations; question marks are not assertions of separation. Two standard separation conjectures are labelled as conjectures.
+**Caption and accessible description.** Open equalities are P versus NP, NP versus coNP, and FPT versus W[1]. Inequality is commonly conjectured for the first and third. Both directions of inclusion between NP and BQP remain open.
 
 **Dependencies:** C08,C15,C17. Misconception ledger: M05,M06,M15.
 

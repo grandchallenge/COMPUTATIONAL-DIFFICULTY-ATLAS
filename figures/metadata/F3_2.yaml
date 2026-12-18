@@ -16,3 +16,5 @@ review_required:
   - final_width_typography
   - accessibility
   - reproducible_export
+vector_finishing: figures/src/finish_vectors.py
+original_export_commit: ceb1e2d8ce57e194036aef79ab335b6c9bce1e27
