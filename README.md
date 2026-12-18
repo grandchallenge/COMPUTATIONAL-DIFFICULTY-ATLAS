@@ -100,4 +100,4 @@ python -m mkdocs build --strict -f mkdocs-atlas-preview.yml
 - [Mathematical typography and figure production](governance/VISUAL_PRODUCTION_SPEC.md)
 - [Wolfram save-before-display policy](governance/WOLFRAM_SAVE_BEFORE_DISPLAY.md)
 
-The keystone Wolfram figures and 19 progressive LaTeX/dvisvgm vector candidates (FP02, FP03, FP06–FP11, FP12–FP19, FP18T, FP21–FP22), plus seven F23 map candidates, are source-persisted. They are not final accepted illustrations. FP11–FP14 and FP16 have passed bounded finite-example and vector XML checks; final-width visual inspection, reproducible export and accessibility review remain open. Preserve the generator-specific source provenance and save-before-display discipline.
+The 32 reviewed illustrations comprise six Wolfram exports, 19 progressive diagrams and seven synthesis maps. For F2.1 and F3.2, the [vector corrections](figures/src/finish_vectors.py) apply to the original exports identified in the review record. Preserve the original sources and verify committed exports before display.
